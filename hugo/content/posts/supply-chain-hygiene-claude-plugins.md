@@ -8,13 +8,19 @@ summary: "Pinning every external dependency in your dev environment to an immuta
 tags: ["security", "devtools", "claude-code"]
 ---
 
-Most supply chain hardening guides focus on production: npm lockfiles, Docker image digests, Sigstore. Your local dev environment gets less attention, which is ironic: it's where your credentials, source code, and signing keys live.
+You know [the xkcd](https://xkcd.com/2347/) where all of modern digital infrastructure rests on one project some random person in Nebraska has been thanklessly maintaining since 2003?
 
-This post covers how I pin every external dependency in my dotfiles. Most of it is about Claude Code plugins, because their trust story is less obvious than npm packages or GitHub Actions.
+My dev environment was that, except the person was a zsh plugin and nobody had checked on them.
+
+This is fine. (It was not fine.)
+
+Most supply chain hardening guides focus on production: npm lockfiles, Docker image digests, Sigstore. The laptop gets less attention, which is a bit funny, because it's where my credentials, source code, and signing keys actually live.
+
+So I pinned every external dependency in my dotfiles. Here's how. Most of it is about Claude Code plugins, because their trust story is less obvious than npm packages or GitHub Actions.
 
 ## The threat model
 
-A mutable reference (a tag, a branch name, `latest`) is a promise that the content at that URL will never change maliciously. That promise breaks when:
+A mutable reference (a tag, a branch name, `latest`) is a promise that the content at that URL will never change maliciously. In other words, "trust me bro" with a URL. That promise breaks when:
 
 - A maintainer's account is compromised and a backdoored commit is pushed under an existing tag
 - A package is transferred to a new owner who ships a malicious update
@@ -46,7 +52,7 @@ Keep the tag as a comment so future maintainers know what version they're on. Wh
 
 ## Zsh plugins
 
-Oh My Zsh plugins are typically installed with `git clone --depth=1`, which clones whatever HEAD points to at the time. To pin:
+Oh My Zsh plugins are typically installed with `git clone --depth=1`, which clones whatever HEAD points to at the time. This is the Nebraska situation from the top of the post. To pin:
 
 ```bash
 git clone --depth=1 --branch v0.7.1 \
@@ -138,7 +144,7 @@ Pair this with a GitHub Actions workflow on a weekly schedule that opens an issu
 
 ## What you can't pin
 
-**Homebrew** is the weak link. `brew bundle` has no lock file format: there's no equivalent of `yarn.lock` that records the resolved version of every formula. The best available mitigations are:
+**Homebrew** is the weak link. One does not simply lock a Brewfile. `brew bundle` has no lock file format: there's no equivalent of `yarn.lock` that records the resolved version of every formula. The best available mitigations are:
 
 - `brew bundle install --no-upgrade` prevents silent upgrades on fresh installs
 - `brew pin <formula>` holds a specific formula at its current version
@@ -155,7 +161,7 @@ Pinning creates a small ritual for updates:
 3. Commit with the old and new SHA in the message body
 4. The update check workflow goes quiet for another week
 
-It is a few minutes a week. In return, every version change in my dev environment has a commit, a timestamp, and a diff, instead of silently appearing on the next `git clone`.
+It's a few minutes a week. Kiasu? A bit. In return, every version change in my dev environment has a commit, a timestamp, and a diff, instead of silently appearing on the next `git clone`.
 
 ## Summary
 
@@ -167,3 +173,7 @@ It is a few minutes a week. In return, every version change in my dev environmen
 | Homebrew | `--no-upgrade` + `brew pin` | `brew outdated` |
 
 The full dotfiles implementation (install script, update checker, and workflow) is on [GitHub](https://github.com/luarss/dotfiles).
+
+Homebrew is the part I still haven't solved. If you've found a sane way to lock a Brewfile, I want to hear it.
+
+And to whoever maintains that zsh plugin: thank you. You're pinned now.
