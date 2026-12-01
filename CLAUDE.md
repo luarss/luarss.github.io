@@ -18,6 +18,7 @@ Personal site for Shui Song Luar. Hugo + PaperMod theme. Deployed to GitHub Page
 
 ## Conventions
 
+- Read `VOICE.md` at the repo root before writing or editing any prose under `hugo/content/`. Blog posts are meme-forward, LinkedIn is light touch, About and Now stay straight.
 - Content front-matter should include `description` (used for meta description, OG, and JSON-LD) and `keywords`. Don't leave placeholder `summary: "about"`-style fields.
 - Two JSON-LD sources on each page: PaperMod's built-in (`themes/PaperMod/layouts/partials/templates/schema_json.html`) and our extension (`layouts/partials/extend_head.html`). Production-only — `hugo.IsProduction` gates them. When debugging schema, build with `--environment production`.
 - Person/site identity lives in `[params.schema]` in `hugo.toml` (`publisherType`, `sameAs`). Keep `sameAs` in `hugo.toml` and the per-page Person JSON-LD in `extend_head.html` in sync.

@@ -1,5 +1,7 @@
 # Voice
 
+LinkedIn-only detail. `VOICE.md` at the repo root is the source of truth for identity, lexicon and the reference pool. This file adds what worked, what did not, and what is off limits on LinkedIn.
+
 ## Who I am
 
 - **Name:** Shui Song Luar
@@ -12,6 +14,7 @@
 - Plain English, short sentences, contractions.
 - First person. States what happened and what the team is building.
 - No emoji, no bold labels, no contrarian posturing.
+- One dry aside or nerdy reference per post is fine when it carries the point. The reference pool and rules are in `VOICE.md` at the repo root.
 - A timeline or arc in the first lines ("Six months ago I joined... Today I lead the team").
 - Lists of concrete things being built, each with a visible outcome.
 - Ends with a specific ask and the role bar, then one line of invitation.

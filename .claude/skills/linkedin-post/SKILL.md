@@ -13,7 +13,7 @@ metadata:
 
 # LinkedIn Post
 
-Read `references/voice.md` first. Every draft must match it. Then read `references/results.md` and prefer hook formulas and topics that did well for this writer over the generic claims in `hooks.json`.
+Read `VOICE.md` at the repo root first. It is the source of truth for who the writer is, the lexicon, the reference pool and the `linkedin-post` surface and component tokens. Then read `references/voice.md`, which adds the LinkedIn-only detail: the post that worked, the one that did not, off-limits topics and usable proof. Every draft must match both. Where they disagree on a LinkedIn post, `references/voice.md` wins, and the tone is the light touch from `VOICE.md`, not the meme-forward blog tone. Then read `references/results.md` and prefer hook formulas and topics that did well for this writer over the generic claims in `hooks.json`.
 
 Treat each hook's `best_for` text as a hint, not a fact. It cites no source. Read each hook's `trap` field before using it, and the `rules` list in `hooks.json`.
 
@@ -44,10 +44,11 @@ A file path, a pasted write-up, or a topic. If the source is a blog post, read i
 - Keep a list only if each item shows a visible outcome. Maximum six items.
 - Put the link in the first comment, unless the link is the goal of the post (a job, sign-up or application), in which case put it in the body. The hiring post had its apply link in the body and got 12 clicks and 1,270 members reached.
 - End with one specific call to action, or one open question tied to the post. Not both.
-- At most three hashtags, all topic-specific. None if the voice file says so.
+- At most three hashtags, all topic-specific. None if either voice file says so.
 - No emoji bullets, no headers, no bold labels.
+- At most one dry aside or nerdy reference, following the reference rules in `VOICE.md`. It must still read clearly to someone who misses the reference.
 - Never invent a number, name, quote or outcome. Where a figure is missing, write `{{your number}}` and say so after the draft.
-- Do not claim employer facts that are not in the source or the voice file.
+- Do not claim employer facts that are not in the source or the voice files.
 
 ## Failure checks before printing
 
