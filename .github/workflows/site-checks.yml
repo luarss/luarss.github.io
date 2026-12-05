@@ -39,7 +39,9 @@ jobs:
             --max-retries 3
             --accept '200..=299,429'
             --index-files index.html
+            --root-dir '${{ github.workspace }}/hugo/public'
             --remap 'https://luarss\.dev/(.*) file://${{ github.workspace }}/hugo/public/$1'
             --exclude 'linkedin\.com'
+            --exclude '/(favicon\.ico|favicon-16x16\.png|favicon-32x32\.png|apple-touch-icon\.png|safari-pinned-tab\.svg)$'
             --exclude 'googletagmanager\.com'
             'hugo/public/**/*.html'
