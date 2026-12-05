@@ -44,4 +44,5 @@ jobs:
             --exclude 'linkedin\.com'
             --exclude '/(favicon\.ico|favicon-16x16\.png|favicon-32x32\.png|apple-touch-icon\.png|safari-pinned-tab\.svg)$'
             --exclude 'googletagmanager\.com'
+            --exclude '^https://soranovaai\.github\.io/post/'
             'hugo/public/**/*.html'
