@@ -15,6 +15,7 @@ Personal site for Shui Song Luar. Hugo + PaperMod theme. Deployed to GitHub Page
 - Local dev: `cd hugo && hugo server -D`
 - Production build (verify before commit): `cd hugo && hugo --environment production --minify`
 - Inspect rendered HTML: read `hugo/public/<path>/index.html` after a build.
+- Site checks (also run on every PR by `.github/workflows/site-checks.yml`): `python3 scripts/check_site.py hugo/public hugo/hugo.toml` after a production build. Fails when any JSON-LD `sameAs` drifts from `hugo.toml` or the robots.txt Content Signals change.
 
 ## Conventions
 

@@ -1,0 +1,48 @@
+name: Site checks
+
+on:
+  pull_request:
+    branches:
+      - topic/hugo-dev
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3
+        with:
+          hugo-version: '0.161.1'
+          extended: true
+
+      - name: Production build
+        run: hugo --environment production --minify -s hugo
+
+      - name: JSON-LD sameAs and robots.txt Content Signals
+        run: python3 scripts/check_site.py hugo/public hugo/hugo.toml
+
+      - name: Link check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          fail: true
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept '200..=299,429'
+            --index-files index.html
+            --root-dir '${{ github.workspace }}/hugo/public'
+            --remap 'https://luarss\.dev/(.*) file://${{ github.workspace }}/hugo/public/$1'
+            --exclude 'linkedin\.com'
+            --exclude '/(favicon\.ico|favicon-16x16\.png|favicon-32x32\.png|apple-touch-icon\.png|safari-pinned-tab\.svg)$'
+            --exclude 'googletagmanager\.com'
+            --exclude '^https://soranovaai\.github\.io/post/'
+            'hugo/public/**/*.html'
