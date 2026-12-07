@@ -3,6 +3,7 @@ locale = 'en-us'
 title = "Shui Song Luar"
 theme = "PaperMod"
 enableRobotsTXT = true
+disableHugoGeneratorInject = true
 copyright = "© 2020–2026 Shui Song Luar · Content licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [llms.txt](/llms.txt)"
 # No tagged content yet — drop empty /tags/ and /categories/ pages so the
 # sitemap stops advertising URLs that robots.txt disallows.
@@ -20,7 +21,8 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   author = "Shui Song Luar"
-  description = "Personal site of Shui Song Luar. AI & Systems Engineer at NUSX Labs working on production LLM systems and agents, LLM evals, data platforms, and cloud infrastructure. Based in Singapore."
+  description = "AI & Systems Engineer at NUSX Labs in Singapore. I build production LLM systems and agents, LLM evals, data platforms and cloud infrastructure."
+  imageAlt = "Shui Song Luar, AI & Systems Engineer in Singapore, next to a kopitiam receipt of tech puns like Kopi Peng Temperature 0 and Yuan Yang Hybrid Retrieval"
   keywords = ["Shui Song Luar", "luarss", "AI engineer", "NUSX Labs", "LLM systems", "LLM evals", "agentic systems", "RAG", "MCP", "Singapore", "OpenROAD"]
   images = ["img/og-default.jpg"]
   defaultTheme = "auto"
@@ -30,6 +32,12 @@ disableKinds = ["taxonomy", "term"]
   ShowCodeCopyButtons = true
   ShowShareButtons = false
   ShowToc = true
+
+  [params.assets]
+    favicon = "favicon.ico"
+    safari_pinned_tab = "favicon.svg"
+    theme_color = "#111111"
+    msapplication_TileColor = "#C8502A"
 
   [params.fuseOpts]
     keys = ["title", "permalink", "summary", "content"]

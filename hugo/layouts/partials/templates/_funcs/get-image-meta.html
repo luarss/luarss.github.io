@@ -1,0 +1,25 @@
+{{- $meta := dict }}
+{{- $usesSiteImage := not (or .Params.images .Params.cover.image) }}
+{{- $relativePath := "" }}
+{{- if .Params.cover.image }}
+  {{- $relativePath = .Params.cover.image }}
+{{- else }}
+  {{- with index (partial "templates/_funcs/get-page-images" .) 0 }}
+    {{- with .Image }}
+      {{- $meta = merge $meta (dict "width" .Width "height" .Height) }}
+    {{- end }}
+    {{- $relativePath = .RelPermalink }}
+  {{- end }}
+{{- end }}
+{{- if and $relativePath (not $meta.width) }}
+  {{- $staticPath := path.Join "static" (strings.TrimPrefix "/" (relURL $relativePath)) }}
+  {{- if os.FileExists $staticPath }}
+    {{- with images.Config $staticPath }}
+      {{- $meta = merge $meta (dict "width" .Width "height" .Height) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with or .Params.imageAlt .Params.cover.alt (cond $usesSiteImage site.Params.imageAlt "") }}
+  {{- $meta = merge $meta (dict "alt" .) }}
+{{- end }}
+{{- return $meta }}
