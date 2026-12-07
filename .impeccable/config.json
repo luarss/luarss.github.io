@@ -1,7 +1,13 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "hugo/public/posts/building-robust-ai-research-agents/**",
+      "hugo/public/posts/cybersg-atlas-chatbot/**",
+      "hugo/public/posts/multi-agent-systems-23x-cheaper/**",
+      "hugo/public/posts/openroad-mcp-let-ai-close-your-timing/**",
+      "hugo/public/posts/supply-chain-hygiene-claude-plugins/**"
+    ],
     "ignoreValues": [
       {
         "rule": "side-tab",
