@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-23T00:07:08.060Z",
         "reason": "Claude triage: rule is a .post-content blockquote with a 3px var(--primary) (neutral text colour) rule, restoring the pre-bump PaperMod quote style; not a card accent"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "hugo/public/assets/css/stylesheet.*.css"
+        ],
+        "createdAt": "2026-12-07T04:32:37.029Z",
+        "reason": "Claude triage: only side border is the .post-content blockquote quote bar (hugo/assets/css/extended/posts.css), neutral --primary text colour, standard blockquote convention, not a card accent"
       }
     ]
   }
