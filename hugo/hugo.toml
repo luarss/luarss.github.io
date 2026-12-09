@@ -56,6 +56,7 @@ disableKinds = ["taxonomy", "term"]
     enabled = true
     title = "Shui Song Luar"
     subtitle = "AI & Systems Engineer · NUSX Labs · Singapore"
+    tagline = "I build self-improving agents, and the sandboxes and checks that keep them honest."
     imageUrl = ""
 
   [[params.socialIcons]]

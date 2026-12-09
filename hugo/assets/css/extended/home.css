@@ -111,3 +111,13 @@
         transition: none;
     }
 }
+
+.profile .profile_inner .profile-tagline {
+    max-width: 520px;
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--primary);
+    text-align: center;
+    text-wrap: balance;
+}
