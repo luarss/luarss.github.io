@@ -16,7 +16,7 @@ summary: "What I am building and writing right now."
 
 ## On the side
 
-- **hwz-data**: hardening the checks on an LLM price-extraction pipeline. They currently catch 12.7% of planted bad rows; the target is 90%.
+- **[hwz-data](https://luarss.github.io/hwz-data)**: hardening the checks on an LLM price-extraction pipeline. They currently catch 12.7% of planted bad rows; the target is 90%.
 
 ---
 
