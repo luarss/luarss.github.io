@@ -18,10 +18,6 @@ summary: "What I am building and writing right now."
 
 - **hwz-data**: hardening the checks on an LLM price-extraction pipeline. They currently catch 12.7% of planted bad rows; the target is 90%.
 
-## Writing
-
-- A verifier audit of hwz-data: what its checks missed, and the before/after numbers
-
 ---
 
 This page is a [/now page](https://nownownow.com/about), inspired by [Derek Sivers](https://sive.rs/nowff).
