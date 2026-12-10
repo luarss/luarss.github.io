@@ -21,7 +21,7 @@ Personal site for Shui Song Luar. Hugo + PaperMod theme. Deployed to GitHub Page
 ## Conventions
 
 - Read `VOICE.md` at the repo root before writing or editing any prose under `hugo/content/`. Blog posts are meme-forward, LinkedIn is light touch, About and Now stay straight.
-- No single-shot blog posts without prompts. Every post dated 2026-12-10 or later sets `ai_assisted: true|false`; when true, the prompts used go in `prompts/<post-slug>.md` (see `prompts/README.md`). Enforced by `tests/test_post_prompts.py`.
+- No single-shot blog posts without prompts. Never write a post in one pass. Start from the author's own draft or outline, iterate, and save every prompt used, in order, in `prompts/<post-slug>.md`. This rule lives here only; nothing in CI enforces it.
 - Content front-matter should include `description` (used for meta description, OG, and JSON-LD) and `keywords`. Don't leave placeholder `summary: "about"`-style fields.
 - Two JSON-LD sources on each page: PaperMod's built-in (`themes/PaperMod/layouts/partials/templates/schema_json.html`) and our extension (`layouts/partials/extend_head.html`). Production-only — `hugo.IsProduction` gates them. When debugging schema, build with `--environment production`.
 - Person/site identity lives in `[params.schema]` in `hugo.toml` (`publisherType`, `sameAs`). Keep `sameAs` in `hugo.toml` and the per-page Person JSON-LD in `extend_head.html` in sync.
