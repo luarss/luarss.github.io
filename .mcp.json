@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "monid": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "dotenv-cli@11.0.0",
+        "-e",
+        ".env",
+        "--",
+        "sh",
+        "-c",
+        "exec npx -y mcp-remote@0.17.1 https://mcp.monid.ai/v1 --header \"Authorization: Bearer $MONID_API_KEY\""
+      ]
+    }
+  }
+}
