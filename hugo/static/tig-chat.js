@@ -75,6 +75,7 @@
   var REQUEST_TIMEOUT_MS = 45000;
   var MAX_RETRIES = 2;
   var MAX_RETRY_DELAY_MS = 10000;
+  var TEASER_HIDE_DELAY_MS = 200;
   var UNAVAILABLE_MESSAGE = "The assistant is temporarily unavailable. Please try again in a few minutes.";
   var BUSY_MESSAGE = "The assistant is busy right now. Please try again shortly.";
   var OFFLINE_MESSAGE = "You appear to be offline. Please check your connection and try again.";
@@ -318,7 +319,7 @@
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-labelledby", "tig-chat-title");
     panel.hidden = !config.open;
-    teaser.hidden = !panel.hidden;
+    teaser.hidden = true;
     launcher.setAttribute("aria-expanded", String(!panel.hidden));
     var header = element("div", "header");
     var title = element("span", "", config.title || "CyberSG Atlas Assistant");
@@ -604,9 +605,26 @@
       resize.title = compact ? "Maximise" : "Minimise";
     }
 
+    var teaserHideTimer = null;
+
+    function showTeaser() {
+      clearTimeout(teaserHideTimer);
+      if (panel.hidden) teaser.hidden = false;
+    }
+
+    function hideTeaserSoon() {
+      clearTimeout(teaserHideTimer);
+      teaserHideTimer = setTimeout(function () { teaser.hidden = true; }, TEASER_HIDE_DELAY_MS);
+    }
+
+    function showTeaserOnKeyboardFocus() {
+      if (launcher.matches(":focus-visible")) showTeaser();
+    }
+
     function toggle(show) {
+      clearTimeout(teaserHideTimer);
       panel.hidden = !show;
-      teaser.hidden = show;
+      teaser.hidden = true;
       launcher.setAttribute("aria-expanded", String(show));
       if (show) {
         input.focus();
@@ -633,6 +651,14 @@
     resize.addEventListener("click", function () { setCompact(!panel.classList.contains("compact")); });
     setCompact(Boolean(config.compact));
     teaser.addEventListener("click", function () { toggle(true); });
+    launcher.addEventListener("mouseenter", showTeaser);
+    launcher.addEventListener("mouseleave", hideTeaserSoon);
+    launcher.addEventListener("focus", showTeaserOnKeyboardFocus);
+    launcher.addEventListener("blur", hideTeaserSoon);
+    teaser.addEventListener("mouseenter", showTeaser);
+    teaser.addEventListener("mouseleave", hideTeaserSoon);
+    teaser.addEventListener("focus", showTeaser);
+    teaser.addEventListener("blur", hideTeaserSoon);
     form.addEventListener("submit", submit);
     addMessage("bot", "Hi! Ask me about cybersecurity companies in the directory, or try one of these:");
     addSuggestions();
