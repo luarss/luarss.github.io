@@ -11,8 +11,15 @@ citations:
   and Copilot retrieval, so it's a proxy for whether those engines can find us.
 - **`treg_pull.py`** — asks ChatGPT each target query through
   [Treg](https://treg.to)'s daily free route (`treg.ai-search.chatgpt.scrape:free`,
-  30 free calls a day, never charged) and records whether the answer cites
-  `luarss.dev`. This is the one direct check of an AI engine's citations.
+  30 free calls a day, never charged). Each query runs 3 times (24 calls), and
+  each run keeps the answer text, the sources, and whether it searched the web
+  (`retrieved`), cited `luarss.dev`, cited an owned page elsewhere
+  (`owned_url_prefixes` in `targets.json`), or named the site.
+- **`brief.py`** — offline. Gives each query a state (memory, retrieved_absent,
+  owned_cited, named, cited), tracks how many weeks it has held, flags gaps held
+  for 3 weeks and confirmed moves up, checks the control query `shui song luar`,
+  and writes `briefs/<date>.md`. It suggests action types only; it never writes
+  site prose.
 - **`report.py`** — rolls up `results/` into a presence trend (no deps, offline).
 
 Each run writes one snapshot to `results/<source>-<date>.json`. Committed
@@ -21,7 +28,7 @@ stay a **manual** weekly check — the free apps, eyeballed.
 
 ## Fixed targets
 
-`targets.json` holds brand terms + topic queries to watch. **Don't reword
+`targets.json` holds brand terms + topic queries to watch. `owned_url_prefixes` lists off-site pages that count as ours (GitHub, arXiv, dev.to). **Don't reword
 existing entries** once data accumulates — stable wording keeps runs comparable.
 Add new ones freely.
 
