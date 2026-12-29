@@ -1,0 +1,37 @@
+name: AEO monthly query review
+
+on:
+  schedule:
+    - cron: '0 1 1 * *'
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          month="$(date -u +%Y-%m)"
+          title="chore(aeo): review tracked queries for ${month}"
+          if gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[].number' | grep -q .; then
+            echo "review issue for ${month} already open"
+            exit 0
+          fi
+          gh issue create --title "${title}" --body-file - <<'BODY'
+          @luarss monthly check of the queries in `aeo/targets.json`.
+
+          - [ ] Read the latest brief in `aeo/briefs/`.
+          - [ ] Add a query for any page published this month that targets a question.
+          - [ ] Add buyer phrasings from Search Console queries once they have real volume.
+          - [ ] Retire queries that no longer fit the evals focus. Remove them; never reword one.
+          - [ ] Keep questions in a buyer's words, not homepage copy, and none naming the brand.
+          - [ ] Stay at or under 15 queries in total (brand terms included): 2 runs each fits the free route's 30 calls a day.
+
+          Rules: `aeo/README.md`, "Fixed targets".
+          BODY

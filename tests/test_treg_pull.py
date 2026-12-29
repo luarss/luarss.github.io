@@ -220,7 +220,7 @@ class BuildPayloadTest(unittest.TestCase):
             {"schema_version", "site", "engine", "endpoint", "runs_per_query", "totals", "answers"},
         )
         self.assertEqual(payload["schema_version"], 2)
-        self.assertEqual(payload["runs_per_query"], 3)
+        self.assertEqual(payload["runs_per_query"], 2)
         self.assertEqual(payload["endpoint"], "treg.ai-search.chatgpt.scrape:free")
 
     def test_every_request_uses_the_free_route(self):
@@ -240,7 +240,7 @@ class CollectAnswersTest(unittest.TestCase):
 
     def test_runs_each_query_runs_per_query_times_on_the_free_route(self):
         answers = treg_pull.collect_answers(self.queries, self.stub_post, ["luarss"], OWNED_PREFIXES)
-        self.assertEqual(treg_pull.RUNS_PER_QUERY, 3)
+        self.assertEqual(treg_pull.RUNS_PER_QUERY, 2)
         self.assertEqual(len(self.sent_bodies), treg_pull.RUNS_PER_QUERY * len(self.queries))
         self.assertLessEqual(len(self.sent_bodies), 30)
         endpoints = {body["params"]["arguments"]["endpoint_id"] for body in self.sent_bodies}
@@ -248,7 +248,7 @@ class CollectAnswersTest(unittest.TestCase):
         request_ids = [body["id"] for body in self.sent_bodies]
         self.assertEqual(len(set(request_ids)), len(request_ids))
         self.assertTrue(all(len(answer["runs"]) == treg_pull.RUNS_PER_QUERY for answer in answers))
-        self.assertTrue(all(answer["cited_runs"] == 3 for answer in answers))
+        self.assertTrue(all(answer["cited_runs"] == treg_pull.RUNS_PER_QUERY for answer in answers))
 
     def test_one_failure_does_not_stop_the_run(self):
         def flaky_post(body):
@@ -260,7 +260,8 @@ class CollectAnswersTest(unittest.TestCase):
         answers = treg_pull.collect_answers(self.queries, flaky_post, [], OWNED_PREFIXES)
         self.assertEqual(len(self.sent_bodies), treg_pull.RUNS_PER_QUERY * len(self.queries))
         self.assertEqual(answers[0]["error_runs"], 1)
-        self.assertEqual(answers[0]["cited_runs"], 2)
+        self.assertEqual(answers[0]["cited_runs"], 1)
+        self.assertEqual(answers[1]["cited_runs"], 2)
         self.assertEqual(treg_pull.build_payload(answers)["totals"]["errors"], 0)
 
 

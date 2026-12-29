@@ -6,12 +6,16 @@
     "luarss"
   ],
   "topic_queries": [
-    "openroad llm assistant",
-    "orassistant openroad rag chatbot",
-    "openroad mcp server",
-    "multi-agent research system for vc",
-    "production rag hybrid retrieval engineer singapore",
-    "iros 2021 best paper tactile sensing"
+    "who should i hire to build evals for my llm agent",
+    "best consultants for llm agent evaluation in singapore",
+    "how do i measure if my ai agent agrees with human reviewers",
+    "how to build a golden dataset to evaluate an llm agent",
+    "should i use an eval framework like promptfoo or build a custom eval harness for my agent",
+    "how do i know if my llm as a judge is accurate",
+    "how to choose between llm models for my agent based on cost and quality",
+    "freelance ai engineer in singapore who can build llm evals",
+    "how to prove an llm agent works before putting it in production",
+    "how much does it cost to run evals on an llm agent and how do i keep it down"
   ],
   "competitors": [],
   "owned_url_prefixes": [

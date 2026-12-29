@@ -117,32 +117,32 @@ class HistoryTest(unittest.TestCase):
     def test_held_counts_trailing_streak(self):
         self.assertEqual(brief.held_count(["cited", "memory", "memory", "memory"]), 3)
 
-    def test_gap_held_after_three_snapshots(self):
-        self.assertEqual(brief.flags_for(["memory", "memory", "memory"]), ["GAP_HELD"])
+    def test_gap_held_after_seven_snapshots(self):
+        self.assertEqual(brief.flags_for(["memory"] * 7), ["GAP_HELD"])
 
-    def test_no_gap_held_after_two_snapshots(self):
-        self.assertEqual(brief.flags_for(["memory", "memory"]), [])
+    def test_no_gap_held_after_six_snapshots(self):
+        self.assertEqual(brief.flags_for(["memory"] * 6), [])
 
     def test_no_gap_held_when_cited(self):
-        self.assertEqual(brief.flags_for(["cited", "cited", "cited"]), [])
+        self.assertEqual(brief.flags_for(["cited"] * 7), [])
 
     def test_no_gap_held_for_error_streak(self):
-        self.assertEqual(brief.flags_for(["error", "error", "error"]), [])
+        self.assertEqual(brief.flags_for(["error"] * 7), [])
 
-    def test_moved_up_when_rise_held_two_snapshots(self):
-        self.assertEqual(brief.flags_for(["memory", "named", "named"]), ["MOVED_UP"])
+    def test_moved_up_when_rise_held_three_snapshots(self):
+        self.assertEqual(brief.flags_for(["memory", "named", "named", "named"]), ["MOVED_UP"])
 
-    def test_no_moved_up_after_one_snapshot(self):
-        self.assertEqual(brief.flags_for(["memory", "memory", "named"]), [])
+    def test_no_moved_up_after_two_snapshots(self):
+        self.assertEqual(brief.flags_for(["memory", "memory", "named", "named"]), [])
 
     def test_no_moved_up_after_drop(self):
-        self.assertEqual(brief.flags_for(["cited", "named", "named"]), [])
+        self.assertEqual(brief.flags_for(["cited", "named", "named", "named"]), [])
 
     def test_moved_up_fires_once(self):
-        self.assertEqual(brief.flags_for(["memory", "named", "named", "named"]), ["GAP_HELD"])
+        self.assertEqual(brief.flags_for(["memory", "named", "named", "named", "named"]), [])
 
     def test_no_moved_up_from_error(self):
-        self.assertEqual(brief.flags_for(["error", "named", "named"]), [])
+        self.assertEqual(brief.flags_for(["error", "named", "named", "named"]), [])
 
     def test_state_history_marks_missing_query(self):
         history = [{}, {"q": {"state": "memory"}}]
@@ -194,20 +194,51 @@ class MemoryRateTest(unittest.TestCase):
         self.assertEqual(brief.format_memory_rate(0, 0), "Memory rate: no non-error runs.")
 
 
+class WindowTest(unittest.TestCase):
+    def test_window_merges_runs_from_recent_snapshots(self):
+        snapshots = [new_snapshot([new_answer("q", [run(cited=True)])]) for _ in range(4)]
+        windows = brief.window_snapshots(snapshots)
+        self.assertEqual([len(window["answers"][0]["runs"]) for window in windows], [1, 2, 3, 3])
+
+    def test_window_keeps_only_latest_queries(self):
+        snapshots = [
+            new_snapshot([new_answer("dropped", [run()]), new_answer("kept", [run()])]),
+            new_snapshot([new_answer("kept", [run(cited=True)])]),
+        ]
+        window = brief.merge_window(snapshots)
+        self.assertEqual([answer["query"] for answer in window["answers"]], ["kept"])
+        self.assertEqual(len(window["answers"][0]["runs"]), 2)
+
+    def test_window_state_uses_majority_of_merged_runs(self):
+        snapshots = [
+            new_snapshot([new_answer("q", [run(retrieved=True, cited=True)])]),
+            new_snapshot([new_answer("q", [run(retrieved=True, cited=True)])]),
+            new_snapshot([new_answer("q", [run()])]),
+        ]
+        summary = brief.summarize_snapshot(brief.window_snapshots(snapshots)[-1])["q"]
+        self.assertEqual(summary["state"], "cited")
+        self.assertEqual(summary["cited_runs"], 2)
+        self.assertEqual(summary["counted_runs"], 3)
+
+    def test_window_reads_old_format_snapshots(self):
+        old = {"answers": [{"query": "q", "sources": [{"url": "https://luarss.dev/"}], "cited": True}]}
+        window = brief.merge_window([old, new_snapshot([new_answer("q", [run()])])])
+        self.assertEqual(len(window["answers"][0]["runs"]), 2)
+
+
 class RenderTest(unittest.TestCase):
     def snapshot_summaries(self):
-        weeks = [
-            [new_answer(brief.CONTROL_QUERY, [run(cited=True)], kind="brand"), new_answer("topic q", [run()])],
-            [new_answer(brief.CONTROL_QUERY, [run(cited=True)], kind="brand"), new_answer("topic q", [run()])],
-            [new_answer(brief.CONTROL_QUERY, [run(mentioned=True)], kind="brand"), new_answer("topic q", [run()])],
-        ]
-        return [brief.summarize_snapshot(new_snapshot(answers)) for answers in weeks]
+        cited_day = [new_answer(brief.CONTROL_QUERY, [run(cited=True)], kind="brand"), new_answer("topic q", [run()])]
+        named_day = [new_answer(brief.CONTROL_QUERY, [run(mentioned=True)], kind="brand"), new_answer("topic q", [run()])]
+        days = [cited_day] * 6 + [named_day]
+        return [brief.summarize_snapshot(new_snapshot(answers)) for answers in days]
 
     def test_render_contains_table_control_and_changes(self):
         text = brief.render_brief("2027-01-05", self.snapshot_summaries())
         self.assertIn("# AEO brief 2027-01-05", text)
+        self.assertIn("3-day window", text)
         self.assertIn("Control: WARNING", text)
-        self.assertIn("| topic q | topic | memory | cited 0 of 1 | 3 weeks | GAP_HELD |", text)
+        self.assertIn("| topic q | topic | memory | cited 0 of 1 | 7 days | GAP_HELD |", text)
         self.assertIn(f"- {brief.CONTROL_QUERY}: cited -> named", text)
 
     def test_write_brief_overwrites(self):

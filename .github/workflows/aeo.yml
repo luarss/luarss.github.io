@@ -1,10 +1,10 @@
 name: AEO presence tracking
 
-# Weekly free/automated snapshot of Bing search-index presence,
+# Daily free/automated snapshot of Bing search-index presence,
 # which is the retrieval substrate that ChatGPT Search and Copilot draw from.
 on:
   schedule:
-    - cron: '17 6 * * 1'  # Mondays 06:17 UTC
+    - cron: '17 6 * * *'  # daily 06:17 UTC
   workflow_dispatch: {}
 
 permissions:
@@ -55,6 +55,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no new snapshots"
           else
-            git commit -m "chore(aeo): weekly presence snapshot"
+            git commit -m "chore(aeo): daily presence snapshot"
             git push
           fi

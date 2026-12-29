@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn results/treg-*.json snapshots into a weekly state brief.
+"""Turn results/treg-*.json snapshots into a daily state brief.
 
 No deps, no network. Reports a state per target query, how long each state has
 held, and one suggested action type per query. It never writes site prose.
@@ -18,8 +18,9 @@ SNAPSHOT_PATTERN = re.compile(r"treg-(\d{4}-\d{2}-\d{2})\.json$")
 ERROR = "error"
 STATE_ORDER = ["memory", "retrieved_absent", "owned_cited", "named", "cited"]
 CONTROL_QUERY = "shui song luar"
-GAP_HELD_SNAPSHOTS = 3
-MOVED_UP_SNAPSHOTS = 2
+WINDOW_SNAPSHOTS = 3
+GAP_HELD_SNAPSHOTS = 7
+MOVED_UP_SNAPSHOTS = 3
 ACTIONS = {
     "memory": "check that off-site pages engines train on link to luarss.dev",
     "retrieved_absent": "check the page exists and is indexed (Bing/IndexNow)",
@@ -95,6 +96,23 @@ def summarize_query(answer):
 
 def count_memory_runs(runs):
     return sum(1 for run in runs if not run.get("error") and not run.get("retrieved"))
+
+
+def merge_window(snapshots):
+    earlier_runs = {}
+    for snapshot in snapshots[:-1]:
+        for answer in normalize_answers(snapshot):
+            earlier_runs.setdefault(answer["query"], []).extend(answer.get("runs", []))
+    latest_answers = normalize_answers(snapshots[-1])
+    merged = [
+        {**answer, "runs": earlier_runs.get(answer["query"], []) + answer.get("runs", [])}
+        for answer in latest_answers
+    ]
+    return {"schema_version": 2, "answers": merged}
+
+
+def window_snapshots(snapshots, size=WINDOW_SNAPSHOTS):
+    return [merge_window(snapshots[max(0, end - size):end]) for end in range(1, len(snapshots) + 1)]
 
 
 def summarize_snapshot(snapshot):
@@ -192,7 +210,7 @@ def table_row(summary, states):
         summary["target_kind"],
         summary["state"],
         f"cited {summary['cited_runs']} of {summary['counted_runs']}",
-        f"{held} week{'s' if held != 1 else ''}",
+        f"{held} day{'s' if held != 1 else ''}",
         ", ".join(flags_for(states)) or "-",
         ACTIONS[summary["state"]],
     ]
@@ -214,7 +232,7 @@ def render_brief(date, snapshot_summaries):
     latest = snapshot_summaries[-1]
     previous = snapshot_summaries[-2] if len(snapshot_summaries) > 1 else None
     lines = [
-        f"# AEO brief {date} (ChatGPT via Treg, {len(snapshot_summaries)} snapshot(s))",
+        f"# AEO brief {date} (ChatGPT via Treg, {len(snapshot_summaries)} snapshot(s), {WINDOW_SNAPSHOTS}-day window)",
         "",
         format_memory_rate(*memory_rate(latest)),
         "",
@@ -256,7 +274,8 @@ def main():
     snapshots = load_snapshots(RESULTS_DIR)
     if not snapshots:
         raise SystemExit("no treg snapshots in results/")
-    snapshot_summaries = [summarize_snapshot(snapshot) for _, snapshot in snapshots]
+    windows = window_snapshots([snapshot for _, snapshot in snapshots])
+    snapshot_summaries = [summarize_snapshot(window) for window in windows]
     latest_date = snapshots[-1][0]
     text = render_brief(latest_date, snapshot_summaries)
     control = control_status(state_history(snapshot_summaries, CONTROL_QUERY))

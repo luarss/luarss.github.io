@@ -11,13 +11,14 @@ citations:
   and Copilot retrieval, so it's a proxy for whether those engines can find us.
 - **`treg_pull.py`** — asks ChatGPT each target query through
   [Treg](https://treg.to)'s daily free route (`treg.ai-search.chatgpt.scrape:free`,
-  30 free calls a day, never charged). Each query runs 3 times (24 calls), and
-  each run keeps the answer text, the sources, and whether it searched the web
+  30 free calls a day, never charged). Each query runs twice a day (two calls per
+  query, so at most 15 tracked queries), and each run keeps the answer text, the sources, and whether it searched the web
   (`retrieved`), cited `luarss.dev`, cited an owned page elsewhere
   (`owned_url_prefixes` in `targets.json`), or named the site.
-- **`brief.py`** — offline. Gives each query a state (memory, retrieved_absent,
-  owned_cited, named, cited), tracks how many weeks it has held, flags gaps held
-  for 3 weeks and confirmed moves up, checks the control query `shui song luar`,
+- **`brief.py`** — offline. Pools each query's runs over the last 3 daily
+  snapshots, gives it a state (memory, retrieved_absent, owned_cited, named,
+  cited), tracks how many days it has held, flags gaps held for 7 days and moves
+  up held for 3 days, checks the control query `shui song luar`,
   and writes `briefs/<date>.md`. It suggests action types only; it never writes
   site prose.
 - **`report.py`** — rolls up `results/` into a presence trend (no deps, offline).
@@ -30,7 +31,9 @@ stay a **manual** weekly check — the free apps, eyeballed.
 
 `targets.json` holds brand terms + topic queries to watch. `owned_url_prefixes` lists off-site pages that count as ours (GitHub, arXiv, dev.to). **Don't reword
 existing entries** once data accumulates — stable wording keeps runs comparable.
-Add new ones freely.
+Add new ones freely, up to 15 queries in total (brand terms included): 2 runs
+each stays within the free route's 30 calls a day. A monthly reminder issue
+(`.github/workflows/aeo-query-review.yml`) prompts a review of the list.
 
 ## Setup (one-time, all free)
 
@@ -64,7 +67,7 @@ The step is `continue-on-error`, so a Treg outage never blocks the Bing snapshot
 
 ## Run
 
-Automated: `.github/workflows/aeo.yml` runs weekly (Mondays) and on manual
+Automated: `.github/workflows/aeo.yml` runs daily (06:17 UTC) and on manual
 dispatch, committing new snapshots.
 
 Local:
