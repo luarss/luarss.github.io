@@ -32,7 +32,16 @@ jobs:
           BING_SITE_URL: ${{ vars.BING_SITE_URL }}
         run: python bing_pull.py
 
+      - name: Ask ChatGPT via Treg (free route)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: aeo
+        env:
+          TREG_API_KEY: ${{ secrets.TREG_API_KEY }}
+        run: python treg_pull.py
+
       - name: Commit snapshots
+        if: ${{ !cancelled() }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'

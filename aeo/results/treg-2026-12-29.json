@@ -1,0 +1,105 @@
+{
+  "source": "treg",
+  "collected_at": "2026-12-29T02:36:16.796285+00:00",
+  "site": "https://luarss.dev/",
+  "engine": "chatgpt",
+  "endpoint": "treg.ai-search.chatgpt.scrape:free",
+  "totals": {
+    "queries": 8,
+    "cited": 1,
+    "mentioned": 3,
+    "errors": 0,
+    "cost_usd": 0
+  },
+  "answers": [
+    {
+      "query": "shui song luar",
+      "target_kind": "brand",
+      "cited": true,
+      "mentioned": true,
+      "sources": [
+        {
+          "url": "https://luarss.dev/about/",
+          "label": "About"
+        },
+        {
+          "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
+          "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+        }
+      ],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa5efe9766dbbf38722a81b3493",
+      "error": null
+    },
+    {
+      "query": "luarss",
+      "target_kind": "brand",
+      "cited": false,
+      "mentioned": true,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa6151e768b991d3cc7188d0e6b",
+      "error": null
+    },
+    {
+      "query": "openroad llm assistant",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": false,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa67c0d76f68de287ac2226d63a",
+      "error": null
+    },
+    {
+      "query": "orassistant openroad rag chatbot",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": false,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa6ab997f0e9bd581ca4e22a68b",
+      "error": null
+    },
+    {
+      "query": "openroad mcp server",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": false,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa6d4187243a2cff45c223360f5",
+      "error": null
+    },
+    {
+      "query": "multi-agent research system for vc",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": false,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa702737169bb587c235521acba",
+      "error": null
+    },
+    {
+      "query": "production rag hybrid retrieval engineer singapore",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": false,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa771eb79dcac783978a61a91db",
+      "error": null
+    },
+    {
+      "query": "iros 2021 best paper tactile sensing",
+      "target_kind": "topic",
+      "cited": false,
+      "mentioned": true,
+      "sources": [],
+      "cost_usd": 0.0,
+      "call_id": "sf1_01a2bfa7b1b372d0ad4205c90fca6f87",
+      "error": null
+    }
+  ]
+}
