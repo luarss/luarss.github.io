@@ -1,20 +1,23 @@
 # AEO / SEO presence tracking
 
 Free, automated tracking of whether this site surfaces in the search indexes
-that AI answer engines retrieve from. This does **not** query ChatGPT /
-Perplexity / Gemini directly (no free API exposes their citations) — it tracks
-the upstream substrate:
+that AI answer engines retrieve from, plus one direct check of ChatGPT's
+citations:
 
 - **`gsc_pull.py`** — Google Search Console. Real Google data, including AI
   surfaces (AI Overviews) via the `searchAppearance` dimension where Google
   exposes them for the property.
 - **`bing_pull.py`** — Bing Webmaster Tools. Bing's index powers ChatGPT Search
   and Copilot retrieval, so it's a proxy for whether those engines can find us.
+- **`treg_pull.py`** — asks ChatGPT each target query through
+  [Treg](https://treg.to)'s daily free route (`treg.ai-search.chatgpt.scrape:free`,
+  30 free calls a day, never charged) and records whether the answer cites
+  `luarss.dev`. This is the one direct check of an AI engine's citations.
 - **`report.py`** — rolls up `results/` into a presence trend (no deps, offline).
 
 Each run writes one snapshot to `results/<source>-<date>.json`. Committed
-snapshots make git history the trend line. Consumer-engine citations (ChatGPT
-etc.) stay a **manual** weekly check — the free apps, eyeballed.
+snapshots make git history the trend line. Other engines (Perplexity, Gemini)
+stay a **manual** weekly check — the free apps, eyeballed.
 
 ## Fixed targets
 
@@ -45,6 +48,12 @@ steps below.
 3. GitHub repo secrets/variables:
    - Secret `BING_API_KEY` = the key.
    - Variable `BING_SITE_URL` = `https://luarss.dev/`.
+
+### Treg (ChatGPT citations)
+1. Sign up at <https://treg.to> and create a team API key.
+2. GitHub repo secret `TREG_API_KEY` = the key.
+
+The step is `continue-on-error`, so a Treg outage never blocks the Bing snapshot.
 
 ## Run
 
