@@ -13,5 +13,14 @@
     "production rag hybrid retrieval engineer singapore",
     "iros 2021 best paper tactile sensing"
   ],
-  "competitors": []
+  "competitors": [],
+  "owned_url_prefixes": [
+    "https://github.com/luarss",
+    "https://github.com/The-OpenROAD-Project/OpenROAD-MCP",
+    "https://arxiv.org/abs/2410.03845",
+    "https://arxiv.org/abs/2106.00489",
+    "https://arxiv.org/pdf/2410.03845",
+    "https://arxiv.org/pdf/2106.00489",
+    "https://dev.to/luarss"
+  ]
 }

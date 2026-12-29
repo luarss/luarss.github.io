@@ -40,12 +40,18 @@ jobs:
           TREG_API_KEY: ${{ secrets.TREG_API_KEY }}
         run: python treg_pull.py
 
+      - name: Write diagnose brief
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: aeo
+        run: python brief.py
+
       - name: Commit snapshots
         if: ${{ !cancelled() }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add aeo/results
+          git add aeo/results aeo/briefs
           if git diff --cached --quiet; then
             echo "no new snapshots"
           else

@@ -1,13 +1,18 @@
 {
   "source": "treg",
-  "collected_at": "2026-12-29T02:36:16.796285+00:00",
+  "collected_at": "2026-12-29T02:52:03.666622+00:00",
+  "schema_version": 2,
   "site": "https://luarss.dev/",
   "engine": "chatgpt",
   "endpoint": "treg.ai-search.chatgpt.scrape:free",
+  "runs_per_query": 3,
   "totals": {
     "queries": 8,
-    "cited": 1,
+    "runs": 24,
+    "cited": 2,
     "mentioned": 3,
+    "retrieved": 6,
+    "owned_cited": 3,
     "errors": 0,
     "cost_usd": 0
   },
@@ -15,91 +20,524 @@
     {
       "query": "shui song luar",
       "target_kind": "brand",
-      "cited": true,
-      "mentioned": true,
-      "sources": [
+      "cited_runs": 2,
+      "mentioned_runs": 3,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
         {
-          "url": "https://luarss.dev/about/",
-          "label": "About"
+          "answer": "Are you referring to Shui Song Luar?\n\nHe is a Singapore-based AI engineer and software developer, currently a founding engineer at SoraNova. He previously studied at Nanyang Technological University (NTU) and National University of Singapore (NUS).\n\nYou can find more about him here:\n\nPersonal website\n\nLinkedIn profile\n\nWhat would you like to know about him?",
+          "sources": [
+            {
+              "url": "https://luarss.dev/about/",
+              "label": "About"
+            },
+            {
+              "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
+              "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+            }
+          ],
+          "retrieved": true,
+          "cited": true,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb0e3cd7aef990728b8d17e6ba7",
+          "error": null
         },
         {
-          "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
-          "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+          "answer": "Are you referring to Shui Song Luar?\n\nHe is a Singapore-based AI engineer and researcher, associated with:\n\nSoraNova AI (Founding Engineer).\n\nNational University of Singapore (Master's in Computer Science).\n\nRobotics research that won an IROS 2021 Best Paper Award.\n\nYou can find his personal website.\n\nIs this the person you're looking for?",
+          "sources": [
+            {
+              "url": "https://luarss.dev/about/",
+              "label": "About"
+            },
+            {
+              "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
+              "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+            }
+          ],
+          "retrieved": true,
+          "cited": true,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb2876a7b05987ed6e08025a7fe",
+          "error": null
+        },
+        {
+          "answer": "Do you mean Shui Song Luar, the AI engineer and software developer from Singapore, or something else?\n\nHere is his personal website: Shui Song Luar – Personal Website.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb4fa487c928478615c3a44fa39",
+          "error": null
         }
-      ],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa5efe9766dbbf38722a81b3493",
-      "error": null
+      ]
     },
     {
       "query": "luarss",
       "target_kind": "brand",
-      "cited": false,
-      "mentioned": true,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa6151e768b991d3cc7188d0e6b",
-      "error": null
+      "cited_runs": 1,
+      "mentioned_runs": 3,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 1,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Did you mean Luarss, the GitHub username, or was “luarss” a typo?\n\nWhat would you like to know?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb1088076dd8904fdccfda9d8e1",
+          "error": null
+        },
+        {
+          "answer": "The search for **“luarss”** found several results, most notably\\:\n\n1. **[Shui Song Luar](https://luarss.dev/about/?utm_source=chatgpt.com)** — AI engineer and founding engineer at SoraNova.\n2. **[GitHub – luarss](https://github.com/luarss/magicport-ta?utm_source=chatgpt.com)** — Open-source projects, including MagicPort.\n3. **[Free LLM Router](https://github.com/luarss/free-llm-router?utm_source=chatgpt.com)** — A tool for routing requests across free AI model providers.\n4. **[PyPI – luarss](https://pypi.org/user/luarss/?utm_source=chatgpt.com)** — Python developer profile.\n\nAre you looking for the person Shui Song Luar, their GitHub projects, or something else?",
+          "sources": [
+            {
+              "url": "https://luarss.dev/about/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/luarss/magicport-ta?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/luarss/free-llm-router?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://pypi.org/user/luarss/?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": true,
+          "owned_cited": true,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb2c4db7f2c840ea5f26abc1c57",
+          "error": null
+        },
+        {
+          "answer": "Did you mean Luarss (a GitHub username/developer), or was “luarss” a typo? What are you looking for?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb51e917dfba57e01c6f10ee583",
+          "error": null
+        }
+      ]
     },
     {
       "query": "openroad llm assistant",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": false,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa67c0d76f68de287ac2226d63a",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 1,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Are you referring to OpenROAD-Assistant, the LLM-powered AI assistant for semiconductor chip design and physical design automation?\n\nThere are three related projects worth distinguishing:\n\n1. OpenROAD-Assistant (2024)\n\nResearch project\n\nBased on Meta's Llama 3 8B.\n\nUses Retrieval-Augmented Fine-Tuning (RAFT).\n\nAnswers OpenROAD questions in natural language.\n\nGenerates Python scripts using OpenROAD APIs.\n\nDesigned for VLSI physical design workflows.\n\nResources:\n\nModel and downloadable files\n\nGitHub repository\n\nResearch paper\n\n2. ORAssistant (2024)\n\nA RAG-based conversational assistant for:\n\nOpenROAD installation and troubleshooting.\n\nTcl commands and flow configuration.\n\nYosys, OpenSTA and KLayout.\n\nRTL-to-GDSII workflows.\n\nResearch: ORAssistant paper on arXiv.\n\n3. OpenROAD MCP (newer integration)\n\nConnects AI assistants directly to OpenROAD tools through the Model Context Protocol.\n\nOpenROAD MCP GitHub repository.\n\nWhat are you looking to do?\n\nInstall and run OpenROAD-Assistant locally.\n\nBuild your own LLM assistant for OpenROAD.\n\nFine-tune an LLM on OpenROAD documentation and Tcl commands.\n\nConnect ChatGPT/Claude to OpenROAD using MCP.\n\nCompare OpenROAD-Assistant, ORAssistant and OpenROAD-Agent.\n\nI can walk you through the architecture, setup, models and implementation.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb1257073d49c0949ae6abe55bc",
+          "error": null
+        },
+        {
+          "answer": "There are several LLM-powered projects associated with **OpenROAD**, the open-source RTL-to-GDSII electronic design automation (EDA) platform. The two most relevant are ORAssistant and OpenROAD-Agent.\n\n## 1\\. ORAssistant – Conversational LLM assistant\n\n(Best for documentation and Q&amp;A)\n\n![Generative AI for Semiconductor Design and Verification | AWS for Industries](https://images.openai.com/static-rsc-4/TFvBO1lEOY__xUqrS6HfEAC6qPRxDb92VN_vr_6rFppN5U105XTWAULw2sXv5Gokw4VpPX9jQihX6LQJtySJ9kmb2__KaG8MtsoUU6EltdGMfbNXwwYzNiwJqsJcml5jU1Uz7Rm84PZRCQxTDkbKDQBcF9ob_u5Myy_ryvgH3WITiO2kGOQPLc3oyp3v5I0O?purpose=fullsize)\n\n- **Purpose\\:** Answer questions about OpenROAD and its design flows.\n- **Architecture\\:** Retrieval-Augmented Generation (RAG).\n- **Base LLM\\:** Google Gemini.\n- **Knowledge sources\\:** OpenROAD, OpenROAD-flow-scripts, Yosys, OpenSTA, and KLayout documentation.\n- **Capabilities\\:** Installation assistance, command explanations, flow configuration, and troubleshooting.\n\nResources\\:\n\n- [ORAssistant research paper (arXiv)](https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com)\n- [ORAssistant GitHub repository](https://github.com/OpenROAD-Assistant/ORAssistant)\n- [Architecture and implementation report](https://ucsc-ospo.github.io/report/osre24/ucsd/openroad/20240719-palaniappan-r/?utm_source=chatgpt.com)\n\n## 2\\. OpenROAD-Agent – LLM for script generation\n\n(Best for automated design scripting)\n\n![OpenROAD: Bridging the Gap for Semiconductor Startups - Electrical Engineering News and Products](https://images.openai.com/static-rsc-4/LewE60Kt7C6ovhlv-w1J6UVRytFyF5w3yh3ETbh_MF8sjMXaYWUhEas7HpZ802DxzrDO1uK2HOQafHxQGO3H4_DygwcEzANrJyCkTs0vGFNIglaF-d2_iLeY8rpTamf-ergeJaEi4HX5CbZ1YgKPckYM9cQlzPx9z8e7x9qXL8tZDOJoHHP9Tu01wgKEV4yY?purpose=fullsize)\n\nThis is a more execution-oriented approach.\n\n- Uses Qwen2.5-Coder.\n- Generates Python scripts for OpenROAD.\n- Executes scripts and detects errors.\n- Iteratively corrects generated code using tool feedback.\n- Uses supervised and reinforcement learning.\n\nRepository: [OpenROAD-Agent on GitHub](https://github.com/OpenROAD-Assistant/OpenROAD-Agent/blob/main/README.md?utm_source=chatgpt.com)\n\n## 3\\. OpenROAD-MCP – Connect an AI assistant to OpenROAD\n\n(Best for interactive tool integration)\n\nThis project exposes OpenROAD functionality through the Model Context Protocol (MCP).\n\nFeatures\\:\n\n- Execute OpenROAD commands.\n- Manage design sessions.\n- Inspect execution history.\n- Track design metrics.\n- Connect compatible AI assistants such as Claude and Cursor.\n\nRepository: [OpenROAD-MCP GitHub](https://github.com/The-OpenROAD-Project/OpenROAD-MCP?utm_source=chatgpt.com)\n\n## Comparison\n\n| Feature | ORAssistant | OpenROAD-Agent | OpenROAD-MCP |\n|--------|--------|--------|--------|\n| Documentation Q&amp;A | Yes | Limited | Through LLM |\n| RAG | Yes | Research-dependent | No built-in requirement |\n| Script generation | Yes | Yes | LLM-dependent |\n| Execute OpenROAD | Not primary focus | Yes | Yes |\n| Error correction | Response-level | Iterative | Client-dependent |\n| Tool integration | Chatbot | Agent | MCP |\n\n\n## My recommendation\n\nIf you're researching an LLM assistant for physical design automation, I'd investigate these together\\:\n\n1. ORAssistant for documentation retrieval and domain knowledge.\n2. OpenROAD-Agent for script generation and iterative correction.\n3. OpenROAD-MCP for connecting an LLM to a live OpenROAD environment.\n\n**One question\\:** Are you primarily interested in\\:\n\n- **A.** Installing and running an existing OpenROAD LLM assistant.\n- **B.** Building your own ChatGPT-like assistant for OpenROAD.\n- **C.** Developing an autonomous agent that generates, executes, debugs, and optimizes RTL-to-GDSII flows.\n- **D.** Comparing research papers, models, datasets, and benchmark results.",
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/OpenROAD-Assistant/ORAssistant",
+              "label": ""
+            },
+            {
+              "url": "https://ucsc-ospo.github.io/report/osre24/ucsd/openroad/20240719-palaniappan-r/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/OpenROAD-Assistant/OpenROAD-Agent/blob/main/README.md?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/The-OpenROAD-Project/OpenROAD-MCP?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": true,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb2f0387290b3142200f44db8ff",
+          "error": null
+        },
+        {
+          "answer": "There are two notable projects called OpenROAD LLM Assistant, both focused on using AI to help with semiconductor physical design and EDA workflows.\n\n1. OpenROAD-Assistant (LLM chatbot)\n\nResearch project\n\nAn open-source AI assistant developed for the OpenROAD physical-design toolchain.\n\nBuilt on Llama 3 8B.\n\nUses retrieval-aware fine-tuning (RAFT).\n\nAnswers OpenROAD questions in natural language.\n\nGenerates Python scripts using OpenROAD APIs.\n\nHelps with physical-design tasks.\n\nLinks:\n\nOpenROAD-Assistant model and downloads\n\nGitHub repository\n\nPublished research paper\n\n2. OpenROAD Agent\n\nLLM agent\n\nA more execution-oriented approach that:\n\nGenerates OpenROAD scripts.\n\nExecutes scripts.\n\nDetects errors.\n\nUses tool feedback to correct generated code.\n\nRepository: OpenROAD-Agent on GitHub\n\n3. OpenROAD MCP Server\n\nConnects AI assistants such as Claude and Cursor directly to OpenROAD tools through MCP.\n\nOpenROAD MCP GitHub repository\n\nWhich are you interested in?\n\nInstalling and running OpenROAD-Assistant locally.\n\nBuilding your own OpenROAD LLM assistant.\n\nFine-tuning an LLM on OpenROAD Tcl/Python documentation.\n\nConnecting ChatGPT or Claude to OpenROAD.\n\nUsing an LLM to automate RTL-to-GDSII physical design.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb58e1d737fbf8740c48b1b8c4a",
+          "error": null
+        }
+      ]
     },
     {
       "query": "orassistant openroad rag chatbot",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": false,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa6ab997f0e9bd581ca4e22a68b",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 3,
+      "owned_cited_runs": 3,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Are you referring to ORAssistant — the RAG-based chatbot for OpenROAD, an open-source Electronic Design Automation (EDA) assistant?\n\nWhat is ORAssistant?\n\nORAssistant is an AI chatbot designed to answer questions about OpenROAD and the RTL-to-GDSII chip-design flow.\n\nIt uses Retrieval-Augmented Generation (RAG) to retrieve technical information from documentation and generate context-aware answers.\n\nArchitecture\n\nmermaid\n\nflowchart TD\nA[User Query] --> B[LLM Query Router]\nB --> C[Retriever Selection]\nC --> D[Vector Search]\nC --> E[BM25 Search]\nC --> F[MMR Search]\nD --> G[Document Reranker]\nE --> G\nF --> G\nG --> H[Relevant Context]\nH --> I[LLM]\nI --> J[Chatbot Response]\n\nMain components\n\nLLM: Generates answers.\n\nVector database: Stores embedded documentation.\n\nHybrid retrieval: Semantic, BM25, and MMR search.\n\nReranker: Selects the most relevant documents.\n\nLangGraph: Routes questions to specialized retrievers.\n\nStreamlit: Provides the chatbot interface.\n\nUseful resources\n\nORAssistant GitHub repository — source code and installation instructions.\n\nORAssistant RAG dataset — documentation and EDA knowledge base.\n\nORAssistant research paper — architecture and evaluation.\n\nOpenROAD-Assistant — a separate LLM fine-tuning project.\n\nWhat would you like to do?\n\nBuild ORAssistant from scratch.\n\nInstall and run the existing ORAssistant project.\n\nUnderstand its RAG architecture in detail.\n\nImprove its retrieval accuracy and chatbot responses.\n\nCreate a new OpenROAD RAG chatbot using LangChain or LangGraph.\n\nI can walk you through the implementation step by step.",
+          "sources": [
+            {
+              "url": "https://github.com/The-OpenROAD-Project/ORAssistant",
+              "label": "GitHub - The-OpenROAD-Project/ORAssistant: OpenROAD's Chatbot Assistant"
+            },
+            {
+              "url": "https://arxiv.org/abs/2410.03845",
+              "label": "ORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": true,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb14f1d7971b636966e38bed8bc",
+          "error": null
+        },
+        {
+          "answer": "The project you're looking for is likely **ORAssistant — a RAG-based chatbot for OpenROAD**, an open-source Electronic Design Automation (EDA) platform used for chip design.\n\n## 1\\. ORAssistant – OpenROAD RAG Chatbot\n\n(Open source) (RAG-based)\n\n![GitHub - OpenROAD-Assistant/OpenROAD-Assistant · GitHub](https://images.openai.com/static-rsc-4/itXfTpjLLMhV2NEH8JubmZ0BWW4m8w_1SiHpXrr6s9WzCZpFOG_ke69klsPEFs8diF_Z0VyZ3BHDBHuGf-bLbm7EgFL1vq1-YgvQ18bp-378ii33xu518RmxnybzUAkXWrCr8jPKUEh6GrJHkWdbXv3MwJDi5vumftdZDVpqd78oSrO5_gxeJB5vlrDHJEnn?purpose=fullsize)\n\n**GitHub repository\\:** [The-OpenROAD-Project/ORAssistant](https://github.com/The-OpenROAD-Project/ORAssistant?utm_source=chatgpt.com)\n\n**Research paper\\:** [ORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD](https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com)\n\n### Key features\n\n- Answers questions about OpenROAD and OpenROAD-flow-scripts.\n- Retrieves relevant documentation using RAG.\n- Supports installation and troubleshooting.\n- Helps with Tcl commands, flow setup, and execution.\n- Integrates documentation from Yosys, OpenSTA, and KLayout.\n- Uses a conversational LLM interface.\n\n## 2\\. Architecture\n\n**User Question**\n\n**LLM Router / Query Classification**\n\n**RAG Retrieval System**\n\nVector database + semantic retrieval\n\nOpenROAD Docs\n\nORFS Docs\n\nYosys Docs\n\nOpenSTA Docs\n\nKLayout Docs\n\nGitHub Issues\n\n**LLM Response Generation**\n\n**Conversational Answer**\n\n[github.com](https://github.com/The-OpenROAD-Project/ORAssistant?utm_source=chatgpt.com)[ucsc-ospo.github.io](https://ucsc-ospo.github.io/report/osre24/ucsd/openroad/20240827-palaniappan-r/?utm_source=chatgpt.com)[arxiv.org](https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com)\n\n## 3\\. Important resources\n\n| Resource | Link |\n|--------|--------|\n| Source code | [GitHub](https://github.com/The-OpenROAD-Project/ORAssistant?utm_source=chatgpt.com) |\n| RAG dataset | [Hugging Face](https://huggingface.co/datasets/The-OpenROAD-Project/ORAssistant_RAG_Dataset?utm_source=chatgpt.com) |\n| Research paper | [arXiv](https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com) |\n| Architecture documentation | [UCSC OSPO](https://ucsc-ospo.github.io/report/osre24/ucsd/openroad/20240827-palaniappan-r/?utm_source=chatgpt.com) |\n| OpenROAD Assistant LLM | [GitHub](https://github.com/OpenROAD-Assistant/OpenROAD-Assistant?utm_source=chatgpt.com) |\n\n\n## 4\\. What would you like to explore?\n\nI can help you with the technical implementation of ORAssistant\\:\n\n1. **Installation\\:** Run the existing OpenROAD RAG chatbot locally.\n2. **Architecture\\:** Understand its LangGraph, retriever, vector database, and LLM components.\n3. **Implementation\\:** Build a similar chatbot using Python, LangChain/LangGraph, FAISS or Chroma, and an LLM.\n4. **Improvement\\:** Extend it with better retrieval, reranking, citations, and Tcl script generation.\n\nMy recommendation is to start with the existing ORAssistant GitHub repository and understand its RAG architecture before building a customized version.",
+          "sources": [
+            {
+              "url": "https://github.com/The-OpenROAD-Project/ORAssistant?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://arxiv.org/abs/2410.03845?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://ucsc-ospo.github.io/report/osre24/ucsd/openroad/20240827-palaniappan-r/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://huggingface.co/datasets/The-OpenROAD-Project/ORAssistant_RAG_Dataset?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/OpenROAD-Assistant/OpenROAD-Assistant?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": true,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb36387777c9dd1fc577aae6e34",
+          "error": null
+        },
+        {
+          "answer": "ORAssistant is an open-source, RAG-based chatbot developed for OpenROAD, the open-source electronic design automation (EDA) platform used for ASIC physical design.\n\nThere are two related projects worth distinguishing.\n\n1. ORAssistant – OpenROAD RAG Chatbot\n\nOpen-source project\n\nGitHub: The-OpenROAD-Project/ORAssistant\n\nIts purpose is to answer technical questions about:\n\nOpenROAD installation and configuration.\n\nOpenROAD-flow-scripts (ORFS).\n\nTcl commands and usage.\n\nPhysical design flow.\n\nOpenSTA timing analysis.\n\nYosys synthesis.\n\nKLayout and debugging.\n\nRAG architecture\n\nUser Query\n\nLLM Query Router (LangGraph)\n\nSpecialized Retrieval Tools\n\nOpenROAD · ORFS · Yosys · OpenSTA · KLayout\n\nRelevant Documents from Vector Store\n\nLLM (Google Gemini)\n\nContext-Aware Chatbot Response\n\nTechnology stack\n\nComponent\n\nTechnology\n\nLLM\n\nGoogle Gemini\n\nAgent orchestration\n\nLangGraph\n\nArchitecture\n\nRAG\n\nBackend\n\nPython\n\nFrontend\n\nStreamlit\n\nEmbeddings\n\nHugging Face / Google\n\nKnowledge base\n\nOpenROAD and EDA documentation\n\nHow to run it\n\nbash\n\ngit clone https://github.com/The-OpenROAD-Project/ORAssistant.git\n\ncd ORAssistant\n\ncd backend\ncp .env.example .env\n\npython build_docs.py\n\npython main.py\n\nThen start the frontend:\n\nbash\n\ncd frontend\ncp .env.example .env\n\nmake init\n\nuv run streamlit run streamlit_app.py\n\nThe backend runs on port 8000 by default.\n\n2. OpenROAD-Assistant – Fine-tuned LLM\n\nThis is a separate research project.\n\nOpenROAD-Assistant GitHub\n\nIt uses:\n\nLlama 3 8B.\n\nLoRA fine-tuning.\n\nRetrieval-Aware Fine-Tuning (RAFT).\n\nQuestion-answer and script-generation adapters.\n\nOpenROAD-specific datasets.\n\n3. Research paper\n\nORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD (2024)\n\nThis paper explains the chatbot architecture, dataset construction, retrieval strategy, and evaluation.\n\nWhat would you like to explore next?\n\nORAssistant complete source-code walkthrough.\n\nDetailed RAG architecture and implementation.\n\nHow to build your own OpenROAD RAG chatbot using LangChain/LangGraph.\n\nHow to improve ORAssistant with agentic AI, MCP, and automated Tcl script generation.",
+          "sources": [
+            {
+              "url": "https://github.com/The-OpenROAD-Project/ORAssistant",
+              "label": "GitHub - The-OpenROAD-Project/ORAssistant: OpenROAD's Chatbot Assistant"
+            },
+            {
+              "url": "https://arxiv.org/abs/2410.03845",
+              "label": "ORAssistant: A Custom RAG-based Conversational Assistant for OpenROAD"
+            },
+            {
+              "url": "https://zenodo.org/records/13265165",
+              "label": "OpenROAD-Assistant: An Open-Source Large Language Model for Physical Design Tasks"
+            },
+            {
+              "url": "https://zenodo.org/records/13293473",
+              "label": "OpenROAD-Assistant: An Open-Source Large Language Model for Physical Design Tasks"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": true,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb5b6137a2f85b7dc93026f4acc",
+          "error": null
+        }
+      ]
     },
     {
       "query": "openroad mcp server",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": false,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa6d4187243a2cff45c223360f5",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 0,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "OpenROAD MCP Server\n\nThe OpenROAD MCP Server is an MCP server developed by The OpenROAD Project. It connects AI assistants to OpenROAD and OpenROAD-flow-scripts (ORFS) for semiconductor physical design automation.\n\nOpen sourceBSD-3-ClauseTypeScript / Node.js\n\nOfficial repository: The-OpenROAD-Project/OpenROAD-MCP\n\nWhat it supports\n\nInteractive OpenROAD command execution.\n\nPersistent design sessions.\n\nSession management and inspection.\n\nCommand history and performance metrics.\n\nVisualization of physical-design reports.\n\nIntegration with Claude, Cursor, VS Code and other MCP clients.\n\nInstallation\n\nRequirements:\n\nNode.js 22+\n\nOpenROAD installed and available in PATH.\n\nOpenROAD-flow-scripts (ORFS), optional but recommended.\n\nFor most MCP clients, the configuration is:\n\njson\n\n{\n\"mcpServers\": {\n\"openroad-mcp\": {\n\"command\": \"npx\",\n\"args\": [\"-y\", \"openroad-mcp\"]\n}\n}\n}\n\nFor Claude Code:\n\nbash\n\nclaude mcp add --transport stdio openroad-mcp -- npx -y openroad-mcp\n\nAvailable MCP tools\n\nTool\n\nPurpose\n\ncreate_interactive_session\n\nCreate a design session\n\ninteractive_openroad_query\n\nQuery OpenROAD\n\ninteractive_openroad_exec\n\nExecute commands\n\nlist_interactive_sessions\n\nList sessions\n\ninspect_interactive_session\n\nInspect sessions\n\nget_session_history\n\nRetrieve command history\n\nget_session_metrics\n\nRetrieve performance metrics\n\nlist_report_images\n\nList report images\n\nread_report_image\n\nRead report images\n\nUseful resources\n\nGitHub repository\n\nMCP API reference\n\nArchitecture documentation\n\nSecurity documentation\n\nWhat would you like to do with it?\n\nI can help you set up OpenROAD MCP for ChatGPT, Claude Code, Cursor, or VS Code, or build a custom MCP integration for RTL-to-GDSII design automation.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb194257095a3521716a5f0432f",
+          "error": null
+        },
+        {
+          "answer": "OpenROAD MCP Server is an open-source Model Context Protocol (MCP) server that connects AI assistants (Claude, Cursor, VS Code Copilot, etc.) directly to OpenROAD and OpenROAD-flow-scripts (ORFS) for chip physical-design automation.\n\nOpen sourceBSD-3-ClauseTypeScript / Node.js\n\nOfficial repository\n\nThe-OpenROAD-Project/OpenROAD-MCP on GitHub\n\nWhat it supports\n\nInteractive OpenROAD Tcl command execution.\n\nPersistent OpenROAD sessions.\n\nRTL-to-GDS physical-design workflows through ORFS.\n\nTiming and performance report analysis.\n\nReport image visualization.\n\nMultiple concurrent design sessions.\n\nInstallation\n\nRequirements:\n\nNode.js 22+\n\nOpenROAD installed and available in PATH\n\nORFS (optional, recommended)\n\nStandard MCP configuration:\n\njson\n\n{\n\"mcpServers\": {\n\"openroad-mcp\": {\n\"command\": \"npx\",\n\"args\": [\"-y\", \"openroad-mcp\"]\n}\n}\n}\n\nDocker alternative:\n\nbash\n\ndocker run --rm -i \\\nghcr.io/the-openroad-project/openroad-mcp:latest\n\nAvailable MCP tools\n\nTool\n\nPurpose\n\ncreate_interactive_session\n\nStart OpenROAD\n\ninteractive_openroad_query\n\nRead-only queries\n\ninteractive_openroad_exec\n\nExecute Tcl commands\n\nlist_interactive_sessions\n\nList sessions\n\ninspect_interactive_session\n\nInspect sessions\n\nget_session_history\n\nRetrieve command history\n\nget_session_metrics\n\nPerformance metrics\n\nlist_report_images\n\nFind report images\n\nread_report_image\n\nRead report images\n\nSource: API reference.\n\nWhat are you trying to do with OpenROAD MCP?\n\nInstall and configure it with Claude Code, Cursor, or ChatGPT.\n\nBuild your own OpenROAD MCP server in Python or TypeScript.\n\nConnect AI agents to RTL-to-GDSII workflows.\n\nAutomate floorplanning, placement, CTS, routing, and timing analysis.\n\nUnderstand the MCP architecture and how its tools work.\n\nI can walk you through the implementation and configuration step by step.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb3a61c78019f59891c7dab75ce",
+          "error": null
+        },
+        {
+          "answer": "The OpenROAD MCP Server is an open-source Model Context Protocol (MCP) server that connects AI assistants to OpenROAD and OpenROAD-flow-scripts (ORFS) for semiconductor physical design automation.\n\nOpen sourceBSD-3-ClauseTypeScript / Node.js\n\nOfficial repository\n\nOpenROAD MCP Server – GitHub\n\nWhat it does\n\nExecute interactive OpenROAD Tcl commands.\n\nCreate and manage multiple OpenROAD sessions.\n\nAnalyze timing and physical-design reports.\n\nTrack command history and performance metrics.\n\nVisualize report images from ORFS runs.\n\nInstallation\n\nRequirements\n\nNode.js 22+\n\nOpenROAD installed and available in PATH.\n\nOpenROAD-flow-scripts (optional, recommended).\n\nMCP configuration\n\njson\n\n{\n\"mcpServers\": {\n\"openroad-mcp\": {\n\"command\": \"npx\",\n\"args\": [\"-y\", \"openroad-mcp\"]\n}\n}\n}\n\nAvailable MCP tools\n\ncreate_interactive_session\n\ninteractive_openroad_query\n\ninteractive_openroad_exec\n\nlist_interactive_sessions\n\ninspect_interactive_session\n\nget_session_history\n\nget_session_metrics\n\nlist_report_images\n\nread_report_image\n\nterminate_interactive_session\n\nDocumentation: API Reference · Quick Start Guide\n\nWhat are you trying to do?\n\nI can help you configure OpenROAD MCP for:\n\nClaude Desktop – connect OpenROAD to Claude.\n\nCursor – integrate AI-assisted physical design.\n\nChatGPT – explore connecting OpenROAD through an MCP-compatible setup.\n\nCustom MCP client – build your own AI-driven EDA agent.\n\nRTL-to-GDSII automation – use AI to orchestrate synthesis, floorplanning, placement, CTS, routing, and timing analysis.\n\nWhich setup are you targeting?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb61a8b76e9a82e27e413f6bb80",
+          "error": null
+        }
+      ]
     },
     {
       "query": "multi-agent research system for vc",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": false,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa702737169bb587c235521acba",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Multi-agent research system for VC (Venture Capital)\n\nA multi-agent research system for venture capital is an AI-powered investment research platform where specialized agents work together to identify startups, evaluate markets, conduct due diligence, analyze founders, and generate investment recommendations.\n\nThe goal is to build an AI investment analyst team that continuously researches the startup ecosystem and helps VC investors make better, faster investment decisions.\n\n1. Proposed system architecture\n\nVC Research Orchestrator\n\nCoordinates agents, assigns research tasks, resolves conflicting findings\n\nDeal sourcing agent\n\nFind promising startups and emerging companies\n\nMarket research agent\n\nTAM, trends, competition and market timing\n\nFounder intelligence agent\n\nFounder experience, track record and team\n\nCompetitive intelligence agent\n\nCompetitors, positioning and differentiation\n\nFinancial analysis agent\n\nRevenue, unit economics and valuation\n\nDue diligence agent\n\nRisks, verification and red flags\n\nInvestment committee agent\n\nSynthesizes evidence, challenges assumptions and produces an investment thesis\n\nVC Research Dashboard\n\nDeal scorecards · Investment memos · Founder profiles · Alerts · Watchlists\n\n2. How the agents should collaborate\n\nI recommend a supervisor + specialist agents + adversarial review architecture rather than letting agents independently produce reports.\n\nExample: evaluating an AI startup.\n\nThe sourcing agent identifies a company.\n\nThe screening agent checks whether it fits the fund's thesis.\n\nThe market agent researches the opportunity and market size.\n\nThe founder agent evaluates the founding team.\n\nThe competitive agent maps competitors and substitutes.\n\nThe financial agent examines traction, revenue, burn and valuation.\n\nThe diligence agent verifies claims and identifies missing evidence.\n\nThe bear-case agent argues against investing.\n\nThe investment committee agent synthesizes the findings and drafts a recommendation.\n\nImportant: Agents should share evidence, not simply share conclusions. Each material claim should have a source, date, confidence level and verification status.\n\n3. Suggested technology stack\n\nLayer\n\nRecommended technology\n\nAgent orchestration\n\nLangGraph\n\nLLMs\n\nOpenAI / Anthropic\n\nResearch\n\nWeb search, Tavily, Exa\n\nStartup data\n\nCrunchbase, Dealroom, Harmonic\n\nFinancial data\n\nSEC EDGAR, company filings\n\nDocument processing\n\nUnstructured, Docling\n\nDatabase\n\nPostgreSQL\n\nVector search\n\npgvector\n\nBackend\n\nPython, FastAPI\n\nDashboard\n\nNext.js\n\nWorkflow scheduling\n\nTemporal / Celery\n\nCRM integration\n\nAffinity / Attio\n\nArchitecture principles\n\nUse independent agents for specialized research.\n\nUse shared memory for company facts and deal history.\n\nUse structured outputs rather than free-form agent conversations.\n\nKeep source citations attached to individual claims.\n\nRun independent fact-checking before producing investment memos.\n\nMaintain human approval gates before investment decisions.\n\n4. What the final research output should look like\n\nEvery startup should have a standardized investment scorecard.\n\nCategory\n\nWeight\n\nMarket opportunity\n\n20%\n\nFounder quality\n\n20%\n\nProduct differentiation\n\n15%\n\nTraction and growth\n\n20%\n\nCompetitive positioning\n\n10%\n\nFinancial health\n\n10%\n\nStrategic fit\n\n5%\n\nTotal\n\n100%\n\nThe system should produce:\n\nInvestment thesis\n\nCompany overview\n\nFounder background\n\nMarket sizing and market trends\n\nCompetitive landscape\n\nBusiness model\n\nFinancial analysis\n\nFundraising history and valuation\n\nKey risks and red flags\n\nBull case versus bear case\n\nFollow-up questions for founders\n\nInvestment recommendation\n\nAvoid treating the numerical score as a probability of success. It should be a transparent prioritization mechanism calibrated against the fund's historical investment decisions.\n\n5. Multi-agent research loop\n\nOne particularly interesting design is to make agents challenge each other's conclusions.\n\nmermaid\n\nflowchart TD\nA[Startup / Deal Input] --> B[Research Orchestrator]\nB --> C[Parallel Research Agents]\nC --> D[Evidence Repository]\nD --> E[Thesis Analyst]\nD --> F[Bear Case Analyst]\nE --> G[Debate and Challenge]\nF --> G\nG --> H[Fact Checker]\nH --> I{Evidence sufficient?}\nI -->|No| B\nI -->|Yes| J[Investment Memo]\nJ --> K[Human Investment Committee]\n\nThis approach has an interesting research precedent: the 2026 paper DIALECTIC: A Multi-Agent System for Startup Evaluation explores structured startup fact gathering, investment arguments, simulated debate and ranking.\n\n6. Existing projects worth studying\n\nThese are useful starting points for building rather than reinventing everything.\n\n1. FastVC\n\nOpen-source venture capital agent system covering startup discovery, screening, round modeling, diligence and portfolio workflows.\n\nStudy first\n\n2. Investment Memo Orchestrator\n\nLangGraph-based multi-agent investment memo generation, with research, citations, validation and enrichment.\n\n3. Micro – Agentic Startup Investing\n\nAgent workflows, investment skills and integrations for venture investors.\n\n4. Vela OS\n\nAn example of an AI-native venture investment platform integrating sourcing, research and decision support.\n\n7. My recommended MVP\n\nI would build the first version around five capabilities:\n\nStartup discovery: Find companies based on a VC investment thesis.\n\nAutomated research: Research founders, markets, competitors and funding.\n\nDeal evaluation: Score companies against investment criteria.\n\nInvestment memo generation: Produce evidence-backed investment reports.\n\nContinuous monitoring: Detect company developments, new funding, hiring and market signals.\n\nStart with one orchestrator and five specialist agents. Add more agents only when they provide measurable improvements.\n\nAn important engineering consideration is to benchmark the system against actual analyst work. For example, the Startup Agent Benchmark (SAB) examines evidence retrieval, source attribution, handling of missing information and startup ranking.\n\n8. Let's define what kind of VC research system to build\n\nThere are three substantially different product directions:\n\nMy preferred direction is an evidence-driven VC research platform where agents operate like a team of investment analysts, with a human GP retaining final investment authority.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb1c61574828ac90702aa9c28c5",
+          "error": null
+        },
+        {
+          "answer": "# Multi-agent AI research systems for venture capital (VC)\n\nI found several platforms and research projects specifically designed to use multiple AI agents for venture capital deal sourcing, startup evaluation, market research, and due diligence.\n\nThe most interesting finding is that **multi-agent VC research is moving beyond a single AI analyst toward coordinated virtual investment teams**—with separate agents researching founders, markets, competitors, financials, technology, and investment risks.\n\n## 1\\. Most relevant systems\n\n![How Harmonic built an investment agent with LangGraph and LangSmith— so VCs can focus on founders](https://images.openai.com/static-rsc-4/d_Ku2QPzVa-tU_SXabMB3BsE-b7F1NdVXUDaczEO8Yn7wXI8UzP1LYiwUWun7D80cfvONR533sE-wXqwNtwc2gKJDGRusEUEiAAxV8Jw-SEqareX_gHLcTsya-4LBJr_zAdY3lqj2BmjvCHmj1_mMvT0pdF3_zibdy24jt4bA1xFcZk9zMe1PZ-u9r4HxkuI?purpose=fullsize)\n\n**1\\. FastVC** (Open source)\n\n- Seven discovery and sourcing agents, plus specialized diligence and deal-management agents.\n- Startup screening, venture comps, fundraising signals, cap-table analysis.\n- Self-hosted, with control over models and confidential data.\n\n[Website and source code](https://fastvc.org/?utm_source=chatgpt.com)\n\n---\n\n![Compressing 3-Week Due Diligence into 48 Hours | Deep Mist AI](https://images.openai.com/static-rsc-4/Uz3gpJzgoBYHB36GVuwxUXzATuytJdtCGF4o7x7e8qMKKau75OkJhW1-NyPtrG0KTKhCPVarfDpJDjn-_yJvRrdLboW5ujGp75mXga4ONAGKafZ1igX4i1v1oe8Yl7KdcQjKmuXy3w2mXK2xtg0w1L-dSiNumNjFYHVkKUDkPrtpjT1MSC6cooUij3BN2EX-?purpose=fullsize)\n\n**2\\. Vetrn**\n\n- Multiple specialized agents work in parallel.\n- Founder, product, technology, TAM, competition, unit economics and legal analysis.\n- Separate company intelligence from sector intelligence.\n\n[Website](https://vetrn.ai/?utm_source=chatgpt.com)\n\n---\n\n![Specter | AI-Powered Startup Data & Deal Sourcing Platform](https://images.openai.com/static-rsc-4/Vr1Mzo7JD5Ra0bNo1j7WFrfLJzBJpqzfxzSwbZkc9fFPKNVKtk89O9Rd7XEtSXCjmg-30dx6NhVEounKD8g0Qm3IA_WbEAImCekzNvpcPjoNavm_g-SZ0Z-RIIKjY-RfUJAInzg8wnnzaCXYIgxHl71TWWvFoWdN1Y99C5jIHY0jOsCCIOvl8Tl1VQvx3Bw3?purpose=fullsize)\n\n**3\\. Specter**\n\n- Searches a database of 50M+ companies.\n- AI agents perform sourcing sweeps, market maps and diligence briefs.\n- Connects research to CRM information and web sources.\n\n[AI agents](https://www.tryspecter.com/agents?utm_source=chatgpt.com) · [Platform](https://www.tryspecter.com/?utm_source=chatgpt.com)\n\n---\n\n![The Story of one Quant Logo | Resiliq](https://images.openai.com/static-rsc-4/CnsBjFWP5QWXmgkZsMCOWNSPHIb5UWFPn848-SuQS0urhoaffkx_ygzyLCFJPx7zNy-po4l_RPvqpXZBNa6B5yXe2HSs1PIueWYCnMRbMT12XyLGNwHPaWtAH_-HJFpWHUz1wx2UCnfb0xSDdqoEjEWwKmTlZ0cOgWpC_INsfNpvWKnfbHP5mJMLzC8LoObv?purpose=fullsize)\n\n**4\\. Resiliq**\n\n- Parallel agents for research and due diligence.\n- Quantitative modeling, scenario analysis and valuation.\n- Designed for institutional investors, including VC funds.\n\n[Website](https://www.resiliq.com/?utm_source=chatgpt.com)\n\n---\n\n![Matterfact | AI superagent for top tier investors](https://images.openai.com/static-rsc-4/rPCUKAQKr9eaN3-gFlhpBU3F_qiFfnbQLyesoT3fCAD16vcwt4_dHIQmweAmpu0Gx4Xfr149aMVZ3GkJHCyqJuVWfC8193j1p6b2u-QD_s8nqP1z_fokleiLgVEaStxKne19IbPS9900rUdRCbV1rmv9CG1P1J0kninGfFcPwQKTVAL2oPwaJ8uC3gXAzssi?purpose=fullsize)\n\n**5\\. Matterfact**\n\n- Specialized research and data-engineering agents.\n- Works across filings, transcripts and financial data.\n- Provides source-level traceability for findings.\n\n[Website](https://www.matterfact.com/?utm_source=chatgpt.com)\n\n---\n\n![Radar AI | AI-Powered Deal Sourcing for PE & VC](https://images.openai.com/static-rsc-4/oZQKJjDkL72yUh1oByUD-8I_iiawvGqs6dKRXMJmsrcVt_p5oPkfs-Ok8nik_Gus59LpwdPuY8FiAz1wfZngSlJT1foz1uH5cqOzTHnpMFfYWsf9f-ad3KLYHsQrsDcgAdnQaxL4CAgNlreZXAL7GFPK-JKHyjY8pZZJfe-q9NCMyJaNiRiBcyrttBdkqdAX?purpose=fullsize)\n\n**6\\. Radar AI**\n\n- Startup discovery and ranking.\n- Thesis-aware market intelligence.\n- Deal monitoring and CRM integration.\n\n[Website](https://www.tryradar.ai/?utm_source=chatgpt.com)\n\n## 2\\. Research papers and real-world implementations\n\nThese are particularly interesting if you're researching how to build your own system rather than purchasing software.\n\n**A. DIALECTIC: A Multi-Agent System for Startup Evaluation**\n\n(Highly relevant research)\n\n- Published as an academic preprint in 2026.\n- Collects factual information about startups.\n- Builds a hierarchical question tree.\n- Creates arguments for and against investment.\n- Uses simulated debate and iterative critique.\n- Produces investment scores and rankings.\n\nThe paper reports backtesting against investment opportunities from five VC funds.\n\n[Read DIALECTIC research paper](https://arxiv.org/abs/2603.12274?utm_source=chatgpt.com)\n\n**B. Scale Venture Partners: Internal AI research platform**\n\nA particularly useful real-world example of VC infrastructure.\n\nTheir published AI stack describes\\:\n\n- 41 MCP tools.\n- Eight autonomous agents.\n- Eight machine-learning pipelines.\n- A shared research platform connected to company data, web agents and CRM.\n- Human approval before consequential data changes.\n\n[Scale VP – Our AI Stack](https://www.scalevp.com/our-ai-stack?utm_source=chatgpt.com)\n\n**C. Mento: Startup Agent Benchmark (SAB)**\n\nA benchmark for testing whether AI agents can actually perform VC research reliably.\n\nIt evaluates\\:\n\n- Evidence retrieval.\n- Correct company identification.\n- Citation accuracy.\n- Knowing when information is unknown.\n- Startup ranking quality.\n\nIt includes 960 research tasks across six analyst workflows.\n\n[Read the SAB paper](https://mento.vc/sab-bench/sab_paper.pdf?utm_source=chatgpt.com#page=1)\n\n**D. Schroders: Multi-agent financial research assistant**\n\nA useful architectural example outside VC. It demonstrates how specialized agents can coordinate complex financial research.\n\n[Google Cloud implementation case study](https://cloud.google.com/blog/topics/customers/how-schroders-built-its-multi-agent-financial-analysis-research-assistant?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)\n\n## 3\\. What an ideal multi-agent VC research system looks like\n\nI would structure the system around an orchestrator and eight specialized agents\\:\n\n**Orchestrator / Investment Research Director**\n\nPlans research, delegates tasks, tracks evidence and synthesizes results\n\n**1\\. Company analyst**\n\nCompany, product, business model\n\n**2\\. Founder analyst**\n\nTeam, background, track record\n\n**3\\. Market analyst**\n\nTAM, trends, market timing\n\n**4\\. Competition analyst**\n\nCompetitors and differentiation\n\n**5\\. Financial analyst**\n\nRevenue, margins, unit economics\n\n**6\\. Technology analyst**\n\nIP, technical moat, scalability\n\n**7\\. Deal analyst**\n\nValuation, funding, comparable deals\n\n**8\\. Risk analyst**\n\nRed flags, counterarguments, risks\n\n**Investment Committee Synthesis Agent**\n\nBull case · Bear case · Evidence verification · Investment recommendation\n\n**Final deliverables**\n\nInvestment memo · Company scorecard · Market map · Risk register · Source library\n\nThe important design principle: agents should independently gather evidence, cite their sources, challenge each other's conclusions, and distinguish verified facts from assumptions. The final investment decision should remain with human investors.\n\n## 4\\. Which systems are worth studying?\n\n| Objective | Best starting point |\n|--------|--------|\n| Build your own VC agent platform | FastVC |\n| Multi-agent startup evaluation | DIALECTIC |\n| Automated company due diligence | Vetrn |\n| Startup sourcing and market intelligence | Specter |\n| Financial modeling and valuation | Resiliq |\n| Benchmark research accuracy | Mento SAB |\n| Production VC infrastructure | Scale VP |\n\n\n## 5\\. My recommendation\n\nIf the goal is to develop a genuinely sophisticated multi-agent research platform for a VC firm, I would combine three ideas\\:\n\n1. **FastVC** for the open-source agent infrastructure and VC workflows.\n2. **DIALECTIC** for adversarial reasoning, investment debates and scoring.\n3. **Mento SAB** for benchmarking research accuracy and preventing hallucinations.\n\nThe resulting system could function like a virtual investment research department, capable of evaluating hundreds of startups, continuously monitoring markets, and preparing evidence-backed investment committee memos.\n\nOne important distinction: most commercial platforms advertise these capabilities, but their performance should be independently tested before trusting them with investment decisions.\n\n---\n\n**One question to narrow the research\\:** Are you primarily interested in\\:\n\n- **Building** a proprietary multi-agent VC research system.\n- **Finding existing products** that VC firms can use.\n- **Academic research** on multi-agent systems for startup evaluation.\n- **Designing an autonomous VC analyst** that discovers startups, conducts due diligence, ranks opportunities and generates investment recommendations.\n\nI can take the research much deeper in whichever direction you mean.",
+          "sources": [
+            {
+              "url": "https://fastvc.org/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://vetrn.ai/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.tryspecter.com/agents?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.tryspecter.com/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.resiliq.com/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.matterfact.com/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.tryradar.ai/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://arxiv.org/abs/2603.12274?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.scalevp.com/our-ai-stack?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://mento.vc/sab-bench/sab_paper.pdf?utm_source=chatgpt.com#page=1",
+              "label": ""
+            },
+            {
+              "url": "https://cloud.google.com/blog/topics/customers/how-schroders-built-its-multi-agent-financial-analysis-research-assistant?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb448b2773698c3badff247f401",
+          "error": null
+        },
+        {
+          "answer": "",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": null,
+          "call_id": "sf1_01a2bfb643ab79fe9b28b10ac685395f",
+          "error": null
+        }
+      ]
     },
     {
       "query": "production rag hybrid retrieval engineer singapore",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": false,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa771eb79dcac783978a61a91db",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 0,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "If you're looking for Production RAG / Hybrid Retrieval Engineer jobs in Singapore, these are the strongest matches I found as of 29 December 2026.\n\nBest matching opportunities\n\n1. NCS – AI Development Engineer (Agentic AI, Ontology-Based RAG)\n\nVery strong technical match\n\nSingapore\n\nHybrid, graph and vector retrieval\n\nOntology, GraphRAG, reranking and semantic search\n\nProduction deployment and technical leadership\n\nView job posting\n\n2. Temasek – Full Stack Agentic AI Engineer\n\nStrong production match\n\nSingapore\n\nProduction-grade RAG pipelines\n\npgvector, Pinecone, Weaviate\n\nHybrid retrieval, LangGraph, evaluation and enterprise integrations\n\n5–8 years engineering experience\n\nView job posting · Alternative listing\n\n3. CIS – AI Systems Engineer (Agents, RAG & Enterprise LLM)\n\nSingapore, 12 Purvis Street\n\n3–7 years experience\n\nHybrid vector/keyword RAG\n\nQdrant, Elasticsearch, pgvector\n\nEvaluation, observability, Kubernetes and production deployment\n\nView job posting\n\n4. Patsnap – AI Agent Engineer (Semiconductor Applications)\n\nSingapore\n\nHybrid retrieval, reranking and evidence selection\n\nPython, PyTorch, Hugging Face\n\nProduction RAG and retrieval evaluation\n\nView job posting\n\n5. HCLTech – Senior Developer / AI Engineer\n\nSingapore\n\nEnterprise RAG implementation\n\nHybrid search, reranking and document ingestion\n\nProduction GenAI applications\n\nOn-site engagement\n\nView job posting\n\nTechnical skills to target\n\nFor production-focused hybrid retrieval engineering, prioritize:\n\nArea\n\nTechnologies\n\nHybrid retrieval\n\nBM25, dense vectors, Reciprocal Rank Fusion\n\nVector databases\n\nQdrant, Weaviate, Milvus, pgvector\n\nSearch\n\nElasticsearch, OpenSearch\n\nReranking\n\nCross-encoders, Cohere Rerank\n\nRAG frameworks\n\nLlamaIndex, LangChain\n\nEvaluation\n\nRAGAS, Recall@K, MRR, nDCG\n\nProduction\n\nFastAPI, Docker, Kubernetes\n\nObservability\n\nLangfuse, OpenTelemetry\n\nAdvanced retrieval\n\nGraphRAG, query rewriting, metadata filtering\n\nLet's narrow down the job search\n\nAre you looking for a job yourself, or recruiting a Production RAG Engineer?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb21ef172629b8181db096858bc",
+          "error": null
+        },
+        {
+          "answer": "If you're looking for a Production RAG / Hybrid Retrieval Engineer role in Singapore, the relevant positions are typically advertised under titles such as:\n\nSenior AI Engineer – RAG & Retrieval\n\nLLM Engineer – Production RAG Systems\n\nSearch / Information Retrieval Engineer\n\nApplied AI Engineer – Enterprise Knowledge Systems\n\nML Engineer – Vector Search & Hybrid Retrieval\n\nSkills employers typically look for\n\nHybrid retrieval: BM25 + dense vector search.\n\nReranking: Cross-encoders, Cohere Rerank, BGE rerankers.\n\nVector databases: Qdrant, Weaviate, Milvus, Elasticsearch, OpenSearch.\n\nRAG architecture: Query rewriting, metadata filtering, chunking, contextual retrieval.\n\nProduction engineering: Python, FastAPI, Docker, Kubernetes, cloud deployment.\n\nEvaluation: Recall@K, MRR, nDCG, faithfulness, retrieval precision and latency.\n\nLLM integration: LangChain, LlamaIndex, vLLM and embedding models.\n\nRelevant Singapore job openings\n\nI found several potentially relevant roles, including production-focused hybrid retrieval positions.\n\nRole\n\nWhy it matches\n\nAI Search Engineer – SearchApi\n\nStrong retrieval match Search indexing, ranking, Lucene, Elasticsearch, OpenSearch and large-scale retrieval.\n\nAI Systems Engineer – CIS\n\nStrong RAG match Production hybrid vector/keyword RAG, reranking and evaluation.\n\nAI Engineer – NCS\n\nEnterprise RAG, hybrid search, ingestion and production deployment.\n\nSenior AI Engineer – Firmus\n\nHybrid retrieval, graph retrieval, reranking and enterprise knowledge systems.\n\nRAG Engineer – Hire Feed\n\nEnd-to-end RAG, vector DB optimization and retrieval evaluation.\n\nLLM & RAG Engineer – Pepper\n\nChunking, embeddings, reranking and productionization. Singapore citizens/PRs only.\n\nMy recommendation\n\nFor someone targeting a genuine production retrieval engineering career, prioritize:\n\nSearchApi – deepest search and ranking engineering.\n\nCIS – production RAG architecture.\n\nNCS – enterprise-scale AI systems.\n\nFirmus – complex retrieval and knowledge systems.\n\nLet's narrow down your job search\n\nAre you looking for:",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb49f6d7669a0da5d7a8e2664a5",
+          "error": null
+        },
+        {
+          "answer": "",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": null,
+          "call_id": "sf1_01a2bfb6454d743d8a7c5853e0aef6d9",
+          "error": null
+        }
+      ]
     },
     {
       "query": "iros 2021 best paper tactile sensing",
       "target_kind": "topic",
-      "cited": false,
-      "mentioned": true,
-      "sources": [],
-      "cost_usd": 0.0,
-      "call_id": "sf1_01a2bfa7b1b372d0ad4205c90fca6f87",
-      "error": null
+      "cited_runs": 0,
+      "mentioned_runs": 1,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "The IROS 2021 Best Paper Award for tactile sensing went to:\n\nBest Paper Award – IROS 2021\n\nExtended Tactile Perception: Vibration Sensing through Tools and Grasped Objects\n\nAuthors:\n\nTasbolat Taunyazov\n\nShui Song Luar\n\nEugene Lim\n\nHian Hian See\n\nDavid Lee\n\nBenjamin Tee\n\nHarold Soh\n\nInstitution: National University of Singapore (NUS).\n\nMain contribution\n\nThe paper introduces a neuromorphic tactile sensing approach that allows robots to perceive interactions through tools and grasped objects by detecting micro-vibrations.\n\nRather than sensing contact only at the robot's fingertips, the robot can infer what is happening at the other end of a held tool.\n\nApplications demonstrated include:\n\nRobot-human handover.\n\nFood classification.\n\nTactile perception through grasped objects and tools.\n\nLinks to the paper and research\n\nOfficial CLeAR Lab award announcement\n\nNUS official announcement\n\nAuthor's award announcement\n\nWhy it's important: This work demonstrates that robotic tactile perception can extend beyond the physical sensor surface, enabling robots to use ordinary tools while retaining a sense of touch.",
+          "sources": [
+            {
+              "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
+              "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+            },
+            {
+              "url": "https://clear-nus.github.io/blog/irosbestpaper",
+              "label": "Tasbolat and team win IROS 2021 Best Paper Award."
+            },
+            {
+              "url": "https://ihealthtech.nus.edu.sg/2021-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-best-paper-award/",
+              "label": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) Best Paper Award - iHealthtech – Institute for Health Innovation & Technology :: iHealthtech"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb25c217d90a701e62492660bd5",
+          "error": null
+        },
+        {
+          "answer": "The IROS 2021 Best Paper Award for tactile sensing was awarded to:\n\nIROS 2021 Best Paper Award\n\nExtended Tactile Perception: Vibration Sensing through Tools and Grasped Objects\n\nAuthors:\n\nTasbolat Taunyazov\n\nLuar Shui Song\n\nEugene Lim\n\nHian Hian See\n\nDavid Lee\n\nBenjamin C. K. Tee\n\nHarold Soh\n\nInstitution: National University of Singapore (NUS).\n\nMain contribution\n\nThe paper introduces a method that allows robots to perceive objects through tools they are holding, using vibration-based tactile sensing.\n\nKey contributions:\n\nVibrotactile sensing: Detects micro-vibrations transmitted through grasped objects.\n\nNeuromorphic tactile sensor: Introduces NUSkin, a high-speed, multi-taxel event-based tactile sensor operating at 4 kHz.\n\nMachine learning: Interprets vibration signals to infer contact information.\n\nApplications: Demonstrates contact localization, robot-human handover and food classification using a fork.\n\nThe central idea is that robots can use tools as extensions of their tactile perception, much like humans do.\n\nPaper and research links\n\nResearch page, paper and GitHub repository\n\nOfficial NUS award announcement\n\nAuthor's award announcement\n\nWhy it matters: This is an especially interesting paper for robotic tactile sensing because it moves beyond sensing only at the robot's fingertips to sensing through external objects and tools.",
+          "sources": [
+            {
+              "url": "https://www.comp.nus.edu.sg/news/2021-best-paper-iros/",
+              "label": "Assistant Professor Harold Soh and collaborators win Best Paper Award at IROS 2021"
+            },
+            {
+              "url": "https://clear-nus.github.io/blog/extsense",
+              "label": "Extended Tactile Perception"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2bfb4d500759b8d71cb867874d82b",
+          "error": null
+        },
+        {
+          "answer": "",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": null,
+          "call_id": "sf1_01a2bfb646687881b21413e6501fe40a",
+          "error": null
+        }
+      ]
     }
   ]
 }
