@@ -6,7 +6,6 @@ description: "A benchmark of an 11-agent hypothesis generation system against GP
 keywords: ["multi-agent systems", "benchmark", "hypothesis generation", "o4-mini-deep-research", "AI agents", "cost"]
 summary: "Multi-agent systems won or tied in all 5 scientific domains with higher novelty scores and 10-30x lower cost than deep research models."
 tags: ["ai-agents", "benchmarks", "research"]
-canonicalURL: "https://soranovaai.github.io/post/multi-agent-hypothesis-generation-benchmark"
 ---
 
 *Originally published on the [SoraNova blog](https://soranovaai.github.io/post/multi-agent-hypothesis-generation-benchmark).*

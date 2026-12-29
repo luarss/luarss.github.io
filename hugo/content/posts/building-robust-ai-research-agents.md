@@ -7,7 +7,6 @@ keywords: ["AI agents", "deep research", "multi-agent systems", "MCP", "citation
 summary: "What it took to build a deep research workflow for VCs, from a single search wrapper to five specialized agents with hierarchical citations."
 tags: ["ai-agents", "research", "mcp"]
 images: ["img/building-robust-ai-research-agents/cover.jpg"]
-canonicalURL: "https://soranovaai.github.io/post/deep-research"
 ---
 
 *Originally published on the [SoraNova blog](https://soranovaai.github.io/post/deep-research).*
