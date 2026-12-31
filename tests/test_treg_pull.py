@@ -48,6 +48,13 @@ MEMORY_CALL_RESULT = {
 }
 
 
+BLANK_CALL_RESULT = {
+    "call_id": "sf1_blank",
+    "cost_usd": 0.0,
+    "body": {"output": {"answer": "", "sources": []}},
+}
+
+
 def cited_run():
     return treg_pull.summarize_run(SAMPLE_CALL_RESULT, ["luarss"], OWNED_PREFIXES)
 
@@ -163,6 +170,41 @@ class SummarizeRunTest(unittest.TestCase):
         self.assertFalse(any(run[flag] for flag in ("retrieved", "cited", "owned_cited", "mentioned")))
 
 
+class EmptyAnswerTest(unittest.TestCase):
+    def empty_run(self, answer, sources=None):
+        call_result = {
+            "call_id": "sf1_empty",
+            "cost_usd": 0.0,
+            "body": {"output": {"answer": answer, "sources": sources or []}},
+        }
+        return treg_pull.summarize_run(call_result, ["luarss"], OWNED_PREFIXES)
+
+    def test_empty_and_whitespace_answers_are_errors(self):
+        for answer in ("", "   ", "\n\t "):
+            run = self.empty_run(answer)
+            self.assertEqual(run["error"], "empty answer")
+            self.assertFalse(any(run[flag] for flag in ("retrieved", "cited", "owned_cited", "mentioned")))
+            self.assertEqual(run["call_id"], "sf1_empty")
+
+    def test_missing_or_null_answer_is_an_error(self):
+        missing = treg_pull.summarize_run({"body": {"output": {}}}, [], OWNED_PREFIXES)
+        null = treg_pull.summarize_run({"body": {"output": {"answer": None}}}, [], OWNED_PREFIXES)
+        self.assertEqual(missing["error"], "empty answer")
+        self.assertEqual(null["error"], "empty answer")
+
+    def test_non_empty_answer_has_no_error(self):
+        self.assertIsNone(self.empty_run("hello")["error"])
+
+    def test_empty_answer_runs_are_excluded_from_counts_and_totals(self):
+        blank = self.empty_run("")
+        answer = treg_pull.summarize_query("q", "topic", [blank, memory_run()])
+        self.assertEqual(answer["error_runs"], 1)
+        self.assertEqual(answer["mentioned_runs"], 1)
+        all_blank = treg_pull.summarize_query("q2", "topic", [blank, blank])
+        totals = treg_pull.build_payload([all_blank])["totals"]
+        self.assertEqual(totals["errors"], 1)
+
+
 class SummarizeQueryTest(unittest.TestCase):
     def test_counts_runs_per_flag(self):
         answer = treg_pull.summarize_query("q", "topic", [cited_run(), memory_run(), cited_run()])
@@ -263,6 +305,56 @@ class CollectAnswersTest(unittest.TestCase):
         self.assertEqual(answers[0]["cited_runs"], 1)
         self.assertEqual(answers[1]["cited_runs"], 2)
         self.assertEqual(treg_pull.build_payload(answers)["totals"]["errors"], 0)
+
+
+class RetryEmptyAnswersTest(unittest.TestCase):
+    def setUp(self):
+        self.queries = [("alpha", "topic"), ("beta", "topic"), ("gamma", "topic")]
+        self.sent_queries = []
+
+    def post_with_empty_queries(self, empty_queries, recover_on_retry):
+        seen = {}
+
+        def post(body):
+            query = body["params"]["arguments"]["params"]["q"]
+            self.sent_queries.append(query)
+            seen[query] = seen.get(query, 0) + 1
+            blank = query in empty_queries and (not recover_on_retry or seen[query] <= treg_pull.RUNS_PER_QUERY)
+            return rpc_response(BLANK_CALL_RESULT if blank else SAMPLE_CALL_RESULT)
+
+        return post
+
+    def test_blank_runs_are_retried_and_replaced(self):
+        post = self.post_with_empty_queries({"beta"}, recover_on_retry=True)
+        answers = treg_pull.collect_answers(self.queries, post, [], OWNED_PREFIXES)
+        self.assertEqual(answers[1]["error_runs"], 0)
+        self.assertEqual(len(answers[1]["runs"]), treg_pull.RUNS_PER_QUERY)
+        self.assertEqual(self.sent_queries.count("beta"), treg_pull.RUNS_PER_QUERY * 2)
+
+    def test_retries_stop_at_the_cap(self):
+        post = self.post_with_empty_queries({"alpha", "beta", "gamma"}, recover_on_retry=False)
+        treg_pull.collect_answers(self.queries, post, [], OWNED_PREFIXES, max_empty_retries=2)
+        first_pass = treg_pull.RUNS_PER_QUERY * len(self.queries)
+        self.assertEqual(len(self.sent_queries), first_pass + 2)
+
+    def test_still_blank_after_retry_stays_an_error(self):
+        post = self.post_with_empty_queries({"alpha"}, recover_on_retry=False)
+        answers = treg_pull.collect_answers(self.queries, post, [], OWNED_PREFIXES)
+        self.assertEqual(answers[0]["error_runs"], treg_pull.RUNS_PER_QUERY)
+
+    def test_rpc_failures_are_not_retried(self):
+        def failing_post(body):
+            self.sent_queries.append(body["id"])
+            raise OSError("connection reset")
+
+        treg_pull.collect_answers(self.queries, failing_post, [], OWNED_PREFIXES)
+        self.assertEqual(len(self.sent_queries), treg_pull.RUNS_PER_QUERY * len(self.queries))
+
+    def test_retries_never_exceed_the_daily_free_calls(self):
+        queries = [(f"q{number}", "topic") for number in range(15)]
+        post = self.post_with_empty_queries({name for name, _ in queries}, recover_on_retry=False)
+        treg_pull.collect_answers(queries, post, [], OWNED_PREFIXES)
+        self.assertLessEqual(len(self.sent_queries), treg_pull.DAILY_FREE_CALLS)
 
 
 if __name__ == "__main__":
