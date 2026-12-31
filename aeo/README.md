@@ -63,6 +63,9 @@ steps below.
 1. Sign up at <https://treg.to> and create a team API key.
 2. GitHub repo secret `TREG_API_KEY` = the key.
 
+A run whose answer text is empty or whitespace-only is recorded with
+`error: "empty answer"`, so the brief and totals skip it like any failed run.
+
 The step is `continue-on-error`, so a Treg outage never blocks the Bing snapshot.
 
 ## Run

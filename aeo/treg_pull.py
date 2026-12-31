@@ -26,6 +26,7 @@ TIMEOUT = 180
 PREFIX_BOUNDARIES = ("", "/", "?", "#")
 ARXIV_PREFIX = "https://arxiv.org/"
 ARXIV_VERSION = re.compile(r"v[0-9]+")
+EMPTY_ANSWER_ERROR = "empty answer"
 
 
 def build_request_body(query, request_id):
@@ -114,7 +115,12 @@ def extract_sources(output):
 
 def summarize_run(call_result, brand_terms, owned_prefixes):
     output = call_result.get("body", {}).get("output", {})
-    answer = output.get("answer", "")
+    answer = output.get("answer") or ""
+    if not answer.strip():
+        run = failed_run(EMPTY_ANSWER_ERROR)
+        run["cost_usd"] = call_result.get("cost_usd")
+        run["call_id"] = call_result.get("call_id")
+        return run
     sources = extract_sources(output)
     return {
         "answer": answer,

@@ -163,6 +163,41 @@ class SummarizeRunTest(unittest.TestCase):
         self.assertFalse(any(run[flag] for flag in ("retrieved", "cited", "owned_cited", "mentioned")))
 
 
+class EmptyAnswerTest(unittest.TestCase):
+    def empty_run(self, answer, sources=None):
+        call_result = {
+            "call_id": "sf1_empty",
+            "cost_usd": 0.0,
+            "body": {"output": {"answer": answer, "sources": sources or []}},
+        }
+        return treg_pull.summarize_run(call_result, ["luarss"], OWNED_PREFIXES)
+
+    def test_empty_and_whitespace_answers_are_errors(self):
+        for answer in ("", "   ", "\n\t "):
+            run = self.empty_run(answer)
+            self.assertEqual(run["error"], "empty answer")
+            self.assertFalse(any(run[flag] for flag in ("retrieved", "cited", "owned_cited", "mentioned")))
+            self.assertEqual(run["call_id"], "sf1_empty")
+
+    def test_missing_or_null_answer_is_an_error(self):
+        missing = treg_pull.summarize_run({"body": {"output": {}}}, [], OWNED_PREFIXES)
+        null = treg_pull.summarize_run({"body": {"output": {"answer": None}}}, [], OWNED_PREFIXES)
+        self.assertEqual(missing["error"], "empty answer")
+        self.assertEqual(null["error"], "empty answer")
+
+    def test_non_empty_answer_has_no_error(self):
+        self.assertIsNone(self.empty_run("hello")["error"])
+
+    def test_empty_answer_runs_are_excluded_from_counts_and_totals(self):
+        blank = self.empty_run("")
+        answer = treg_pull.summarize_query("q", "topic", [blank, memory_run()])
+        self.assertEqual(answer["error_runs"], 1)
+        self.assertEqual(answer["mentioned_runs"], 1)
+        all_blank = treg_pull.summarize_query("q2", "topic", [blank, blank])
+        totals = treg_pull.build_payload([all_blank])["totals"]
+        self.assertEqual(totals["errors"], 1)
+
+
 class SummarizeQueryTest(unittest.TestCase):
     def test_counts_runs_per_flag(self):
         answer = treg_pull.summarize_query("q", "topic", [cited_run(), memory_run(), cited_run()])
