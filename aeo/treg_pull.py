@@ -22,6 +22,8 @@ CHATGPT_ENDPOINT = "treg.ai-search.chatgpt.scrape:free"
 SITE_DOMAIN = "luarss.dev"
 SCHEMA_VERSION = 2
 RUNS_PER_QUERY = 2
+MAX_EMPTY_RETRIES = 6
+DAILY_FREE_CALLS = 30
 TIMEOUT = 180
 PREFIX_BOUNDARIES = ("", "/", "?", "#")
 ARXIV_PREFIX = "https://arxiv.org/"
@@ -181,13 +183,37 @@ def ask_once(post, query, request_id, brand_terms, owned_prefixes):
         return failed_run(error)
 
 
-def collect_answers(queries, post, brand_terms, owned_prefixes, runs_per_query=RUNS_PER_QUERY):
+def retry_empty_runs(queries, runs_by_query, post, brand_terms, owned_prefixes, request_id, max_retries):
+    retries_left = max_retries
+    for index, (query, _) in enumerate(queries):
+        for position, run in enumerate(runs_by_query[index]):
+            if retries_left == 0:
+                return
+            if run["error"] != EMPTY_ANSWER_ERROR:
+                continue
+            retries_left -= 1
+            request_id += 1
+            retried = ask_once(post, query, request_id, brand_terms, owned_prefixes)
+            if retried["error"] is None:
+                runs_by_query[index][position] = retried
+
+
+def collect_answers(
+    queries,
+    post,
+    brand_terms,
+    owned_prefixes,
+    runs_per_query=RUNS_PER_QUERY,
+    max_empty_retries=MAX_EMPTY_RETRIES,
+):
     runs_by_query = [[] for _ in queries]
     request_id = 0
     for _ in range(runs_per_query):
         for index, (query, _) in enumerate(queries):
             request_id += 1
             runs_by_query[index].append(ask_once(post, query, request_id, brand_terms, owned_prefixes))
+    retry_budget = min(max_empty_retries, max(DAILY_FREE_CALLS - request_id, 0))
+    retry_empty_runs(queries, runs_by_query, post, brand_terms, owned_prefixes, request_id, retry_budget)
     return [summarize_query(query, kind, runs) for (query, kind), runs in zip(queries, runs_by_query)]
 
 

@@ -65,6 +65,8 @@ steps below.
 
 A run whose answer text is empty or whitespace-only is recorded with
 `error: "empty answer"`, so the brief and totals skip it like any failed run.
+Blank runs are retried once each, at most 6 retries a day and never past the 30 free
+calls, so a flaky scrape is recovered without exceeding the free route.
 
 The step is `continue-on-error`, so a Treg outage never blocks the Bing snapshot.
 
