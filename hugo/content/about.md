@@ -3,14 +3,14 @@ title: "About"
 layout: "about"
 hideDescription: true
 url: "/about/"
-description: "I'm an AI & Systems Engineer at NUSX Labs building production LLM systems, agents, evals, data platforms, and GCP infrastructure. Previously Founding Engineer at SoraNova, AI Engineer at Espressif Systems, and Graduate Research Assistant at NUS (IROS 2021 Best Paper Award)."
-keywords: ["Shui Song Luar", "AI engineer", "LLM systems", "LLM evals", "RAG", "agentic systems", "MCP", "GCP", "Terraform", "NUSX Labs", "SoraNova", "Espressif", "IROS 2021"]
-summary: "I'm an AI & Systems Engineer at NUSX Labs working on production LLM systems, agents, evals, and cloud infrastructure."
+description: "I'm an AI & Systems Engineer at NUSX Labs (Apr 2026 to present), building LLM agents and the evals that show how well they work, plus data platforms and GCP infrastructure. Previously Founding Engineer at SoraNova (Jun 2024 to Apr 2026), AI Engineer at Espressif Systems, and Graduate Research Assistant at NUS (IROS 2021 Best Paper Award)."
+keywords: ["Shui Song Luar", "AI engineer", "LLM systems", "LLM evals", "LLM agent evals", "AI evaluation", "RAG", "agentic systems", "MCP", "GCP", "Terraform", "NUSX Labs", "SoraNova", "Espressif", "IROS 2021"]
+summary: "I'm an AI & Systems Engineer at NUSX Labs working on LLM agents, LLM agent evals, and cloud infrastructure."
 ---
 
-I'm an AI & Systems Engineer at [NUSX Labs](https://github.com/nus-etp), part of [NUSX](https://nusx.edu.sg/). I build self-improving agents, the sandboxes and checks that keep them honest, and the cloud infrastructure they run on. Recent work includes a claims approval system, our data pipelines, an LLM evaluation harness, and zero-trust access across our services.
+I'm an AI & Systems Engineer at [NUSX Labs](https://github.com/nus-etp), part of [NUSX](https://nusx.edu.sg/), since April 2026. My focus is LLM agent evals: I build the evals that show whether an LLM agent works, measured against real human decisions, and I use them to choose models and prompts. I also build the agents, the sandboxes and checks that keep them honest, and the cloud infrastructure they run on. Recent work includes an LLM evaluation harness, a claims approval system, our data pipelines, and zero-trust access across our services.
 
-Previously I was a Founding Engineer at [SoraNova](https://soranovaai.github.io), an AI Engineer at [Espressif Systems](https://www.espressif.com/), and a Graduate Research Assistant at NUS where I published a Best Paper Award-winning paper at IROS 2021.
+Previously, from June 2024 to April 2026, I was a Founding Engineer at [SoraNova](https://soranovaai.github.io), which I have left. Before that I was an AI Engineer at [Espressif Systems](https://www.espressif.com/), and a Graduate Research Assistant at NUS where I published a Best Paper Award-winning paper at IROS 2021.
 
 ---
 
