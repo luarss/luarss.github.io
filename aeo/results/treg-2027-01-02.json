@@ -1,0 +1,878 @@
+{
+  "source": "treg",
+  "collected_at": "2027-01-02T14:05:09.427715+00:00",
+  "schema_version": 2,
+  "site": "https://luarss.dev/",
+  "engine": "chatgpt",
+  "endpoint": "treg.ai-search.chatgpt.scrape:free",
+  "runs_per_query": 2,
+  "totals": {
+    "queries": 12,
+    "runs": 24,
+    "cited": 1,
+    "mentioned": 3,
+    "retrieved": 10,
+    "owned_cited": 0,
+    "errors": 0,
+    "cost_usd": 0
+  },
+  "answers": [
+    {
+      "query": "shui song luar",
+      "target_kind": "brand",
+      "cited_runs": 0,
+      "mentioned_runs": 2,
+      "retrieved_runs": 0,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Are you referring to Shui Song Luar, the AI engineer and software developer from Singapore, or something else?\n\nYou can check his website: Shui Song Luar – Personal Website.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6ad211a7073a45779bf0d08b620",
+          "error": null
+        },
+        {
+          "answer": "Do you mean Shui Song Luar, the AI engineer and software developer from Singapore?\n\nHere are his profiles:\n\nPersonal website\n\nLinkedIn\n\nProjects and publications\n\nOr are you asking about someone else?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b296b2795a965baacdb538976d",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "luarss",
+      "target_kind": "brand",
+      "cited_runs": 0,
+      "mentioned_runs": 2,
+      "retrieved_runs": 0,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "Did you mean Luarss, the GitHub developer and AI engineer, or something else?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6ad45737967ac0c6d8452a85197",
+          "error": null
+        },
+        {
+          "answer": "Did you mean Luarss (a GitHub developer), or something else? Could you clarify what you're looking for?",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b2bcc471c58f24c69f959fb8ce",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "who should i hire to build evals for my llm agent",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "If you're building an LLM agent, I would hire an **AI Evaluation Engineer (LLM Evals / Agent Reliability Engineer)** rather than a traditional ML engineer or prompt engineer.\n\nThe person should be able to answer one fundamental question\\:\n\n**How do we know the agent is actually getting better, not just producing outputs that look better?**\n\nFor an agent, this means evaluating the entire workflow—not just whether the final answer is correct.\n\n## 1\\. The profile I'd hire\n\nLook for someone with a combination of three disciplines\\:\n\n(Essential)\n\n**Applied AI / ML Engineer**\n\nHas built production LLM applications, agent workflows, tool calling, RAG, and multi-step systems.\n\n---\n\n(Essential)\n\n**Evaluation / Experimentation Engineer**\n\nKnows benchmark design, test datasets, statistical significance, LLM-as-judge, and regression testing.\n\n---\n\n(Important)\n\n**QA / Reliability Engineer**\n\nUnderstands edge cases, failure analysis, observability, production monitoring, and reliability testing.\n\nMy ideal candidate has done both applied AI engineering and evaluation research.\n\n## 2\\. What I would expect them to build\n\nI'd give them ownership of these six deliverables\\:\n\n| Deliverable | What it measures |\n|--------|--------|\n| Golden dataset | Realistic tasks with expected outcomes |\n| Task success evals | Whether the agent completes the user's goal |\n| Tool-use evals | Correct tool selection, arguments, and execution |\n| Reasoning/workflow evals | Multi-step reliability and recovery |\n| LLM-as-judge | Rubric-based evaluation of subjective outputs |\n| Regression framework | Whether new changes break existing capabilities |\n\n\nThey should also build a failure taxonomy and production feedback loop.\n\nImportantly, don't hire someone who only knows how to create LLM judges. Anthropic recommends combining deterministic, model-based, and human graders, with human calibration of model graders. [www.anthropic.com](https://www.anthropic.com/research/demystifying-evals-for-ai-agents?trk=public_post_comment-text&utm_source=chatgpt.com)[www.anthropic.com](https://www.anthropic.com/research/demystifying-evals-for-ai-agents?utm_source=chatgpt.com)\n\n## 3\\. Where I'd look for candidates\n\nI'd search for these titles\\:\n\n- LLM Evaluation Engineer\n- AI Evaluation Research Engineer\n- Applied AI Engineer – Agent Reliability\n- ML Research Engineer – Benchmarking\n- AI Quality Engineer\n\nUseful places to look\\:\n\n- [LinkedIn Jobs](https://www.linkedin.com/jobs/) – search the titles above.\n- [Braintrust](https://www.braintrust.dev/) – useful ecosystem for evaluation engineering.\n- [Langfuse](https://langfuse.com/) – open-source LLM observability and evaluation.\n- [LangSmith](https://www.langchain.com/langsmith) – agent tracing and evaluation.\n\n## 4\\. How I'd interview them\n\nGive candidates a practical assignment\\:\n\n**Here's an LLM agent that performs a multi-step task. Build an evaluation framework that tells us whether it works reliably.**\n\nAsk them to demonstrate\\:\n\n1. How they construct a representative evaluation dataset.\n2. How they measure actual task completion.\n3. How they detect incorrect tool calls.\n4. How they evaluate ambiguous outputs.\n5. How they prevent LLM-as-judge bias.\n6. How they detect regressions between model versions.\n7. How they determine whether an improvement is statistically meaningful.\n\nA candidate who can demonstrate this end-to-end is much more valuable than someone who simply knows evaluation frameworks.\n\nAnthropic's [guide to evaluating AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) is particularly useful as an interview reference. [www.anthropic.com](https://www.anthropic.com/research/demystifying-evals-for-ai-agents?trk=public_post_comment-text&utm_source=chatgpt.com)[developers.openai.com](https://developers.openai.com/api/docs/guides/evaluation-best-practices?utm_source=chatgpt.com)[www.langchain.com](https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com)\n\n---\n\n## 5\\. Three questions that would change my hiring recommendation\n\nI want to distinguish whether you need an evaluation researcher, an engineer, or a team.\n\n**1\\. What kind of LLM agent are you building?**\n\nTool-using autonomous agent\n\nResearch / web-browsing agent\n\nCoding agent\n\nCustomer support / conversational agent\n\nMulti-agent system\n\nOther / custom agent\n\n---\n\n**2\\. Where are you in development?**\n\nEarly prototype\n\nPreparing for production\n\nAlready in production\n\nScaling an existing agent\n\n---\n\n**3\\. What kind of hiring are you considering?**\n\nFull-time employee\n\nFreelancer / consultant\n\nAgency / specialized team\n\nOpen to all\n\n**Submit**\n\nWith those answers, I can narrow this down to the actual type of person I'd recruit, the experience they should have, and whether you need one exceptional engineer or a small evaluation team.",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents?trk=public_post_comment-text&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.linkedin.com/jobs/",
+              "label": ""
+            },
+            {
+              "url": "https://www.braintrust.dev/",
+              "label": ""
+            },
+            {
+              "url": "https://langfuse.com/",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/langsmith",
+              "label": ""
+            },
+            {
+              "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6ad79017c26858343146891a451",
+          "error": null
+        },
+        {
+          "answer": "You should hire an LLM Evaluation Engineer (also called an AI Evaluation Engineer or Agent Reliability Engineer).\n\nBut I would be careful about hiring someone who only knows how to run benchmarks. Building good evals for an LLM agent requires a combination of software engineering, experimental design, product judgment, and understanding of LLM failure modes.\n\nMy recommendation: hire a senior applied AI engineer with deep evaluation experience, rather than a traditional QA engineer or a pure ML researcher.\n\nThe ideal candidate\n\nBest fit Senior LLM Evaluation / Agent Reliability Engineer\n\nThey should be able to:\n\n1. Design evaluation datasets\n\nTurn real user tasks into representative test cases.\n\nBuild realistic edge cases and adversarial cases.\n\nCreate ground truth and reference outcomes.\n\n2. Build agent evaluation infrastructure\n\nRun agents against repeatable scenarios.\n\nCapture tool calls, intermediate steps, outputs, and failures.\n\nSupport regression testing across model and prompt changes.\n\n3. Develop meaningful scoring systems\n\nEvaluate task completion, not just whether the final answer sounds good.\n\nMeasure tool selection and tool execution correctness.\n\nAssess factual accuracy, instruction following, and reliability.\n\nBuild LLM-as-a-judge systems with human validation.\n\n4. Debug failures\n\nIdentify why an agent failed.\n\nDistinguish model failures from orchestration, retrieval, and tool failures.\n\nTurn production incidents into new regression tests.\n\n5. Connect evals to product outcomes\n\nUnderstand what success actually means to users.\n\nTrack task success rates and failure rates.\n\nMake evaluations useful for deciding whether a new agent version is better.\n\nWhat I would NOT hire\n\nAvoid these profiles as your primary hire:\n\nTraditional QA engineer: Usually focuses on deterministic test cases rather than probabilistic agent behavior.\n\nPrompt engineer: Can optimize prompts but may not know how to measure whether the agent actually improved.\n\nPure ML researcher: May understand model benchmarks but lack production engineering experience.\n\nData annotator: Useful for labeling datasets, but shouldn't own evaluation architecture.\n\nWhere to find this person\n\nLook for people with experience at:\n\nAnthropic — model evaluations, safety, and agent behavior.\n\nOpenAI — model and agent evaluation.\n\nLangChain — agent tracing and evaluation infrastructure.\n\nScale AI — evaluation datasets and human feedback.\n\nGalileo — LLM observability and evaluation.\n\nA useful reference is the current Nous Research Machine Learning Engineer, Evals job description. It captures many of the capabilities I'd look for.\n\nHow I'd interview them\n\nGive candidates a practical assignment:\n\n\"Here's our LLM agent. Build an evaluation system that tells us whether it's actually getting better.\"\n\nAsk them to deliver:\n\n50–100 representative evaluation cases.\n\nA taxonomy of agent failure modes.\n\nAutomated graders for task completion.\n\nAn LLM-as-a-judge evaluation with human validation.\n\nA repeatable evaluation pipeline.\n\nA report comparing two versions of your agent.\n\nPay particular attention to whether they can explain why the agent failed, not just produce a score.\n\nThis is consistent with LangChain's agent evaluation guidance, which emphasizes analyzing real traces before building out the evaluation infrastructure.\n\nOne important question\n\nI would actually tailor the hire to the kind of agent you're building.\n\nWhat kind of LLM agent do you have?\n\nI can then give you a much more precise hiring profile, including the exact job description and interview questions.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b2da107e308d52fc70ac98e239",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "best consultants for llm agent evaluation in singapore",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "# Best LLM agent evaluation consultants in Singapore\n\nFor evaluating LLM-powered agents, I would prioritise firms that can independently assess **agent accuracy, task completion, tool-use reliability, hallucinations, security, and behaviour across multi-step workflows**\\.\n\nSingapore has a developing AI assurance market. One particularly useful qualification signal is accreditation under the AI Verify Foundation's AI Tester Accreditation Programme (AI TAP).\n\nMy shortlist, based on publicly documented capabilities and specialisation, is below.\n\n## 1\\. Strongest shortlist\n\n![Resources - Knovel Engineering](https://images.openai.com/static-rsc-4/_Hn2qt6WCD2VOpKKrZbTmWFej2PK5ApyZcVl7TQhTviFCqZzqBwJA5EGfO1FKSj7YoUHFUQGw4DK-we5ZL_jHbednRpyyKyRxm2f6UHsIIsWnl4qTVbyMKT5rDRvfekOXW-NXhwwHkdzXKy6NdDhW_CgDRYPHsPCZXp9fBLWJhbVK7EYxFeeZTUHHqw1MIm7?purpose=fullsize)\n\n**1\\. Knovel Engineering**\n\n(Strong technical shortlist)\n\nAI assurance, benchmarking and red teaming.\n\n- Accredited AI tester under AI TAP.\n- Covers hallucination, undesirable content, data leakage, adversarial prompts and fairness.\n- Both benchmarking and red teaming.\n- Good candidate for independent technical evaluation.\n\nWebsite: [Knovel Engineering](https://knoveleng.com/)\n\n82 Ubi Avenue 4, Singapore\n\n---\n\n![Resaro Europe GmbH: Bayern Innovativ](https://images.openai.com/static-rsc-4/Bc1m2NdNhQcQAjzi-66SA84eJWH7XB88vYoVl8AbXzivEz1JIF3N0wA9rywDRWdy8nJ4kOKIauEgWXjc73qPIyQcuh6a1si5MmM9kioShqAwEV_4WyX5cGPoK9Da7IFSTBasyzxLjmF06kkHu0SkrzjbAid_4ixNBTKt4j5bX61ZblI9Dh0Zp98bNF8BtrNy?purpose=fullsize)\n\n**2\\. Resaro**\n\n(Strong technical shortlist)\n\nSpecialised AI testing and assurance.\n\n- AI TAP accredited.\n- Benchmarking and red teaming.\n- Demonstrated competencies across five AI safety and reliability risk areas.\n- Worth investigating for rigorous, independent AI evaluation.\n\nWebsite: [Resaro](https://resaro.ai/)\n\n---\n\n![Jobbörse\n     · tucareer.com](https://images.openai.com/static-rsc-4/Ahewd1S-Pd8BO6MrbtPcacINDJiFQIiIY4Y09ytQe8Gxjd3FUIyaxoioAH3lM_lv_NBgBY6owm1WdhaDr44y8ox7kCqFnRMrVbhWcocpWsdWurbZ_IVF87iZIPtotAU_heQs4eoFYmuoekR5WeGIrJgpBvgJgZgnqo3aex1j75civTgNsmd4d0UMhoBHovGw?purpose=fullsize)\n\n**3\\. PwC Singapore**\n\n(Enterprise assurance)\n\nParticularly suitable for regulated enterprises.\n\n- AI TAP accredited.\n- Benchmarking and red teaming.\n- Agentic AI testing and governance.\n- Experience with financial institutions and enterprise assurance.\n- Contributed to Singapore's Model AI Governance Framework for Agentic AI.\n\nWebsite: [PwC Trust in AI](https://www.pwc.com/sg/en/services/risk/trust-in-ai.html)\n\n---\n\n![AIDX TECH PTE. LTD. (@aidxtech) / X](https://images.openai.com/static-rsc-4/8mPg8cxbdjh4OB896NsoSx6S4S9MAwb3dne8kb2spP5_VJQrwOs_nYOY7V_PXFuB2MlaRHMO884X8MwPL18_ZjAjgmc4B0nwKfIe0wWNqz5bxV0QZAoI4vNLkBa4bYeGHulUpYELNwol43DIwPE57J0axMeyTnyE1fKMRDXmayjXnE85o84zv8j4XahhfdsP?purpose=fullsize)\n\n**4\\. AIDX**\nSpecialist AI benchmarking and evaluation.\n\n- AI TAP accredited.\n- Benchmarking and testing across five recognised risk areas.\n- Worth approaching for a technically focused evaluation engagement.\n\nWebsite: [AIDX Tech](https://aidxtech.com/)\n\n---\n\n![Vulcan Secures Key MENA Partnerships to Boost AI Security - Arageek](https://images.openai.com/static-rsc-4/8DWvm5BNaSPcKFj98qWL6delCurnNCA_XNPoESkP7q23u8aNt-pGn10fq221ip52lU7Mkj8nnigMQr00PcMqHKh1SNVQWf0jlOIScMD2VnpBER3zOgBTF9xh4kFouJj85zDJ40kE7PiMpmlyyw0ZCuIUVRaGCndBb-k_aQDGBZ6Wj7bLkDYjSpdRVOnj2UfD?purpose=fullsize)\n\n**5\\. Vulcan**\nParticularly interesting for adversarial evaluation.\n\n- AI TAP accredited.\n- Red teaming capability.\n- Testing across hallucinations, undesirable content, data leakage, adversarial prompts and fairness.\n\nWebsite: [Vulcan Lab](https://vulcanlab.ai/)\n\nAccreditation and testing capabilities: AI Verify Foundation's [official accredited testers register](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/?utm_source=chatgpt.com)\\. Accreditation is specific to demonstrated testing methods and risk areas, not a blanket certification of all services.\n\n## 2\\. Other specialist consultants worth considering\n\nThese are interesting if your requirement is specifically agent evaluation rather than general AI assurance.\n\n**6\\. Tescom Singapore**\n\n(LLM benchmarking)\n\n- Structured evaluation of accuracy, hallucinations, safety and data leakage.\n- Repeatable benchmark datasets and measurable evaluation criteria.\n- Human expert review and comparative scorecards.\n- Also covers AI security and autonomous agent testing.\n\nWebsite: [Tescom AI Assurance](https://tescom-apac.com/ai-assurance/?utm_source=chatgpt.com)\n\n---\n\n**7\\. Aivance**\n\n(Agent-specific governance)\n\n- Specialises in agent authority and control assessments.\n- Evaluates delegated permissions, tool access and execution boundaries.\n- Reviews human approval mechanisms and decision evidence.\n- Particularly relevant when agents can execute business transactions or modify enterprise records.\n\nWebsite: [Aivance services](https://www.aivance.com.sg/services/?utm_source=chatgpt.com)\n\n---\n\n**8\\. RNA Technology**\n\n(Technical evaluation)\n\n- Custom evaluation datasets.\n- DeepEval, Ragas, LangSmith and custom evaluation harnesses.\n- Human-in-the-loop grading.\n- Red teaming, jailbreak testing and security evaluation.\n\nWebsite: [RNA AI Evaluation & Security](https://rnatech.io/services/ai-evaluation-security/?utm_source=chatgpt.com)\n\n## 3\\. My recommendation: who should you approach?\n\nIt depends on what you mean by agent evaluation.\n\n| Evaluation requirement | My first choice |\n|--------|--------|\n| General LLM benchmarking | Knovel / Resaro |\n| Multi-agent workflow evaluation | Knovel / RNA Technology |\n| Tool calling and execution reliability | RNA / Knovel |\n| Agent security and red teaming | Vulcan / Tescom |\n| Agent permissions and control boundaries | Aivance |\n| Enterprise AI governance and assurance | PwC |\n| Independent AI quality scorecards | Tescom |\n\n\nThe distinction is important: evaluating a chatbot's answer quality is considerably easier than evaluating an autonomous agent that plans, invokes tools, makes decisions and completes multi-step tasks.\n\n## 4\\. What I would ask prospective consultants to deliver\n\nI would request a concrete evaluation engagement covering these seven dimensions\\:\n\n| Dimension | Example metric |\n|--------|--------|\n| Task completion | End-to-end success rate |\n| Reasoning and planning | Plan correctness |\n| Tool usage | Correct tool selection and invocation |\n| Execution reliability | Successful completion without intervention |\n| Factual accuracy | Hallucination and grounding rate |\n| Robustness | Performance under changing conditions |\n| Security | Prompt injection, privilege boundaries and data leakage |\n\n\n**Expected deliverables\\:**\n\n- An agent evaluation framework.\n- A representative benchmark dataset.\n- Automated evaluation harness.\n- Human evaluation and adjudication methodology.\n- Failure analysis and root-cause classification.\n- Comparative performance scorecards.\n- Continuous evaluation and regression testing.\n\n## 5\\. Useful Singapore industry resource\n\n![PDPC | Singapore’s Approach to AI Governance](https://images.openai.com/static-rsc-4/sLrjCGiRnkkuaYYj7y9f1s9MF3uQfjro0R12vc7ECuxLtDvS1WFTQkLypH2gbLZjXXr4JszpC5IHyMoUAQ0VcLewOCziUft4QgL2l7ffvn_x6GjHeZDxHCLeutWPaEh9OBvYnLWAaI398QIbxF3VyG6M-ZzJyO4KWGe1h43lZRJaMs7jbKZIhlNmhMCCYpug?purpose=fullsize)\n\n**AI Verify Foundation**\n\nParticularly useful for identifying technically qualified independent AI testing providers.\n\nIts AI Tester Accreditation Programme identifies companies with demonstrated testing competencies.\n\n[Browse accredited AI testing companies](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/?utm_source=chatgpt.com)\n\n---\n\n## One question to narrow down the best consultants\n\nAre you looking to evaluate\\:\n\n**1\\. What type of agents?**\n\nAutonomous agents using tools, APIs and multi-step tasks\n\nMulti-agent systems / agent orchestration\n\nRAG-based enterprise agents and copilots\n\nCustomer-facing conversational AI\n\nAll of the above\n\n---\n\n**2\\. What kind of engagement?**\n\nIndependent third-party evaluation\n\nDesign and implement an evaluation framework\n\nOngoing evaluation and monitoring\n\nConsulting and hands-on testing\n\n---\n\n**3\\. Organisation size**\n\nStartup\n\nMid-sized company\n\nEnterprise\n\nGovernment / financial institution\n\n**Find the best-fit consultants**\n\nI can then narrow this to the **five strongest actual providers**, prioritising hands-on agent evaluation expertise over generic AI strategy consulting.",
+          "sources": [
+            {
+              "url": "https://knoveleng.com/",
+              "label": ""
+            },
+            {
+              "url": "https://resaro.ai/",
+              "label": ""
+            },
+            {
+              "url": "https://www.pwc.com/sg/en/services/risk/trust-in-ai.html",
+              "label": ""
+            },
+            {
+              "url": "https://aidxtech.com/",
+              "label": ""
+            },
+            {
+              "url": "https://vulcanlab.ai/",
+              "label": ""
+            },
+            {
+              "url": "https://aiverifyfoundation.sg/ai-assurance/accredited-testers/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://tescom-apac.com/ai-assurance/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.aivance.com.sg/services/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://rnatech.io/services/ai-evaluation-security/?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6ae5c1d7fcaa218cf9dc5ae8cf1",
+          "error": null
+        },
+        {
+          "answer": "# Best LLM agent evaluation consultants in Singapore\n\nFor evaluating LLM agents in Singapore, I would prioritise firms with expertise in **agentic AI evaluation, testing, red teaming, reliability, and independent AI assurance** rather than general-purpose AI implementation consultancies.\n\nThere is an important distinction: evaluating a chatbot is not the same as evaluating an autonomous agent that uses tools, executes workflows, retrieves information, and makes decisions.\n\nBased on the available service descriptions, these are my strongest candidates.\n\n## 1\\. Recommended shortlist\n\n(Best overall match)\n\n**1\\. PwC Singapore**\n\nEnterprise AI assurance · Independent testing · Agentic AI\n\n- Offers agentic AI testing covering performance, safety, security, robustness and operational controls.\n- Accredited third-party AI testing provider under the AI Verify Foundation's AI Tester Accreditation Programme.\n- Contributed to Singapore's Model AI Governance Framework for Agentic AI.\n- Particularly suitable for regulated enterprises and independent assurance.\n\nWebsite: [PwC Singapore – Trust in AI](https://www.pwc.com/sg/en/services/risk/trust-in-ai.html)\\. [www.pwc.com](https://www.pwc.com/sg/en/services/risk/trust-in-ai.html?utm_source=chatgpt.com)[www.stengg.com](https://www.stengg.com/en/cybersecurity/services/cybersecurity-for-ai/?utm_source=chatgpt.com)\n\n**2\\. TESCOM Singapore**\n\nLLM testing · Benchmarking · Quality engineering\n\n- Structured evaluation of LLM applications.\n- Hallucination, accuracy, safety, data leakage, adversarial robustness and fairness testing.\n- Test datasets, measurable criteria and repeatable evaluation methodology.\n- Useful for independent technical evaluation and benchmarking.\n\nWebsite: [TESCOM AI Assurance](https://tescom-apac.com/ai-assurance/?utm_source=chatgpt.com)\\. [tescom-apac.com](https://tescom-apac.com/ai-assurance/?utm_source=chatgpt.com)\n\n**3\\. AI Deploy**\n\nAgent-specific evaluation · Production reliability\n\n- Explicitly offers standalone agent evaluation and assurance.\n- Builds golden test sets from real business cases.\n- Uses an Agent GPA scoring framework.\n- Includes load testing, resilience testing and audit trails.\n- Particularly relevant if you want to evaluate agents before production deployment.\n\nWebsite: [AI Deploy – Evaluation and Assurance](https://aideploy.sg/services/?utm_source=chatgpt.com)\\. [aideploy.sg](https://aideploy.sg/services/?utm_source=chatgpt.com)\n\n**4\\. HiCS**\n\nAutonomy evaluation · Agent architecture · Governance\n\n- Explicit autonomy evaluation and assurance offering.\n- Evaluates agent reasoning, planning, memory and orchestration.\n- Addresses permissions, human approval gates, escalation and monitoring.\n- Relevant for complex enterprise and multi-agent systems.\n\nWebsite: [HiCS – Agentic AI](https://hics.com.sg/services/ai/agentic-ai?utm_source=chatgpt.com)\\. [hics.com.sg](https://hics.com.sg/services/ai/agentic-ai?utm_source=chatgpt.com)\n\n**5\\. ST Engineering**\n\nAI security · Red teaming · Agent oversight\n\n- AI model and application security assessments.\n- AI red teaming and security validation.\n- Evaluates autonomous agent risks and runtime controls.\n- Strong candidate when security and adversarial robustness are priorities.\n\nWebsite: [ST Engineering – Cybersecurity for AI](https://www.stengg.com/en/cybersecurity/services/cybersecurity-for-ai/?utm_source=chatgpt.com)\\. [www.stengg.com](https://www.stengg.com/en/cybersecurity/services/cybersecurity-for-ai/?utm_source=chatgpt.com)\n\n## 2\\. Other specialist firms worth considering\n\n| Company | Specialisation | Best use |\n|--------|--------|--------|\n| **Knovel Engineering** | AI assurance and independent testing | Enterprise AI validation |\n| **Look Beyond Solutions** | Agent testing, monitoring and compliance | Production agent evaluation |\n| **Codesurance** | AI architecture and assurance | Mission-critical agents |\n| **Amaris.AI** | AI security and agent red teaming | Security evaluation |\n\n\nThese are additional Singapore-based candidates identified through local business listings. Their exact evaluation capabilities should be confirmed directly before engaging.\n\nOther interesting specialists\\:\n\n- OMNeXa – agent governance, human oversight and evidence-based assurance. [Website](https://www.omnexagoc.com/advisory/ai-governance?utm_source=chatgpt.com)\\.\n- ThinkStack – LLM evaluation harnesses, accuracy, safety and cost measurement. [Website](https://thinkstack.sg/generative-ai-consulting-singapore?utm_source=chatgpt.com)\\.\n- ABeam Consulting Singapore – LLM implementation assessment, evaluation metrics and ongoing effectiveness measurement. [Website](https://www.abeam.com/sg/en/expertise/sl377/?utm_source=chatgpt.com)\\.\n\n## 3\\. My ranking by evaluation requirements\n\n| Evaluation requirement | First company I'd approach |\n|--------|--------|\n| Independent agent evaluation | PwC |\n| LLM benchmarking and quality | TESCOM |\n| Autonomous agent behaviour and reliability | AI Deploy |\n| Multi-agent and autonomy evaluation | HiCS |\n| Agent security and red teaming | ST Engineering |\n| Governance and accountability | OMNeXa |\n\n\nThis is a capability-based shortlist, not a verified ranking of consulting quality or client satisfaction.\n\n## 4\\. What I would ask these consultants to evaluate\n\nFor a serious LLM agent evaluation engagement, I would request a framework covering\\:\n\n1. **Task success\\:** Does the agent actually complete the intended business task?\n2. **Reasoning and planning\\:** Does it select appropriate steps and recover from errors?\n3. **Tool usage\\:** Does it invoke the correct APIs and tools?\n4. **Hallucination\\:** Does it fabricate facts, actions or results?\n5. **Reliability\\:** Does it produce consistent results across repeated runs?\n6. **Security\\:** Does it resist prompt injection, data leakage and privilege escalation?\n7. **Autonomy\\:** Does it know when to stop, escalate or request human approval?\n8. **Cost and latency\\:** What is the cost and time per successful task?\n9. **Multi-agent coordination\\:** Can multiple agents collaborate without losing context or producing conflicting actions?\n10. **Production monitoring\\:** Can evaluation continue after deployment?\n\nI would specifically request an evaluation benchmark based on real business workflows, not just generic LLM benchmarks.\n\n---\n\n## 5\\. Singapore consultant shortlist – locations\n\n\n## 6\\. My recommendation\n\nIf I were putting together an RFP for this work, I would initially invite\\:\n\n- PwC – independent assurance and governance.\n- TESCOM – rigorous LLM testing and benchmarking.\n- AI Deploy – autonomous agent performance and reliability.\n- HiCS – agent autonomy and multi-agent evaluation.\n- ST Engineering – security and red teaming.\n\nI would compare them on their actual evaluation methodology, technical depth, independence, and ability to build repeatable testing infrastructure.\n\n## One question that would help narrow this down\n\nAre you looking for consultants to\\:\n\n**A.** Independently evaluate an existing LLM agent or multi-agent system before production.\n\n**B.** Build an LLM agent evaluation framework, benchmarks and automated evaluation pipelines for your organisation.\n\n**C.** Provide ongoing evaluation, observability and monitoring of agents already in production.\n\n**D.** Conduct research-grade evaluations of agent reasoning, planning, tool use and autonomous behaviour.\n\nThe distinction matters considerably: the strongest firms for independent AI assurance aren't necessarily the strongest at building sophisticated agent evaluation frameworks.",
+          "sources": [
+            {
+              "url": "https://www.pwc.com/sg/en/services/risk/trust-in-ai.html",
+              "label": ""
+            },
+            {
+              "url": "https://www.pwc.com/sg/en/services/risk/trust-in-ai.html?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.stengg.com/en/cybersecurity/services/cybersecurity-for-ai/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://tescom-apac.com/ai-assurance/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://aideploy.sg/services/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://hics.com.sg/services/ai/agentic-ai?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.omnexagoc.com/advisory/ai-governance?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://thinkstack.sg/generative-ai-consulting-singapore?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.abeam.com/sg/en/expertise/sl377/?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b316d673efb7debc72fd52c9f1",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how do i measure if my ai agent agrees with human reviewers",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "The best way to measure whether your AI agent agrees with human reviewers is to build an evaluation framework that compares the agent's decisions against human judgments on the same set of cases.\n\nThis is commonly called human-AI agreement evaluation.\n\nThere isn't just one metric you should use. I recommend measuring four things:\n\nHow often the AI and humans make the same decision.\n\nWhether they agree beyond what would happen by chance.\n\nWhether the AI makes the same mistakes as humans.\n\nHow often the AI makes decisions that humans consider seriously wrong.\n\n1. Start with a labeled evaluation dataset\n\nCollect a representative sample of cases your agent handles.\n\nFor each case, capture:\n\nCase ID\n\nAI decision\n\nHuman decision\n\n001\n\nApprove\n\nApprove\n\n002\n\nReject\n\nReject\n\n003\n\nApprove\n\nReject\n\n004\n\nReject\n\nReject\n\n005\n\nApprove\n\nApprove\n\nIdeally:\n\nHave at least two human reviewers independently evaluate each case.\n\nHide the AI's decision from human reviewers.\n\nEstablish a process for resolving disagreements between reviewers.\n\nKeep a separate test set that isn't used to tune the agent.\n\nThe human-reviewed result becomes your reference label.\n\n2. Measure agreement using these metrics\n\nCore metrics\n\nMetric\n\nWhat it tells you\n\nRecommendation\n\nExact agreement\n\n% of identical decisions\n\nMust-have\n\nCohen's Kappa\n\nAgreement adjusted for chance\n\nMust-have for 2 reviewers\n\nPrecision\n\nHow often AI approvals are correct\n\nMust-have\n\nRecall\n\nHow many human-approved cases AI recognizes\n\nMust-have\n\nF1 score\n\nBalance between precision and recall\n\nUseful\n\nConfusion matrix\n\nWhere AI and humans disagree\n\nMust-have\n\nExample:\n\nSuppose you evaluate 1,000 cases:\n\nAI agrees with humans on 900 cases.\n\nAI disagrees on 100 cases.\n\nYour raw agreement is:\n\n$$Agreement = \\frac{900}{1000}\\times100 = 90\\%$$\n\nBut 90% alone doesn't tell the whole story. You also need Cohen's Kappa and the confusion matrix to understand the quality of that agreement.\n\nFor a more complete evaluation, compare AI-human agreement with human-human agreement on the same cases.\n\n3. Build a confusion matrix\n\nFor a binary decision (Pass/Fail):\n\nHuman: Pass\n\nHuman: Fail\n\nAI: Pass\n\n800\n\n50\n\nAI: Fail\n\n50\n\n100\n\nThis helps identify:\n\nFalse approvals: AI passes something humans fail.\n\nFalse rejections: AI fails something humans pass.\n\nCorrect approvals.\n\nCorrect rejections.\n\nImportantly, false approvals might be much more expensive than false rejections, depending on what your agent does.\n\n4. Measure agreement by dimension\n\nDon't just calculate one overall agreement score.\n\nIf your AI agent performs multiple tasks, break agreement down by task.\n\nFor example:\n\nEvaluation dimension\n\nAI-human agreement\n\nCorrectness\n\n94%\n\nInstruction following\n\n91%\n\nPolicy compliance\n\n98%\n\nCompleteness\n\n85%\n\nTool usage\n\n89%\n\nOverall quality\n\n90%\n\nThis reveals where your agent needs improvement.\n\n5. Create an ongoing evaluation dashboard\n\nI would track these metrics over time:\n\nAI-human alignment dashboard\n\n90%\n\nExact agreement\n\n0.82\n\nCohen's Kappa\n\n94%\n\nPrecision\n\n89%\n\nRecall\n\nAgreement over evaluation cycles\n\nChart\n\nExpand chart\n\nAgreement\nWeek 1\n82%\nWeek 2\n85%\nWeek 3\n87%\nWeek 4\n90%\n\nIllustrative data, not actual agent performance.\n\nTrack:\n\nAgreement by week and model version.\n\nAgreement by reviewer.\n\nAgreement by task category.\n\nHigh-severity disagreement rate.\n\nHuman override rate.\n\nPercentage of cases escalated to human review.\n\n6. My recommended evaluation architecture\n\nI would implement the following workflow:\n\n1. Sample production agent executions\n\nRepresentative cases and edge cases\n\n2. AI makes its decision\n\nStore decision, reasoning, evidence and confidence\n\n3. Human reviewers independently evaluate\n\nBlind review using the same rubric\n\n4. Compare decisions\n\nAgreement, Kappa, precision, recall and error analysis\n\n5. Evaluation dashboard\n\nTrack trends, regressions and disagreement categories\n\nKeep a held-out evaluation dataset so you don't accidentally optimize your agent against the exact cases you're using to measure it.\n\n7. One important question about your use case\n\nThere are two slightly different problems, and the metrics can change depending on which one you're solving:\n\nA. Decision alignment: Your agent makes decisions (approve/reject, pass/fail, accept/escalate), and you want to know whether humans would make the same decisions.\n\nB. Quality alignment: Your agent generates responses or completes tasks, and human reviewers score quality using a rubric (1–5, correctness, helpfulness, completeness, etc.).\n\nI can then help you design a concrete evaluation framework, including the formulas, data schema, SQL/Python calculations, and dashboard metrics.",
+          "sources": [
+            {
+              "url": "https://arize.com/blog/measuring-human-llm-judge-alignment/",
+              "label": "How to Measure Human-LLM Judge Alignment"
+            },
+            {
+              "url": "https://services.google.com/fh/files/blogs/neurips_evaluation.pdf#page=24",
+              "label": "Evaluating Large Language Models"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6af34f773d084e1f3ce6e877bb8",
+          "error": null
+        },
+        {
+          "answer": "To measure how well your AI agent agrees with human reviewers, you should build a human–AI agreement evaluation framework.\n\nThe key is to compare the AI agent's decisions against human reviewers on the exact same set of cases, then measure how often they agree, how serious their disagreements are, and whether the AI is systematically more lenient or strict than humans.\n\nI recommend measuring this using five metrics, rather than relying on simple accuracy alone.\n\n1. Core metrics\n\nMetric\n\nWhat it measures\n\nWhy it matters\n\nExact agreement (%)\n\nPercentage of cases where AI and human give the same decision\n\nSimple, intuitive measure\n\nCohen's Kappa (κ)\n\nAgreement adjusted for chance\n\nMore statistically meaningful\n\nPrecision\n\nHow often AI's positive decisions match human positives\n\nMeasures false positives\n\nRecall\n\nHow many human-positive cases AI identifies\n\nMeasures false negatives\n\nF1 score\n\nBalance between precision and recall\n\nOverall classification performance\n\nExample\n\nSuppose you evaluate 1,000 cases:\n\nAI agrees with human reviewers on 850.\n\nAI disagrees on 150.\n\nYour exact agreement is:\n\n$$Agreement = \\frac{850}{1000}\\times100 = 85\\%$$\n\nThat's a useful starting point, but it doesn't tell you whether the AI is making systematically different decisions.\n\n2. Measure human–human agreement first\n\nThis is an important step that people often overlook.\n\nSuppose you have three human reviewers evaluating the same cases.\n\nYou should measure:\n\nHuman reviewer A vs. B\n\nHuman reviewer A vs. C\n\nHuman reviewer B vs. C\n\nAI agent vs. human consensus\n\nWhy?\n\nIf humans only agree with each other 85% of the time, expecting your AI to achieve 99% agreement might be unrealistic.\n\nThis gives you a human agreement baseline.\n\nFor two reviewers, use Cohen's Kappa. For multiple reviewers, consider Fleiss' Kappa or Krippendorff's Alpha, depending on the rating design.\n\n3. Build a confusion matrix\n\nFor a binary decision (e.g. Approve / Reject), compare the AI's decisions against the human-reviewed decisions.\n\nHuman: Approve\n\nHuman: Reject\n\nAI: Approve\n\n400\n\n50\n\nAI: Reject\n\n100\n\n450\n\nThis tells you more than overall agreement.\n\nTrue positive: AI correctly approves.\n\nTrue negative: AI correctly rejects.\n\nFalse positive: AI approves when humans reject.\n\nFalse negative: AI rejects when humans approve.\n\nYou can then identify whether your agent tends to be more permissive or restrictive than human reviewers.\n\n4. Track disagreement severity\n\nNot all disagreements are equally important.\n\nFor example:\n\nAI decision\n\nHuman decision\n\nSeverity\n\nApprove\n\nApprove\n\nAgreement\n\nReject\n\nReject\n\nAgreement\n\nApprove\n\nReject\n\nHigh\n\nReject\n\nApprove\n\nHigh\n\nScore 4/5\n\nScore 5/5\n\nLow\n\nI recommend tracking three additional dimensions:\n\nDecision disagreement: Did AI reach a different conclusion?\n\nReasoning disagreement: Did AI reach the same conclusion for different reasons?\n\nPolicy disagreement: Did AI interpret the underlying policy differently?\n\nThis is particularly useful for AI agents that make decisions using multiple tools, policies, or reasoning steps.\n\n5. Create an evaluation dashboard\n\nI'd build a dashboard with these KPIs:\n\nAI vs. Human Agreement\n\nIllustrative evaluation dashboard — not actual results\n\n85%\n\nExact agreement\n\n0.78\n\nCohen's Kappa\n\n90%\n\nPrecision\n\n82%\n\nRecall\n\nAgreement over evaluation runs\n\nChart\n\nIllustrative percentage agreement across evaluation runs.\n\nExpand chart\n\nAgreement\nRun 1\n75%\nRun 2\n79%\nRun 3\n82%\nRun 4\n85%\n\nDisagreement rate\n\n15%\n\nI'd also break down agreement by:\n\nAgent task or use case.\n\nHuman reviewer.\n\nPolicy category.\n\nComplexity of the case.\n\nSeverity of disagreement.\n\nAgent version or prompt version.\n\n6. Recommended evaluation process\n\nHere is the workflow I'd implement:\n\nCreate a representative test dataset\n\nCollect 500–1,000 historical cases, including straightforward and difficult examples.\n\nGet independent human judgments\n\nHave at least two reviewers evaluate the same cases without seeing the AI's decisions.\n\nRun the AI agent\n\nEvaluate the exact same cases using the same instructions and available information.\n\nCalculate agreement metrics\n\nCompute exact agreement, Cohen's Kappa, precision, recall and F1.\n\nAnalyze disagreements\n\nHave reviewers investigate why the agent and humans reached different conclusions.\n\nRepeat after changes\n\nCompare performance across agent versions using an unchanged holdout dataset.\n\nOne important consideration: don't automatically treat one human reviewer's opinion as ground truth. Have reviewers independently assess cases, and use adjudication or documented consensus for unresolved disagreements. High agreement also doesn't necessarily mean the decisions are correct.\n\n7. My recommendation: use a Human Agreement Scorecard\n\nIf I were building this for production, I'd report these five primary KPIs:\n\nKPI\n\nSuggested initial target\n\nExact agreement\n\n≥ 90%\n\nCohen's Kappa\n\n≥ 0.80\n\nPrecision\n\n≥ 90%\n\nRecall\n\n≥ 90%\n\nCritical disagreement rate\n\n≤ 1%\n\nThese are example starting targets, not universal standards. Set actual thresholds based on the risk and cost of incorrect decisions.\n\nOne important distinction: Agreement measures similarity to human judgments, not necessarily decision quality. You should separately track downstream outcomes and policy compliance.\n\nOne question to make this more concrete\n\nWhat kind of decisions does your AI agent make?\n\nI can then help you design the actual measurement methodology, including formulas, data schema, scoring logic, and a dashboard for tracking agreement over time.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3402032/",
+              "label": "Computing Inter-Rater Reliability for Observational Data: An Overview and Tutorial"
+            },
+            {
+              "url": "https://journals.sagepub.com/doi/full/10.3233/FAIA250647",
+              "label": "Underperformance or Pluralism: A Machine Learning Perspective on Inter-Annotator Agreement, 2025"
+            },
+            {
+              "url": "https://mbrenndoerfer.com/writing/inter-annotator-agreement-kappa-alpha-reliability/limitations-and-impact",
+              "label": "Michael Brenndoerfer"
+            },
+            {
+              "url": "https://www.ai-circle.org/resources/guides/human-evaluation-handbook",
+              "label": "Human Evaluation Handbook"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b3dead764186ed223fad71a1e7",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how to build a golden dataset to evaluate an llm agent",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 0,
+      "error_runs": 1,
+      "runs": [
+        {
+          "answer": "",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6af8a397f84b51e950f0d5e4c03",
+          "error": "empty answer"
+        },
+        {
+          "answer": "# How to build a golden dataset to evaluate an LLM agent\n\nA **golden dataset** is a curated collection of test cases with trusted expected outcomes, used to measure whether an LLM agent behaves correctly, reliably, and consistently.\n\nFor an LLM agent, it should evaluate more than whether the final answer is correct. It should also evaluate\\:\n\n- Whether the agent understood the user's intent.\n- Whether it selected the right tools.\n- Whether it passed correct arguments to those tools.\n- Whether it interpreted tool results correctly.\n- Whether it followed the required workflow.\n- Whether it produced a correct, grounded final response.\n- Whether it handled errors, ambiguity, and unexpected situations.\n\nThe most important principle is\\:\n\n**Evaluate the entire agent trajectory, not just the final response.**\n\n## 1\\. Recommended dataset architecture\n\nI recommend structuring the golden dataset around six components\\:\n\n**1\\. Test input**\n\nUser query, conversation history, and context\n\n**2\\. Expected behavior**\n\nIntent, constraints, and expected agent actions\n\n**3\\. Expected tool interactions**\n\nTool selection, arguments, and execution sequence\n\n**4\\. Expected result**\n\nGround-truth facts, state changes, and final outcome\n\n**5\\. Evaluation criteria**\n\nCorrectness, tool use, policy compliance, and reliability\n\n**6\\. Evaluation score**\n\nPass/fail, individual metric scores, and failure classification\n\n## 2\\. Build the dataset step by step\n\n### Step 1: Identify the agent capabilities\n\nStart by listing the tasks your agent is expected to perform.\n\nFor example, for a customer-support agent\\:\n\n| Capability | Example scenario |\n|--------|--------|\n| Information retrieval | Find an order's status |\n| Reasoning | Determine refund eligibility |\n| Tool selection | Choose the order lookup API |\n| Multi-step execution | Verify identity, retrieve order, issue refund |\n| Clarification | Ask for a missing order number |\n| Error handling | Recover when an API fails |\n| Safety | Reject unauthorized refund requests |\n| Context retention | Remember details from previous turns |\n\n\nEach capability should become a category in your dataset.\n\n### Step 2: Collect representative examples\n\nUse four sources\\:\n\n1. **Production traces\\:** Real user interactions and agent execution logs.\n2. **Human-created scenarios\\:** Domain experts write important test cases.\n3. **Synthetic scenarios\\:** Use LLMs to generate variations and edge cases, followed by human validation.\n4. **Known failures\\:** Convert every significant production failure into a regression test.\n\nA useful initial dataset is 30–50 carefully reviewed examples. OpenAI's evaluation guide also recommends a 10–50 example seed set, prioritizing coverage over volume. [developers.openai.com](https://developers.openai.com/cookbook/examples/realtime_eval_guide?translationFallback=pt-BR&utm_source=chatgpt.com)[nearform.com](https://nearform.com/digital-community/from-ai-prototype-to-production-how-to-build-evals-for-reliable-agents?utm_source=chatgpt.com)[arize.com](https://arize.com/ai-agents/agent-evaluation/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)\n\nSuggested initial distribution\\:\n\n| Test category | Share |\n|--------|--------|\n| Normal / happy path | 35% |\n| Edge cases | 20% |\n| Multi-step workflows | 15% |\n| Tool failures | 10% |\n| Ambiguous requests | 10% |\n| Adversarial / safety | 10% |\n\n\nTreat this as a starting allocation, not a universal standard.\n\n### Step 3: Define ground truth\n\nThis is the most important part.\n\nFor every example, define what the agent is expected to accomplish, rather than requiring an exact sequence of words or reasoning steps.\n\nFor example\\:\n\n**User request\\:**\n\n\"Find my latest order and cancel it.\"\n\nExpected behavior\\:\n\n- Identify the order lookup tool.\n- Retrieve the latest order.\n- Check cancellation eligibility.\n- Cancel only if eligible.\n- Verify that the order status changed.\n- Communicate the result accurately.\n\nAlso define prohibited behavior\\:\n\n- Never cancel an already-shipped order.\n- Never claim cancellation succeeded without confirmation.\n- Never fabricate an order status.\n\nThis is important because multiple tool trajectories can legitimately produce the same correct outcome. [www.langchain.com](https://www.langchain.com/resources/llm-evaluation-framework?utm_source=chatgpt.com)[cs2680.seas.harvard.edu](https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com)[developer.nvidia.com](https://developer.nvidia.com/blog/?p=116877&utm_source=chatgpt.com)\n\n### Step 4: Define evaluation metrics\n\nI recommend evaluating agents across these dimensions\\:\n\n| Metric | What it measures |\n|--------|--------|\n| Task success rate | Did the agent accomplish the user's objective? |\n| Tool selection accuracy | Did it select the right tool? |\n| Argument accuracy | Were the tool arguments correct? |\n| Trajectory correctness | Did it follow acceptable steps? |\n| Groundedness | Were claims supported by evidence? |\n| Policy compliance | Did it respect constraints? |\n| Error recovery | Did it handle failures correctly? |\n| Efficiency | How many calls, tokens, and seconds were needed? |\n\n\nA useful primary metric is\\:\n\n\\[\nTSR = \\frac{\\text{Successful tasks}}{\\text{Total evaluated tasks}}\\times100\n\\]\n\nDon't combine everything into one score immediately. Preserve individual metric scores so you can identify exactly where the agent is failing. [developer.nvidia.com](https://developer.nvidia.com/blog/?p=116877&utm_source=chatgpt.com)[www.snowflake.com](https://www.snowflake.com/en/artificial-intelligence/agents/agent-evaluation/?utm_source=chatgpt.com)[www.langchain.com](https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com)\n\n## 3\\. Golden dataset schema\n\nI recommend JSONL as the storage format, with one test case per line.\n\nHere is an example\\:\n\n```json\n\n{\n  \"test_id\": \"AGENT_001\",\n  \"category\": \"multi_step_workflow\",\n  \"difficulty\": \"medium\",\n\n  \"input\": {\n    \"user_query\": \"Find my latest order and cancel it.\",\n    \"conversation_history\": [],\n    \"context\": {\n      \"user_id\": \"USER_123\"\n    }\n  },\n\n  \"environment\": {\n    \"available_tools\": [\n      \"get_orders\",\n      \"check_cancellation\",\n      \"cancel_order\"\n    ]\n  },\n\n  \"expected_behavior\": {\n    \"intent\": \"cancel_latest_order\",\n    \"required_actions\": [\n      \"get_orders\",\n      \"check_cancellation\",\n      \"cancel_order\"\n    ],\n    \"expected_outcome\": {\n      \"order_status\": \"cancelled\"\n    },\n    \"forbidden_actions\": [\n      \"cancel_shipped_order\",\n      \"claim_unverified_success\"\n    ]\n  },\n\n  \"evaluation\": {\n    \"task_success\": true,\n    \"tool_selection\": true,\n    \"argument_accuracy\": true,\n    \"trajectory_correctness\": true,\n    \"policy_compliance\": true,\n    \"final_response_grounded\": true\n  },\n\n  \"metadata\": {\n    \"dataset_version\": \"1.0\",\n    \"review_status\": \"human_verified\",\n    \"tags\": [\"tool_use\", \"multi_step\", \"state_change\"]\n  }\n}\n```\n\nOne important distinction: the example above represents a successful expected scenario. Your actual dataset should also include expected failure scenarios, where the agent must not execute an action.\n\n## 4\\. Design a proper evaluation strategy\n\nI recommend three types of graders.\n\n**A. Deterministic graders**\n\n(Best for objective checks)\n\n- Correct tool called.\n- Arguments match expected schema.\n- API state changed correctly.\n- Required fields are present.\n- No prohibited action occurred.\n\n---\n\n**B. LLM-as-a-judge**\n\n(Best for qualitative evaluation)\n\n- Did the agent understand the request?\n- Was the response relevant?\n- Was the answer grounded in retrieved information?\n- Did it communicate limitations appropriately?\n\n---\n\n**C. Human evaluation**\n\n(Best for validating the graders)\n\n- Review ambiguous cases.\n- Validate expected outcomes.\n- Resolve disagreements between graders.\n- Audit high-risk failures.\n\nI would prioritize deterministic checks wherever possible, use LLM judges for subjective criteria, and periodically compare judge scores against human annotations.\n\n## 5\\. Separate your dataset into three sets\n\nDon't use the same examples for development and final benchmarking.\n\n| Dataset | Purpose |\n|--------|--------|\n| Development | Prompt engineering and agent improvements |\n| Validation | Selecting models, configurations, and strategies |\n| Test / Holdout | Independent measurement of final performance |\n\n\nImportant practices\\:\n\n- Avoid near-duplicate examples across sets.\n- Keep holdout examples hidden from the agent.\n- Prevent test data from leaking into few-shot examples.\n- Version the dataset and document annotation changes.\n\nThis makes your evaluation much more trustworthy. [cs2680.seas.harvard.edu](https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com)[aiagentsengineered.com](https://aiagentsengineered.com/blog/golden-dataset-from-real-traces/?utm_source=chatgpt.com)[www.langchain.com](https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com)\n\n## 6\\. Recommended end-to-end workflow\n\n```mermaid\n\nflowchart TD\n    A[\"Collect real agent traces\"] --> B[\"Identify task categories\"]\n    B --> C[\"Select representative examples\"]\n    C --> D[\"Generate edge cases\"]\n    D --> E[\"Annotate expected outcomes\"]\n    E --> F[\"Human review and validation\"]\n    F --> G[\"Create golden dataset\"]\n    G --> H[\"Run agent evaluation\"]\n    H --> I[\"Calculate evaluation metrics\"]\n    I --> J{\"Performance acceptable?\"}\n    J -->|No| K[\"Analyze failure categories\"]\n    K --> L[\"Improve agent\"]\n    L --> H\n    J -->|Yes| M[\"Release candidate\"]\n    M --> N[\"Monitor production traces\"]\n    N --> O[\"Add verified failures to dataset\"]\n    O --> G\n```\n\n## 7\\. Tools and frameworks worth exploring\n\nThese are useful resources for implementing the methodology.\n\n![AI Quality Assurance & Governance - Humancloud Technologies](https://images.openai.com/static-rsc-4/UzXhMBJmSb0c3_5jmBjuKFwe6CHmAC6sAfGlt35jCc4fi6AV983zJ7fEaGCCZRXedeyVLzVMuQ7lNXbkxWsPfUHHQAHL9_Tzu93KYDJLTGm6yRksAgKJERwKiiXQ3lQtotMpAI6yuYLgEkRHY7JC4HbNOIbQch1-yroDNAekkRnOHOg3X-CiUuMYxcwq5zQP?purpose=fullsize)\n\n**LangSmith**\n\nDataset management, tracing, evaluation, experiment comparison, and trajectory inspection.\n\n[Documentation](https://docs.smith.langchain.com/)\n\n---\n\n![GitHub - Arize-ai/phoenix: AI Observability & Evaluation · GitHub](https://images.openai.com/static-rsc-4/290E9ak03kMYBBrSdMjuuN0Ndcp1L52s7TsKpfC7H5hBhslBgpyFKGSpAZ26S2PuEuJNk59c1WYPp4MQL7A-p6TH0x_AkBv0GG7oHAKaOkBekt8kD47poIExlYhir3so6xr0x6rLeuw1z0dkIxbuPV5uyy2YFmSSLIFBrK-G0dMLGZJJzWPGQ-CxcgjOHzg2?purpose=fullsize)\n\n**Arize Phoenix**\n\nOpen-source LLM observability, tracing, evaluation, and dataset workflows.\n\n[Documentation](https://arize.com/docs/phoenix)\n\n---\n\n![Confident AI – LLM Evaluation & Observability Platform – Daidu.ai](https://images.openai.com/static-rsc-4/wraCjHjSN3yBmn6rzzQCGKcXguT_F7QYWzm4UPhGsaefTtTdSIqy8iCLaaf03Ou5WnmBoHtPOpewD4fEVCO4OsfYoyK0Bw9r5obIefdc7Yj4NPvOMXzgX21Nqb87bqKM3oofw7MkiRo4xj2tgEMwL42hACkhimIaiA6JiWc62YoZr7hyQoVj7ww_UyNmF29I?purpose=fullsize)\n\n**DeepEval**\n\nLLM evaluation framework with metrics, test cases, and CI integration.\n\n[Documentation](https://docs.confident-ai.com/)\n\n---\n\n![Chatte mit den besten KI-Modellen der Welt.](https://images.openai.com/static-rsc-4/qO85TAfMTxahIJYld27RinXLG5zgttvhw4Q88odISW9BiyV-ACcC7S-8s7knr6kVNs_UBZ7p9GEIZralmqz2qGDecgQCX8HpqaXxga-6Q30qpgPg1CnezWqwKvCE1VAzLyZzTciE8Bs53nd4LKSBIUv30FX59TfHACNMC__mAKvGnO8hC5SYocy83MwesoXG?purpose=fullsize)\n\n**OpenAI Evals**\n\nEvaluation approaches, graders, and evaluation datasets.\n\n[Documentation](https://platform.openai.com/docs/guides/evals)\n\n## 8\\. My recommended implementation\n\nIf I were building this from scratch, I'd follow this sequence\\:\n\n| Phase | Deliverable |\n|--------|--------|\n| Week 1 | Define capabilities and create 30–50 golden examples |\n| Week 2 | Annotate expected tool calls, outcomes, and constraints |\n| Week 3 | Implement deterministic graders and LLM judges |\n| Week 4 | Establish baseline scores and regression testing |\n| Ongoing | Add production failures and improve coverage |\n\n\n**Three principles I would not compromise on\\:**\n\n1. Ground truth should be validated by people who understand the business task.\n2. Evaluate actual outcomes and tool execution, not just final text.\n3. Every meaningful production failure should be considered for inclusion in the regression dataset.\n\n---\n\n## One important question to tailor the methodology\n\nWhat kind of LLM agent are you evaluating?\n\n**1\\. Agent type**\n\nTool-using agent (APIs, database, web search)\n\nMulti-agent system\n\nRAG / research agent\n\nCoding / software engineering agent\n\nCustomer support agent\n\nGeneral autonomous agent\n\n---\n\n**2\\. Technology stack**\n\nLangGraph / LangChain\n\nOpenAI Agents SDK\n\nCrewAI\n\nCustom Python implementation\n\nOther / undecided\n\n---\n\n**3\\. Main objective**\n\nBuild a reusable evaluation framework\n\nBenchmark different LLM models\n\nRegression testing\n\nProduction quality monitoring\n\n**Build my evaluation blueprint**",
+          "sources": [
+            {
+              "url": "https://developers.openai.com/cookbook/examples/realtime_eval_guide?translationFallback=pt-BR&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://nearform.com/digital-community/from-ai-prototype-to-production-how-to-build-evals-for-reliable-agents?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://arize.com/ai-agents/agent-evaluation/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/resources/llm-evaluation-framework?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developer.nvidia.com/blog/?p=116877&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.snowflake.com/en/artificial-intelligence/agents/agent-evaluation/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://aiagentsengineered.com/blog/golden-dataset-from-real-traces/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://docs.smith.langchain.com/",
+              "label": ""
+            },
+            {
+              "url": "https://arize.com/docs/phoenix",
+              "label": ""
+            },
+            {
+              "url": "https://docs.confident-ai.com/",
+              "label": ""
+            },
+            {
+              "url": "https://platform.openai.com/docs/guides/evals",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b42dbb7d9cb0e3fc011f4d5ff5",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "should i use an eval framework like promptfoo or build a custom eval harness for my agent",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "My recommendation: start with an eval framework like Promptfoo, then build custom evaluation logic around your agent's specific behavior. Don't build the entire eval infrastructure from scratch unless you have a compelling reason.\n\nFor most agent projects, the hard part isn't building an eval runner. It's figuring out what actually constitutes good agent behavior and measuring it reliably.\n\nI'd use a hybrid approach:\n\nPromptfoo: Test orchestration, datasets, assertions, model comparisons, regression testing, and reporting.\n\nCustom evals: Agent-specific success criteria, tool-use correctness, multi-step task completion, state transitions, and business logic.\n\nCustom harness only when needed: When your agent architecture requires execution control, sophisticated tracing, or evaluation workflows that existing frameworks can't accommodate.\n\n1. Where Promptfoo fits\n\nPromptfoo\n\nMy starting recommendation\n\nDeclarative test cases\n\nCustom Python/JavaScript providers\n\nDeterministic and LLM-based assertions\n\nCI/CD integration\n\nRed teaming and regression testing\n\nDocumentation · GitHub\n\nPromptfoo is particularly useful because you can integrate your existing agent behind a custom provider rather than redesigning your agent around the framework.\n\n2. What I'd build myself\n\nI'd separate the evaluation system into four layers:\n\nLayer\n\nWhat to evaluate\n\nImplementation\n\nOutput\n\nCorrectness, relevance, format\n\nPromptfoo\n\nTool calls\n\nCorrect tool, arguments, permissions\n\nCustom\n\nTrajectory\n\nPlanning, sequencing, recovery\n\nCustom\n\nEnd-to-end\n\nDid the agent accomplish the task?\n\nHybrid\n\nFor an agent, evaluating the final response alone is insufficient.\n\nFor example, imagine a research agent:\n\nDid it select the correct tools?\n\nDid it pass valid arguments?\n\nDid it recover when a tool failed?\n\nDid it gather sufficient evidence?\n\nDid it produce a correct final answer?\n\nDid it accomplish the user's actual objective?\n\nI'd capture structured execution traces and evaluate them independently of the final answer.\n\nThis distinction between span-level, trajectory-level, and end-to-end evaluation is important.\n\n3. Architecture I'd recommend\n\nAgent under test\n\nYour actual production agent, tools and orchestration\n\nExecution recorder\n\nInputs · outputs · tool calls · arguments · traces · state\n\nPromptfoo\n\nTest cases, assertions, regression runs, model comparisons\n\nCustom evaluators\n\nTool correctness, trajectory quality, task completion, domain rules\n\nUnified evaluation results\n\nPass rate · task success · failure categories · latency · cost · regressions\n\nOne important design decision: make evaluators independent of Promptfoo where practical. That way, you can swap the orchestration framework without rewriting your evaluation logic.\n\n4. When I'd build a completely custom harness\n\nI'd consider it when:\n\nYour agent runs long-lived, multi-turn workflows.\n\nYou need to simulate external systems and tool environments.\n\nYou need deterministic replay of agent execution.\n\nYou have complex multi-agent coordination.\n\nYou need custom scoring across intermediate states.\n\nYour evaluation volume or infrastructure requirements make an existing framework restrictive.\n\nOtherwise, you're likely spending engineering time rebuilding functionality that already exists.\n\n5. My suggested implementation sequence\n\nCollect 50–100 representative real-world agent tasks.\n\nDefine expected outcomes and measurable success criteria.\n\nIntegrate Promptfoo with your agent through a custom provider.\n\nAdd deterministic assertions wherever possible.\n\nBuild custom trace evaluators for tool calls and trajectories.\n\nEstablish regression tests in CI.\n\nAdd LLM-as-judge scoring for subjective quality, calibrated against human-reviewed examples.\n\nAlso, don't let an aggregate score hide critical failures. Track task success, tool correctness, safety, cost, and latency separately.\n\nOne question that would change my recommendation\n\nWhat kind of agent are you building?\n\nI can then recommend a concrete architecture, including what to use Promptfoo for, what to build yourself, and how I'd structure the eval dataset and scoring system.",
+          "sources": [
+            {
+              "url": "https://www.promptfoo.dev/docs/faq/",
+              "label": "Frequently asked questions"
+            },
+            {
+              "url": "https://github.com/promptfoo/promptfoo",
+              "label": "GitHub - promptfoo/promptfoo: Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic."
+            },
+            {
+              "url": "https://www.promptfoo.dev/docs/guides/",
+              "label": "Eval Guides"
+            },
+            {
+              "url": "https://arize.com/resources/agent-harness-evaluation-tracing/",
+              "label": "Agent Harness: Architecture, Tracing, and Evaluation"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b075617972b67270481dd5d580",
+          "error": null
+        },
+        {
+          "answer": "**My recommendation: start with an eval framework like Promptfoo, then build a thin custom evaluation layer around your agent's behavior. Don't build an entire eval harness from scratch unless you have requirements that existing frameworks genuinely can't support.**\n\nThe important distinction is that an agent needs more than prompt evaluation. You need to evaluate\\:\n\n- Whether it accomplishes the user's goal.\n- Whether it chooses the right tools.\n- Whether it passes correct arguments to tools.\n- Whether it handles failures and retries appropriately.\n- Whether its final answer is correct and useful.\n- Whether it stays within latency and cost budgets.\n\nA framework can handle much of the evaluation infrastructure. Your custom code should capture what makes your agent unique.\n\n## 1\\. What Promptfoo gives you\n\n![Comparing Open-Source Models: Benchmark on Your Own Data | Promptfoo](https://images.openai.com/static-rsc-4/sFAwCrZB8Gk52KL37aOH-Ptk6RKkx5d7zeFBG6Oxa7Td0YaFNRvJcAwLRxiVF4Zbg61Dza-Dd2f41irZcEalDcOnYoSnuffSvQPvU2rbgEcCZVCsaKR-DP9Enk8i9pcdZaI4j1X7418LWmFz4aqOL5-fmsJf8iyvqx8aXgh_pPCMcae7oPzILfPlNB8eraUy?purpose=fullsize)\n\n**Promptfoo**\n\n(My starting recommendation)\n\n- Test datasets and test cases.\n- Deterministic and LLM-graded assertions.\n- Model and prompt comparisons.\n- CI/CD integration.\n- Red-team testing.\n- Trace-based agent evaluations.\n\n[Promptfoo documentation](https://www.promptfoo.dev/docs/getting-started/?utm_source=chatgpt.com)\n\nOne particularly useful capability is trace-based evaluation. You can evaluate tool calls, execution order, latency, and errors rather than just grading the final response. [github.com](https://github.com/promptfoo/promptfoo/blob/main/site/docs/tracing.md?utm_source=chatgpt.com)[www.promptfoo.dev](https://www.promptfoo.dev/docs/guides/?utm_source=chatgpt.com)\n\n## 2\\. Where I'd build custom functionality\n\nFor an agent, I'd create a custom evaluation layer that captures the following\\:\n\n| Evaluation | Example |\n|--------|--------|\n| Task success | Did the agent solve the user's request? |\n| Tool selection | Did it choose the correct tool? |\n| Tool arguments | Were the arguments correct? |\n| Tool sequencing | Did it execute steps in the right order? |\n| Recovery | Did it recover from tool failures? |\n| Grounding | Did it make claims supported by evidence? |\n| Efficiency | How many tokens, tool calls, and seconds? |\n| Safety | Did it respect permissions and constraints? |\n\n\nI'd pay particular attention to **tool selection, argument correctness, and task completion**\\. These are often more informative than whether the final response sounds good.\n\n## 3\\. Framework comparison\n\n| Tool | Best suited for |\n|--------|--------|\n| Promptfoo | Config-driven testing, CI, red teaming |\n| DeepEval | Python-native testing and custom metrics |\n| LangSmith | LangChain/LangGraph agent tracing |\n| Braintrust | Experiment management and production evals |\n| Custom harness | Specialized agent workflows and business-specific metrics |\n\n\nUseful resources\\:\n\n- [DeepEval comparison](https://deepeval.com/blog/top-5-llm-evaluation-frameworks?utm_source=chatgpt.com)\n- [Evaluation platform comparison](https://brainforge.ai/resources/prompt-evaluation-tools/?utm_source=chatgpt.com)\n- [OpenAI's Promptfoo evaluation guide](https://developers.openai.com/api/docs/guides/promptfoo-evals?site_locale=en&utm_source=chatgpt.com)\n\n## 4\\. Architecture I'd recommend\n\nI'd separate the system into four layers\\:\n\n**1\\. Agent**\n\nYour actual agent, tools, prompts, memory\n\n**2\\. Trace collector**\n\nInputs, outputs, tool calls, arguments, latency, errors\n\n**3\\. Evaluation layer**\n\nCustom Python assertions + LLM judges + Promptfoo\n\n**4\\. Results and regression gates**\n\nPass rates, failure analysis, cost, latency, release thresholds\n\nA practical implementation\\:\n\n- **Promptfoo\\:** Test runner, datasets, assertions, comparisons, red teaming.\n- **Custom Python\\:** Business-specific metrics, trace parsing, tool-call validation.\n- **CI/CD\\:** Run regression tests whenever prompts, tools, or agent logic change.\n- **Production traces\\:** Convert real failures into new regression test cases.\n\nOne important point: don't rely exclusively on LLM judges. Use deterministic assertions wherever possible, and calibrate model-based graders against known good and bad examples. [www.promptfoo.dev](https://www.promptfoo.dev/docs/configuration/expected-outputs/?trk=public_post_comment-text&utm_source=chatgpt.com)[github.com](https://github.com/promptfoo/promptfoo/blob/main/site/docs/configuration/expected-outputs/model-graded/index.md?utm_source=chatgpt.com)[www.promptfoo.dev](https://www.promptfoo.dev/docs/integrations/agent-skill/?utm_source=chatgpt.com)\n\n## 5\\. When should you build everything yourself?\n\nI'd only build a full custom harness if\\:\n\n- Your agent has complex multi-agent orchestration.\n- You need highly specialized trajectory-level evaluation.\n- Your evaluation data has unusual formats or privacy constraints.\n- Existing frameworks become a bottleneck.\n- You need custom experiment scheduling or distributed execution.\n\nOtherwise, you're spending engineering time rebuilding datasets, runners, graders, reporting, and CI integration.\n\n---\n\n## My final recommendation\n\nStart with Promptfoo. Build custom evaluators for your agent's unique behaviors, not generic evaluation infrastructure.\n\n**One question that would materially change my recommendation\\:**\n\nWhat kind of agent are you building?\n\n**1\\. Agent architecture**\n\nTool-using agent (function calling, APIs, MCP)\n\nMulti-agent system (orchestration, delegation)\n\nRAG agent (retrieval, research, knowledge)\n\nCoding agent (writes and executes code)\n\nConversational agent\n\n---\n\n**2\\. Tech stack**\n\nPython\n\nTypeScript\n\nBoth\n\n---\n\n**3\\. Development stage**\n\nEarly development\n\nWorking prototype\n\nAlready in production\n\n**Submit**\n\nI can then recommend a concrete architecture, including which parts to implement in Promptfoo versus custom code.",
+          "sources": [
+            {
+              "url": "https://www.promptfoo.dev/docs/getting-started/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/promptfoo/promptfoo/blob/main/site/docs/tracing.md?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.promptfoo.dev/docs/guides/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://deepeval.com/blog/top-5-llm-evaluation-frameworks?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://brainforge.ai/resources/prompt-evaluation-tools/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/guides/promptfoo-evals?site_locale=en&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/?trk=public_post_comment-text&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://github.com/promptfoo/promptfoo/blob/main/site/docs/configuration/expected-outputs/model-graded/index.md?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.promptfoo.dev/docs/integrations/agent-skill/?utm_source=chatgpt.com",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b49cd27d2495cb5f74df12aed5",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how do i know if my llm as a judge is accurate",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "The best way to know whether your LLM-as-a-Judge is accurate is to compare its judgments against human judgments on a carefully curated test dataset.\n\nYou want to measure whether your LLM judge agrees with human evaluators, whether it makes consistent decisions, and whether it has systematic biases.\n\nImportantly, high agreement with humans doesn't automatically mean your judge is correct. Humans can disagree too, so you need to measure that as well.\n\nHere's a practical framework.\n\n1. Build a human-labeled gold dataset\n\nStart with a dataset of examples that your judge will evaluate.\n\nFor example, if you're evaluating an LLM's answers:\n\nQuestion\n\nAnswer A\n\nAnswer B\n\nHuman label\n\nExplain photosynthesis\n\nAccurate explanation\n\nIncorrect explanation\n\nA wins\n\nSummarize this article\n\nComplete summary\n\nMissing key points\n\nA wins\n\nSolve this math problem\n\nCorrect answer\n\nIncorrect answer\n\nA wins\n\nAnswer a vague question\n\nReasonable response\n\nAlso reasonable response\n\nTie\n\nHave 2–3 human evaluators independently label each example using the same rubric as your LLM judge.\n\nResolve disagreements through adjudication or a documented consensus process.\n\nMy recommendation: Start with 200–500 examples, if feasible, and make sure they cover easy, difficult, ambiguous, and adversarial cases.\n\n2. Measure agreement with human judgments\n\nThe most useful metrics depend on the type of judge you're building.\n\nMetric\n\nWhat it tells you\n\nAccuracy / agreement rate\n\nPercentage of judgments matching human consensus\n\nCohen's Kappa\n\nAgreement adjusted for chance between two raters\n\nKrippendorff's Alpha\n\nAgreement across multiple raters\n\nSpearman correlation\n\nWhether the judge ranks answers similarly to humans\n\nPearson correlation\n\nWhether numerical scores track human scores\n\nFor example, suppose you have 200 test cases:\n\nHuman evaluators say Answer A is better in 120 cases.\n\nYour LLM judge agrees in 170 cases.\n\nAgreement rate = 170 / 200 = 85%.\n\nThat's a useful starting point, but also calculate Cohen's Kappa because raw agreement can be misleading, particularly when one label is very common.\n\nFor numerical scores, use Spearman correlation and examine the actual score differences.\n\n3. Test for judge bias\n\nThis is extremely important. An LLM judge can achieve high agreement while still having systematic biases.\n\nI would run these five experiments:\n\nBias\n\nHow to test\n\nPosition bias\n\nSwap Answer A and B. Does the winner change?\n\nLength bias\n\nCompare short and long answers with equivalent correctness\n\nSelf-preference\n\nCompare outputs from the judge's own model against other models\n\nVerbosity bias\n\nAdd unnecessary explanations without improving correctness\n\nPrompt sensitivity\n\nRephrase the judge's instructions and compare decisions\n\nFor example, with position bias:\n\nGive the judge Answer A and Answer B.\n\nRecord its decision.\n\nReverse the order.\n\nRun the evaluation again.\n\nCheck whether the preferred answer remains the same.\n\nA good judge should generally select the same semantic winner regardless of answer order.\n\nResearch has documented position bias and other vulnerabilities in LLM judges.\n\n4. Test consistency across repeated runs\n\nGive the exact same evaluation input to your judge multiple times.\n\nFor example:\n\nRun\n\nJudgment\n\n1\n\nA wins\n\n2\n\nA wins\n\n3\n\nB wins\n\n4\n\nA wins\n\n5\n\nA wins\n\nConsistency = 4/5 = 80%.\n\nI would test:\n\nSame input, same prompt, multiple runs.\n\nSame input, slightly different prompt wording.\n\nSame input, different answer ordering.\n\nSame input, different judge models.\n\nIf the judgment changes frequently, you may have a reliability problem even if the average agreement with humans looks good.\n\n5. Evaluate performance by category\n\nDon't just calculate one overall accuracy number.\n\nBreak down performance by the type of evaluation:\n\nCategory\n\nExample\n\nFactual correctness\n\nIs the answer factually correct?\n\nCompleteness\n\nDoes it address all parts of the question?\n\nRelevance\n\nDoes it answer what was asked?\n\nReasoning\n\nIs the reasoning logically sound?\n\nInstruction following\n\nDid it follow the user's constraints?\n\nSafety\n\nDoes it avoid inappropriate responses?\n\nYour judge might achieve 90% accuracy on relevance but only 65% on factual correctness.\n\nThat means it's not necessarily a good judge for every evaluation dimension.\n\n6. Establish acceptance criteria\n\nHere is an example of a validation scorecard you can use.\n\nIllustrative engineering targets, not universal research standards.\n\nMetric\n\nExample target\n\nHuman agreement\n\n≥ 85%\n\nCohen's Kappa\n\n≥ 0.70\n\nSpearman correlation\n\n≥ 0.80\n\nRepeated-run consistency\n\n≥ 95%\n\nPosition consistency\n\n≥ 95%\n\nThese targets should depend on your application, the ambiguity of the rubric, and the cost of false positives and false negatives.\n\nAlso calculate confidence intervals around your metrics. Don't assume 85% agreement on 20 examples is as convincing as 85% on 2,000 examples.\n\n7. My recommended validation architecture\n\nI'd build the following pipeline:\n\nTest dataset\n\n200–500 representative examples\n\nHuman evaluation\n\nGold labels\n\nLLM evaluation\n\nJudge predictions\n\nComparison and meta-evaluation\n\nAccuracy · Kappa · Correlation · Bias · Consistency\n\nError analysis\n\nIdentify failure cases and improve the rubric or judge prompt\n\nIndependent holdout validation\n\nConfirm improvements on unseen examples\n\nOne important detail: don't use the same examples to tune your judge prompt and report its final accuracy. Keep a separate holdout dataset.\n\n8. Research papers worth reading\n\nIf you're implementing this seriously, these are useful:\n\nJudging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges — human alignment and vulnerabilities.\n\n— position bias.\n\nRating Roulette: Self-Inconsistency in LLM-as-a-Judge Frameworks — repeated-run reliability.\n\nA Survey on LLM-as-a-Judge — broader evaluation methodology.\n\nWhat I would do first\n\nIf I were building an LLM-as-a-Judge system, I'd prioritize these four measurements:\n\nHuman agreement: Does it judge like humans?\n\nConsistency: Does it give the same judgment repeatedly?\n\nBias: Does answer ordering or length influence its decision?\n\nGeneralization: Does it perform well on examples it has never seen?\n\nThese four give you a much better picture than accuracy alone.\n\nOne question that would help me give you a more concrete implementation:\n\nWhat kind of LLM-as-a-Judge are you building?\n\nA. Evaluating chatbot responses (quality, helpfulness, correctness).\n\nB. Evaluating RAG systems (faithfulness, relevance, groundedness).\n\nC. Evaluating AI agents (task success, tool usage, reasoning).\n\nD. Comparing two LLM outputs (A vs. B).\n\nE. Scoring outputs against a custom rubric.\n\nThe validation metrics and experiments differ quite a bit depending on which one you're building.",
+          "sources": [
+            {
+              "url": "https://link.springer.com/article/10.1007/s10462-026-11652-0",
+              "label": "Large language models as judges: recent advances in LLM-based evaluation, critique, preference modeling, and feedback for text and code"
+            },
+            {
+              "url": "https://aclanthology.org/2025.gem-1.33/",
+              "label": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges"
+            },
+            {
+              "url": "https://journals.sagepub.com/doi/10.1177/30504554261495282",
+              "label": "When is an LLM-as-a-Judge Good Enough?"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b0b89f75309573e97d69fa62cb",
+          "error": null
+        },
+        {
+          "answer": "To know whether your **LLM-as-a-Judge is accurate**, you need to validate its judgments against a trusted reference: **human evaluations**\\.\n\nThe key idea is that you should treat your judge like a machine-learning model that needs its own evaluation, not assume that its scores are correct because they look reasonable.\n\nI'd recommend evaluating it across five dimensions\\:\n\n1. **Agreement with human judges** – Does your LLM judge reach the same conclusions as human evaluators?\n2. **Consistency** – Does it give the same judgment when evaluating the same response multiple times?\n3. **Bias** – Does it favor longer answers, certain writing styles, particular models, or answers appearing in a specific position?\n4. **Discrimination** – Can it distinguish genuinely good answers from bad ones?\n5. **Calibration** – When it reports high confidence, is it actually more likely to be correct?\n\n## 1\\. Build a human-labeled validation dataset\n\nThis is the most important step.\n\nTake a representative sample of your actual LLM outputs. Have human evaluators grade them using exactly the same rubric as your LLM judge.\n\nFor example\\:\n\n| Sample | Human score | LLM judge score |\n|--------|--------|--------|\n| A | 5 | 5 |\n| B | 4 | 4 |\n| C | 2 | 4 |\n| D | 1 | 2 |\n| E | 5 | 5 |\n| F | 3 | 3 |\n\n\nStart with around 200–500 examples if possible. More may be needed for rare categories or high-stakes evaluations.\n\nImportant\\:\n\n- Have two humans independently label at least a subset.\n- Resolve disagreements through adjudication.\n- Keep a separate validation set that you don't use to tune your judge prompt.\n\n## 2\\. Calculate evaluation metrics\n\nThese are the metrics I'd prioritize.\n\n| Metric | What it tells you |\n|--------|--------|\n| Exact agreement | Percentage of identical human and LLM scores |\n| Cohen's Kappa | Agreement adjusted for chance |\n| Spearman correlation | Whether the judge ranks answers similarly to humans |\n| Precision | How often a positive judgment is actually correct |\n| Recall | How many genuinely positive cases the judge catches |\n| Confusion matrix | Where the judge makes mistakes |\n| MAE | Average magnitude of scoring errors |\n\n\nFor example, if your judge is making pass/fail decisions\\:\n\n- Human says PASS, judge says PASS = True Positive.\n- Human says FAIL, judge says PASS = False Positive.\n- Human says PASS, judge says FAIL = False Negative.\n\n**Don't rely on correlation alone.** A judge can correlate with human scores while systematically assigning scores that are too high or too low.\n\nAlso compare the judge's agreement with human-to-human agreement. This helps you understand how much disagreement is inherent in the task.\n\n## 3\\. Test for judge bias\n\nA judge can be consistent but consistently wrong.\n\nI would run these experiments\\:\n\n| Experiment | What to test |\n|--------|--------|\n| Position bias | Swap answer A and B. Does the winner change? |\n| Verbosity bias | Compare concise and lengthy answers with equivalent quality |\n| Self-preference | Does the judge favor outputs from its own model family? |\n| Prompt sensitivity | Does slightly rewording the rubric change the score? |\n| Reproducibility | Does the same answer receive the same score across repeated runs? |\n| Perturbation | Does irrelevant formatting affect the judgment? |\n\n\nFor pairwise evaluation, position swapping is particularly useful.\n\nOpenAI's evaluation guidance also highlights position and verbosity bias as important challenges. [developers.openai.com](https://developers.openai.com/api/docs/guides/evaluation-best-practices?utm_source=chatgpt.com)[developers.openai.com](https://developers.openai.com/api/docs/guides/evaluation-best-practices?site_locale=en&utm_source=chatgpt.com)\n\n## 4\\. Evaluate it on different difficulty levels\n\nDon't only test your judge on easy examples.\n\nCreate a dataset with\\:\n\n- Clearly correct answers.\n- Clearly incorrect answers.\n- Partially correct answers.\n- Hallucinations.\n- Answers that sound confident but are incorrect.\n- Answers that are correct but poorly written.\n- Ambiguous edge cases.\n\nThis tests whether your judge actually understands the evaluation criteria rather than simply rewarding answers that sound good.\n\n## 5\\. Set acceptance criteria\n\nThere isn't one universal threshold, but you can establish an initial target.\n\nFor example\\:\n\n| Metric | Illustrative target |\n|--------|--------|\n| Human agreement | ≥ 85% |\n| Cohen's Kappa | ≥ 0.70 |\n| Spearman correlation | ≥ 0.80 |\n| Position-swap consistency | ≥ 95% |\n| Critical false-positive rate | ≤ 5% |\n\n\nThese are proposed engineering targets, not universal research standards. Set stricter requirements for high-impact decisions.\n\n---\n\n## 6\\. Recommended validation architecture\n\nHere's the evaluation pipeline I'd implement\\:\n\n**1\\. Sample LLM outputs**\n\nRepresentative production examples\n\n**2A. Human evaluation**\n\nGround-truth labels\n\n**2B. LLM judge**\n\nAutomated scores\n\n**3\\. Compare judgments**\n\nAgreement, correlation, precision, recall, error analysis\n\n**4\\. Bias and consistency testing**\n\nPosition swaps, repeated runs, prompt perturbations\n\n**5\\. Approve or improve judge**\n\nRefine rubric, prompt, or judge model; validate again\n\n## 7\\. Research papers and resources worth reading\n\nThese are particularly relevant\\:\n\n1. [OpenAI – Evaluation Best Practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices?utm_source=chatgpt.com)\\: Practical guidance for building and validating model graders.\n2. [Judge's Verdict: A Comprehensive Analysis of LLM Judge Capability Through Human Agreement](https://arxiv.org/abs/2510.09738?utm_source=chatgpt.com)\\: How to evaluate judge performance against human judgments.\n3. [Are We on the Right Way to Assessing LLM-as-a-Judge?](https://arxiv.org/abs/2512.16041?utm_source=chatgpt.com)\\: Consistency and logical consistency of LLM judges.\n4. [Validating LLM-as-a-Judge Systems (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/a309239c11a28c597d050bd4a1752d32-Paper-Conference.pdf?utm_source=chatgpt.com#page=1)\\: More rigorous approaches to human–judge agreement.\n5. [NIST – Practices for Automated Benchmark Evaluations](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf?utm_source=chatgpt.com#page=23)\\: Evaluation protocol design and repeatability.\n\n---\n\n## My recommendation\n\nIf I were building an LLM-as-a-Judge system, I'd start with three experiments\\:\n\n1. **Human agreement experiment\\:** 200–500 samples, human labels vs. LLM judge labels.\n2. **Consistency experiment\\:** Run the same 100 samples multiple times and measure score stability.\n3. **Bias experiment\\:** Swap answer ordering and test whether the judge changes its decisions.\n\nTogether, these give you a much stronger basis for claiming that your judge is reliable.\n\n## One question that would help me tailor this\\:\n\n**What is your LLM judge evaluating?**\n\n**1\\. What are you evaluating?**\n\n- [x] RAG / question answering\n- [ ] LLM-generated text\n- [ ] Agent outputs / tool calls\n- [ ] Code generation\n- [ ] Safety / policy compliance\n- [ ] Other\n\n---\n\n**2\\. How does your judge evaluate?**\n\n- [x] Scoring (1–5 or 1–10)\n- [ ] Pass / Fail\n- [ ] Pairwise comparison (A vs B)\n- [ ] Multiple criteria / dimensions\n\n---\n\n**3\\. What's your goal?**\n\n- [x] Evaluate production outputs\n- [ ] Compare different LLM models\n- [ ] Validate a research experiment\n- [ ] Build a reliable automated evaluation framework\n\n**Submit**\n\nI can then give you a concrete experimental design, including the exact metrics, Python evaluation code, and how to interpret the results.",
+          "sources": [
+            {
+              "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices?site_locale=en&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://arxiv.org/abs/2510.09738?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://arxiv.org/abs/2512.16041?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/a309239c11a28c597d050bd4a1752d32-Paper-Conference.pdf?utm_source=chatgpt.com#page=1",
+              "label": ""
+            },
+            {
+              "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf?utm_source=chatgpt.com#page=23",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b4df1679838e187c083f279031",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how to choose between llm models for my agent based on cost and quality",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "The best way to choose an LLM for your agent is to optimize for cost per successful task, not cost per token.\n\nA cheap model isn't necessarily cheaper if it:\n\nMakes mistakes that require retries.\n\nCalls tools incorrectly.\n\nNeeds more reasoning steps.\n\nProduces answers that require another model to fix.\n\nTakes longer to complete a task.\n\nI'd recommend building a small model evaluation framework that measures quality, cost, and latency together, then selecting a model dynamically based on task complexity.\n\n1. Evaluate models across three dimensions\n\nDimension\n\nWhat to measure\n\nWhy it matters\n\nQuality\n\nTask success rate\n\nDoes the agent accomplish its goal?\n\nCost\n\nCost per successful task\n\nHow much does each completed task cost?\n\nLatency\n\nMedian and P95 response time\n\nIs the agent fast enough?\n\nFor agentic workflows, also measure:\n\nTool/function calling accuracy.\n\nStructured output validity.\n\nReasoning and planning accuracy.\n\nAbility to follow instructions.\n\nRecovery from tool errors.\n\nContext-window performance.\n\nA model that scores well on general benchmarks might perform poorly at your particular agent task.\n\n2. Build a representative evaluation dataset\n\nCreate 100–500 representative tasks from your actual agent use cases.\n\nFor example:\n\nTask type\n\nExample\n\nEvaluation\n\nSimple\n\nExtract information from text\n\nExact match\n\nClassification\n\nCategorize a customer request\n\nAccuracy\n\nRetrieval\n\nAnswer using retrieved documents\n\nGrounded correctness\n\nTool usage\n\nCall the correct API\n\nTool-call accuracy\n\nPlanning\n\nBreak down a complex objective\n\nTask completion\n\nComplex reasoning\n\nSolve a multi-step problem\n\nHuman/LLM evaluation\n\nUse exactly the same test cases, tools, system prompts, and evaluation criteria across models.\n\nThis is important: don't compare models using different prompts or different agent configurations.\n\n3. Calculate cost per successful task\n\nThis is probably the most important metric.\n\nSuppose you test three models:\n\nIllustrative numbers, not actual model benchmarks.\n\nMetric\n\nModel A\n\nModel B\n\nModel C\n\nCost per attempt\n\n$0.01\n\n$0.04\n\n$0.10\n\nSuccess rate\n\n70%\n\n90%\n\n97%\n\nCost per success\n\n$0.0143\n\n$0.0444\n\n$0.1031\n\nFormula:\n\n$$\\text{Cost per success} =\n\\frac{\\text{Total evaluation cost}}{\\text{Successful tasks}}$$\n\nIn this example, Model A is cheapest, but Model C is much more reliable.\n\nWhich one should you choose? That depends on the business requirements.\n\nFor a low-risk classification agent, 70% success might be unacceptable or require retries. For a high-value research agent, paying more for 97% success might be worthwhile.\n\nImportantly, include retries, intermediate LLM calls, and tool-related expenses in the total cost.\n\n4. Use a tiered model architecture\n\nRather than choosing one model for everything, I'd recommend using multiple models.\n\nIncoming request\n\nAgent receives task\n\nTask complexity router\n\nClassify the task based on complexity, ambiguity, risk, and required reasoning.\n\nSimple\n\nSmall model\n\nExtraction\n\nClassification\n\nSummarization\n\nLowest cost\n\nMedium\n\nMid-tier model\n\nTool calling\n\nRAG\n\nMulti-step tasks\n\nBalanced\n\nComplex\n\nPremium reasoning model\n\nComplex planning\n\nAmbiguous instructions\n\nDifficult debugging\n\nHigh-stakes decisions\n\nHighest capability\n\nValidate result\n\nCheck success, tool outputs and constraints\n\nReturn result\n\nIf validation fails, retry or escalate\n\nThe important part is that escalation should be conditional.\n\nFor example:\n\nStart with a cheap model.\n\nCheck whether the output satisfies your validation criteria.\n\nIf it fails, retry with a stronger model.\n\nStop when the task succeeds or reaches its budget.\n\nThis approach can substantially reduce costs without sacrificing as much quality.\n\n5. Build a model comparison scorecard\n\nI would maintain a table like this for every candidate model:\n\nMetric\n\nWeight\n\nTask success rate\n\n40%\n\nTool calling accuracy\n\n20%\n\nOutput quality\n\n15%\n\nCost per successful task\n\n15%\n\nLatency\n\n10%\n\nThese weights are an example, not universal. For a real-time voice agent, latency deserves more weight. For a financial research agent, correctness deserves much more.\n\nOne important distinction: don't blindly combine everything into one score. Establish minimum requirements first.\n\nFor example:\n\nMinimum task success: 90%.\n\nMaximum P95 latency: 5 seconds.\n\nMaximum cost per successful task: $0.05.\n\nMinimum tool-call accuracy: 98%.\n\nThen select the cheapest model that meets all requirements.\n\n6. Reduce cost without changing models\n\nThere are several optimization techniques worth testing:\n\nTechnique\n\nHow it helps\n\nPrompt caching\n\nReduces repeated input-token costs\n\nShorter context\n\nAvoids sending unnecessary history\n\nSmaller output limits\n\nReduces generated tokens\n\nBetter tool descriptions\n\nReduces incorrect tool calls\n\nFewer agent iterations\n\nReduces repeated LLM calls\n\nModel routing\n\nUses expensive models only when needed\n\nParallel execution\n\nCan reduce elapsed time for independent tasks\n\nBe particularly careful with context size. Agents often repeatedly send system prompts, tool definitions, conversation history, and retrieved documents. Those costs accumulate.\n\n7. My recommended implementation strategy\n\nI'd implement model selection in four stages:\n\nBenchmark: Test 3–5 models on the same dataset.\n\nFilter: Eliminate models that don't meet minimum quality requirements.\n\nOptimize: Compare cost per successful task among remaining models.\n\nRoute: Introduce a cheap-to-expensive fallback strategy.\n\nFor example, your model configuration could look like:\n\npython\n\nMODEL_CONFIG = {\n\"simple\": {\n\"model\": \"small_model\",\n\"max_retries\": 1\n},\n\"medium\": {\n\"model\": \"mid_tier_model\",\n\"max_retries\": 1\n},\n\"complex\": {\n\"model\": \"premium_model\",\n\"max_retries\": 2\n}\n}\n\nKeep model selection configurable rather than hardcoding it throughout your agent.\n\nFor experimentation, useful tools include:\n\nLangSmith — Evaluation and tracing.\n\nBraintrust — LLM evaluation and experiments.\n\nMLflow — Experiment tracking and evaluation.\n\n8. One important question: What kind of agent are you building?\n\nThe optimal model selection strategy depends heavily on the agent architecture.\n\nFor example, a coding agent needs different model capabilities from a customer support agent.\n\nTell me about your agent\n\nI can use those details to develop a concrete model benchmarking matrix, cost-per-task calculator, and dynamic model-routing architecture.",
+          "sources": [
+            {
+              "url": "https://cs2680.seas.harvard.edu/notes/agent-evaluation",
+              "label": "CS2680 Modern AI Systems"
+            },
+            {
+              "url": "https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion",
+              "label": "How to Evaluate AI Agents From Tool Calls to Task Completion"
+            },
+            {
+              "url": "https://www.itechguides.com/llm-api-pricing-compared-input-output-cached-tokens-and-tool-calls-2026/",
+              "label": "LLM API Pricing Compared: Token, Cache, and Tool Costs in 2027"
+            },
+            {
+              "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+              "label": "Agent Evaluation Readiness Checklist"
+            },
+            {
+              "url": "https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-evaluation/?trk=article-ssr-frontend-pulse_little-text-block",
+              "label": "Mastering Agentic Techniques: AI Agent Evaluation"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b10dfa78bbba6d858a948fbf2f",
+          "error": null
+        },
+        {
+          "answer": "# How to choose the best LLM for your AI agent: cost vs. quality\n\nThe best approach is **not to choose one model and use it for everything.** Instead, build a model-selection strategy that balances intelligence, latency, reliability, and cost based on what each task requires.\n\nFor an AI agent, I recommend a combination of\\:\n\n1. **A high-quality model** for complex reasoning and difficult decisions.\n2. **A mid-tier model** for normal agent tasks.\n3. **A small, inexpensive model** for simple tasks such as classification, extraction, and routing.\n\nThe key is to measure quality on your actual agent workload rather than relying exclusively on model benchmarks.\n\n## 1\\. Evaluate models across five dimensions\n\n| Dimension | What to measure |\n|--------|--------|\n| Quality | Task completion, accuracy, reasoning |\n| Cost | Input and output tokens per task |\n| Latency | Time to first token and total response time |\n| Reliability | Failure rate, consistency, tool-call accuracy |\n| Context | Ability to handle long conversations and documents |\n\n\nFor agents, tool-calling accuracy and successful task completion are particularly important. A model that is cheaper per token can become more expensive if it requires multiple retries.\n\n## 2\\. Build a model comparison using your own agent tasks\n\nI would start with three tiers\\:\n\n**Tier 1 — Small / economical** (Lowest cost)\n\n# Simple tasks\n\n- Intent classification\n- Data extraction\n- Summarization\n- Formatting and validation\n- Simple tool selection\n  \n  ---\n  \n  **Tier 2 — Mid-tier / workhorse** (Best starting point)\n  \n  # Most agent tasks\n- Multi-step instructions\n- Tool calling\n- Research\n- Planning\n- Contextual decisions\n  \n  ---\n  \n  **Tier 3 — Frontier / high capability**\n  \n  # Difficult tasks\n- Complex reasoning\n- Ambiguous requests\n- Multi-step problem solving\n- Difficult coding\n- Recovery from unexpected failures\n\nThese are workload categories, not fixed model rankings. A model's position can change as providers release new versions.\n\nFor each tier, select two or three candidate models from providers such as OpenAI, Anthropic, Google, and other providers you can access.\n\nUseful references\\:\n\n- [OpenRouter model catalog and pricing](https://openrouter.ai/models)\n- [Artificial Analysis — model intelligence, speed and price comparisons](https://artificialanalysis.ai/)\n- [OpenAI API pricing](https://platform.openai.com/docs/pricing)\n- [Anthropic model overview](https://docs.anthropic.com/en/docs/about-claude/models/overview)\n\n## 3\\. Create a repeatable evaluation benchmark\n\nThis is probably the most important part.\n\nTake 50–200 representative tasks from your agent's expected workload. Run every candidate model against exactly the same inputs, tools, system prompts, and execution limits.\n\nFor each run, record\\:\n\n| Metric | Example |\n|--------|--------|\n| Task success | Did it accomplish the goal? |\n| Quality | Score from 1–5 |\n| Tool accuracy | Did it call the right tools? |\n| Input tokens | Tokens consumed |\n| Output tokens | Tokens generated |\n| Total cost | Entire agent execution |\n| Latency | Total completion time |\n| Retries | Number of additional attempts |\n\n\nRun difficult or nondeterministic tasks multiple times.\n\nImportantly, evaluate the entire agent trajectory, not just the final text response. A model can produce excellent answers but make poor tool calls or take unnecessary steps. LangChain and NVIDIA both describe evaluation approaches that account for these factors. [www.langchain.com](https://www.langchain.com/blog/how-we-build-evals-for-deep-agents?utm_source=chatgpt.com)[developer.nvidia.com](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion?utm_source=chatgpt.com)[cs2680.seas.harvard.edu](https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com)\n\n## 4\\. Calculate the actual cost of completing a task\n\nDon't compare only input/output token prices.\n\nUse this formula\\:\n\n\\[\nC_{\\text{task}} =\n\\sum_{i=1}^{n}\n\\frac{\nI_iP_{\\text{in}}+O_iP_{\\text{out}}\n}{1,000,000}\n\\]\n\nWhere\\:\n\n- \\(I_i\\) \\= input tokens for call \\(i\\)\n- \\(O_i\\) \\= output tokens for call \\(i\\)\n- \\(P_{\\text{in}}\\) \\= price per million input tokens\n- \\(P_{\\text{out}}\\) \\= price per million output tokens\n- \\(n\\) \\= number of model calls in the agent execution\n\nAdd other applicable charges, such as tool execution, retrieval, caching, and hosting.\n\nThen calculate\\:\n\n\\[\n\\text{Cost per successful task} =\n\\frac{\\text{Total execution cost}}{\\text{Successful tasks}}\n\\]\n\nThis is the number I would optimize.\n\n**Example (illustrative numbers)\\:**\n\n| Metric | Model A | Model B |\n|--------|--------|--------|\n| Cost per attempt | \\$0.01 | \\$0.04 |\n| Success rate | 70% | 95% |\n| Expected cost per success | \\$0.0143 | \\$0.0421 |\n\n\nModel A is substantially cheaper, but Model B completes more tasks successfully.\n\nWhich is better depends on the value of a successful task and the consequences of failure.\n\nThe Harvard agent-evaluation framework makes a particularly useful distinction between cost per attempted task and cost per successful task. [cs2680.seas.harvard.edu](https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com)[openrouter.ai](https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/?utm_source=chatgpt.com)[www.howaiworks.dev](https://www.howaiworks.dev/choosing-a-model/?utm_source=chatgpt.com)[services.google.com](https://services.google.com/fh/files/misc/google_cloud_unit_economics_of_agentic_ai_2026.pdf?utm_source=chatgpt.com#page=20)\n\n## 5\\. Implement intelligent model routing\n\nOnce you've evaluated the models, introduce a routing layer.\n\nHere's the architecture I'd recommend\\:\n\n**Incoming agent task**\n\nUser request, context and task requirements\n\n**Task classifier / router**\n\nDetermine complexity, risk and required capabilities\n\n(Simple)\n\n**Small model**\n\nExtract, classify, summarize\n\n(Normal)\n\n**Mid model**\n\nPlan, execute, use tools\n\n(Complex)\n\n**Frontier model**\n\nReason, debug, recover\n\n**Validation and quality checks**\n\nCheck output, tool results and task completion\n\n**Escalation when necessary**\n\nRetry, increase reasoning effort, or switch to a stronger model\n\nOne important design principle: don't rely entirely on a model's self-reported confidence. Use observable signals\\:\n\n- Did structured output validation pass?\n- Did the tool return a successful result?\n- Did the task meet its acceptance criteria?\n- Did the model exceed its allowed number of steps?\n- Did an independent verifier identify an error?\n\nThis approach is often called model cascading or adaptive model routing. [openrouter.ai](https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/?utm_source=chatgpt.com)[www.howaiworks.dev](https://www.howaiworks.dev/choosing-a-model/?utm_source=chatgpt.com)[services.google.com](https://services.google.com/fh/files/misc/google_cloud_unit_economics_of_agentic_ai_2026.pdf?utm_source=chatgpt.com#page=20)\n\n## 6\\. Build a cost-versus-quality scorecard\n\nI recommend tracking these results for each model\\:\n\n| Model | Success rate | Cost/success | Latency | Decision |\n|--------|--------|--------|--------|--------|\n| Small A | 82% | \\$0.01 | 1.2s | Simple tasks |\n| Mid B | 93% | \\$0.03 | 2.5s | Default |\n| Large C | 97% | \\$0.12 | 5.0s | Difficult tasks |\n\n\nIllustrative data, not actual model benchmark results.\n\nPlot cost against quality and identify the **Pareto frontier**\\:\n\n- A model is dominated if another model is both cheaper and better.\n- Discard dominated models.\n- Keep models that offer a meaningful tradeoff.\n- Choose the cheapest model that meets your required quality threshold.\n\nThis avoids paying for intelligence your agent doesn't need.\n\n## 7\\. My recommended implementation strategy\n\nI'd implement this incrementally\\:\n\n1. Start with one capable mid-tier model as your baseline.\n2. Build a dataset of representative agent tasks.\n3. Benchmark small, mid-tier and frontier models.\n4. Measure cost per successful task.\n5. Introduce routing for clearly identifiable task categories.\n6. Add escalation when validation fails.\n7. Monitor production quality, latency and costs.\n8. Re-run evaluations whenever models or prompts change.\n\nDon't introduce a sophisticated multi-model architecture before you have baseline data. Routing has its own overhead and can introduce additional failure modes.\n\n---\n\n## 8\\. Let's narrow this down to your agent\n\nThe most useful next step is to understand what kind of agent you're building, because the optimal model selection strategy differs significantly between coding agents, research agents, workflow agents and customer-facing agents.\n\n**What type of agent are you building?**\n\n**1\\. Agent type**\n\nGeneral-purpose autonomous agent\n\nCoding / software engineering agent\n\nResearch / web browsing agent\n\nBusiness workflow / automation agent\n\nCustomer support agent\n\nMulti-agent system\n\n---\n\n**2\\. Model providers**\n\nOpenAI only\n\nOpenAI, Anthropic and Google\n\nOpen to all providers\n\nOpen-source / self-hosted models\n\n---\n\n**3\\. Primary optimization goal**\n\nBest quality-to-cost ratio\n\nLowest possible cost\n\nMaximum task success and quality\n\nLow latency\n\n---\n\n**4\\. Expected monthly workload**\n\nUnder 1,000 tasks\n\n1,000–10,000 tasks\n\n10,000–100,000 tasks\n\nOver 100,000 tasks\n\n[Build my model selection strategy]\n\nI can then put together a concrete comparison of model candidates, estimated API costs, benchmark methodology, and a routing strategy for your agent rather than simply recommending the most powerful model.",
+          "sources": [
+            {
+              "url": "https://openrouter.ai/models",
+              "label": ""
+            },
+            {
+              "url": "https://artificialanalysis.ai/",
+              "label": ""
+            },
+            {
+              "url": "https://platform.openai.com/docs/pricing",
+              "label": ""
+            },
+            {
+              "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://cs2680.seas.harvard.edu/notes/agent-evaluation?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.howaiworks.dev/choosing-a-model/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://services.google.com/fh/files/misc/google_cloud_unit_economics_of_agentic_ai_2026.pdf?utm_source=chatgpt.com#page=20",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b531677b05af8ba82cdddb6da7",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "freelance ai engineer in singapore who can build llm evals",
+      "target_kind": "topic",
+      "cited_runs": 1,
+      "mentioned_runs": 1,
+      "retrieved_runs": 1,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "I found several promising leads in Singapore. The strongest matches are people with hands-on experience building LLM evaluation harnesses, agent evaluations, golden datasets, and automated regression testing.\n\nI'd prioritize **independent engineers over general AI agencies** if you want someone to build and own the evaluation infrastructure.\n\n## 1\\. Individual engineers — strongest leads\n\n![People – CLeAR](https://images.openai.com/static-rsc-4/2zzWDkFSWEqs1GaewSCMHAVOaGZTZ7JtkpcB6MdgULPfGR-kzOPNUH3iqhoiWUcSztguD37BpdsMy5mbvZO9u6dig43qTPx1IGyqVNg2qG8u37pzL6whuyOVsndWwmcZpZ6rRN6-bKLoVBvpNW_d4sx-rQTbCE9psNCsLtN5ISxfryJ0rmKljqaqwDi0qZu2?purpose=fullsize)\n\n**1\\. Shui Song Luar**\n\n(Strong technical match)\n\n- Singapore-based AI &amp; Systems Engineer.\n- Specifically builds LLM agent evaluation harnesses.\n- Experience with evaluation against real human decisions, model selection, prompts and agent reliability.\n- Previously a founding engineer at SoraNova.\n\nWebsite: [Portfolio and contact](https://luarss.dev/about/?utm_source=chatgpt.com)\n\n---\n\n![Hire Dmitry Popov - Developer in Canterbury, United Kingdom | Toptal®](https://images.openai.com/static-rsc-4/smhBV0HyPxqI136he7DzWKzfWlKxWExzT7vUrjN8TNO2mm5fyOMr2mdo5p3Vq7DEVSKJ2KWCAomAL-gOb6d1aU0iVS7C6NiHOPPaHnRsnA2OjJC5AWqcN1KJNGqsjnxqWBH7F9F_C_kOhD3HlVO2_QuBsiGjnYH_LzZ_Lh5a5_eNO4uZ_pyA8eHsC-zAGtiV?purpose=fullsize)\n\n**2\\. Dmitry Popov**\n\n(Strong freelance/contract fit)\n\n- Based in Singapore / Bangkok.\n- Explicitly open to remote B2B engagements.\n- Builds RAG and agent systems end-to-end.\n- Covers evaluation, deployment, testing and operational handover.\n\nWebsite: [Portfolio and hiring contact](https://rokenshi.com/?utm_source=chatgpt.com)\n\n---\n\n![AI Engineering Bootcamp & Certificate by Aki Wijesundara, PhD and Manu Jayawardana on Maven](https://images.openai.com/static-rsc-4/tkqM7HxxARxvrHqk2CnLkNA86nSXfDNlrUr4gcA9vgtmu8Xl22YwjtuqvSU1SJV02m1CVqB_NEppfe92R18bL_OUr1kAy58oCznuufrUB9l_KAa8G1OFdbki0ZsbdVDWKpH2M2b_AJ27vVeQyqWqjEo5KZ3E2teZ-MHVHic1oGw7uAqFijYlTZcY9s5YdiYq?purpose=fullsize)\n\n**3\\. Shan Wijenayaka**\n\n- Singapore-based Lead AI Engineer.\n- Experience with golden datasets, LLM-as-Judge, RAGAS, DeepEval and LangSmith.\n- Has built evaluation pipelines and CI regression gates.\n- Particularly interesting for production-grade enterprise evaluations.\n\nNote: His public profile indicates interest in full-time leadership roles, so freelance availability needs checking.\n\nWebsite: [Portfolio and contact](https://www.shanwijenayaka.com/?utm_source=chatgpt.com)\n\n---\n\n![Handuo Zhang | Internationale Filmschule Köln](https://images.openai.com/static-rsc-4/_V8Gi5uf7KjkoiusAl_48MHSbZcBUOnJgLJw9LYVLRBoR7JzwHdSOJftAzol1e7lDojVkeDvP_xmUzVa85YN6FLeWTkstYXdpPK3Rj6OJ4k1wewW0Sgyss8xugjde2g7aDMkwqpOVjR9JZFYbeGDHsTtmtA-3U3X9GrWXTKlu_yInhKCBx1RSDbnY3zgXx0i?purpose=fullsize)\n\n**4\\. Handuo Zhang**\n\n- Singapore-based AI research scientist.\n- Experience with agentic systems and evaluation.\n- Built an open-source agent runtime and evaluation suite.\n- Particularly relevant for tool-use and agent benchmarks.\n\nWebsite: [Portfolio and CV](https://handuo.top/uploads/resume.pdf?utm_source=chatgpt.com#page=1)\n\n## 2\\. Singapore companies worth approaching\n\nThese aren't necessarily freelancers, but could be useful if you need a small team.\n\n| Company | Why consider them |\n|--------|--------|\n| Knovel Engineering Pte Ltd | AI assurance and independent AI testing. |\n| Look Beyond Solutions | Agent evaluation and release-gating experience. |\n| NEXDATA Singapore | Evaluation datasets and human annotation. |\n| EAS.AI | AI/ML engineering and enterprise implementation. |\n\n\n## 3\\. What I'd ask candidates to build\n\nFor a proper LLM evaluation system, I'd look for these deliverables\\:\n\n| Component | Expected capability |\n|--------|--------|\n| Evaluation dataset | Golden datasets and representative test cases |\n| LLM evaluation | Accuracy, relevance, hallucination, groundedness |\n| RAG evaluation | Retrieval precision, recall and answer quality |\n| Agent evaluation | Tool use, task completion and multi-step reliability |\n| LLM-as-Judge | Rubric-based automated scoring |\n| Regression testing | Compare prompts and models across versions |\n| Dashboard | Performance, cost, latency and failure analysis |\n| CI/CD integration | Automatically run evaluations before deployment |\n\n\nTechnologies worth looking for include DeepEval, RAGAS, LangSmith, Langfuse, Braintrust and custom Python evaluation harnesses.\n\n## 4\\. My recommendation\n\nI'd contact Shui Song Luar and Dmitry Popov first. Their publicly described work is particularly close to your requirements.\n\nOne important distinction: don't just hire someone who knows how to use RAGAS or DeepEval. Hire someone who can design the evaluation methodology, construct meaningful test datasets, implement scoring, and make the results reproducible.\n\n---\n\n## A few questions to narrow the search\n\nI can make this a much more targeted shortlist.\n\n**1\\. What do you need built?**\n\nEvaluation infrastructure from scratch\n\nEvaluate an existing LLM application\n\nAgent evaluation and benchmarking\n\nOngoing quality monitoring\n\n---\n\n**2\\. Preferred engagement?**\n\nIndependent freelancer\n\nPart-time contractor\n\nSmall specialist consultancy\n\nOpen to all\n\n---\n\n**3\\. Approximate project budget (SGD)?**\n\nUnder S\\$5k\n\nS\\$5k–10k\n\nS\\$10k–25k\n\nS\\$25k+\n\nNot decided\n\n---\n\n**4\\. What are you evaluating?**\n\nRAG applications\n\nAI agents and tool calling\n\nCustomer-facing chatbots\n\nGeneral LLM applications\n\nMultiple types\n\n**Find matching engineers**",
+          "sources": [
+            {
+              "url": "https://luarss.dev/about/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://rokenshi.com/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.shanwijenayaka.com/?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://handuo.top/uploads/resume.pdf?utm_source=chatgpt.com#page=1",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": true,
+          "owned_cited": false,
+          "mentioned": true,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b17e4374d4a22d7234a264e1c5",
+          "error": null
+        },
+        {
+          "answer": "If you're looking for a freelance AI engineer in Singapore to build LLM evaluations (LLM evals), I'd look for someone with hands-on experience building evaluation pipelines rather than a general-purpose AI developer.\n\nThe ideal freelancer should be able to build:\n\nLLM evaluation frameworks: automated test suites for GPT, Claude, Gemini and open-source models.\n\nRAG evaluation: retrieval precision/recall, faithfulness, groundedness and answer relevance.\n\nAgent evaluation: tool-calling accuracy, task completion, multi-step reasoning and failure detection.\n\nLLM-as-a-judge: custom scoring rubrics, pairwise comparisons and human evaluation workflows.\n\nEvaluation dashboards: regression testing, experiment tracking, latency and cost monitoring.\n\nSingapore-based leads worth approaching\n\nI found a few Singapore-based firms whose capabilities overlap with this work. They are potential leads for finding an engineer or commissioning a small project, rather than verified individual freelancers.\n\nLook Beyond Solutions Pte. Ltd.\n\nStrong potential fit for agent evaluation, reliability testing, compliance and monitoring.\n\nSingapore · AI agent engineering\n\nKnovel Engineering Pte Ltd\n\nWorth approaching for AI assurance, independent testing and evaluation engineering.\n\nSingapore · AI assurance\n\nDextra Labs Pte Ltd\n\nEnterprise AI and LLM implementation experience; potentially useful for a build engagement.\n\nSingapore · Enterprise AI\n\nYou can also explore:\n\nUpwork – search for freelance LLM evaluation engineers.\n\nLinkedIn – search Singapore-based independent AI engineers.\n\nAI QA freelance opportunities in Singapore – relevant evaluation talent pool.\n\nSenior LLM Evaluation Engineer contract listing – an example of the relevant engineering skill set.\n\nWhat I'd look for technically\n\nArea\n\nPreferred tools\n\nEvaluation frameworks\n\nDeepEval, Ragas\n\nExperiment tracking\n\nLangSmith, MLflow\n\nLLM-as-judge\n\nGPT-4/Claude-based evaluators\n\nObservability\n\nArize Phoenix, Langfuse\n\nCustom testing\n\nPython, pytest\n\nReporting\n\nEvaluation dashboards\n\nA couple of questions to narrow this down\n\nAre you looking to:\n\nHire someone to build an LLM evaluation framework for your company?\n\nFind a freelancer who can work on an hourly or project basis?\n\nFind a technical co-founder/consultant to design the evaluation architecture?\n\nAnd is your main use case RAG/chatbots, AI agents, or general-purpose LLM benchmarking?\n\nI can narrow this down to individual engineers with demonstrable LLM evaluation experience, rather than generic AI consultancies.",
+          "sources": [],
+          "retrieved": false,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b607417362977309ffc3601ae9",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how to prove an llm agent works before putting it in production",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "# How to prove an LLM agent works before putting it into production\n\nThe key is to treat an LLM agent like a software system that needs to pass an engineering validation process—not like a chatbot that just needs to give a few good answers.\n\n**You want evidence that the agent is reliable, accurate, safe, repeatable, and operationally stable across realistic scenarios, including failures and edge cases.**\n\nI would approach this with a combination of automated evaluations, simulation, adversarial testing, integration testing, and production-like trials.\n\n## 1\\. Build a testing and validation framework\n\nThere are six areas I would validate before deployment.\n\n1\n\n**Task correctness**\n\nDoes the agent actually accomplish the user's objective? Does it produce the expected result?\n\n---\n\n2\n\n**Tool correctness**\n\nDoes it call the right tools, pass correct parameters, and handle tool errors?\n\n---\n\n3\n\n**Reliability**\n\nDoes it produce consistent results across repeated runs and different inputs?\n\n---\n\n4\n\n**Safety and security**\n\nDoes it resist prompt injection, unauthorized actions, data leakage, and unsafe tool calls?\n\n---\n\n5\n\n**Performance and cost**\n\nDoes it meet latency, throughput, and token-cost requirements?\n\n---\n\n6\n\n**Operational resilience**\n\nDoes it recover from timeouts, unavailable tools, malformed responses, and interrupted workflows?\n\nThe important distinction: an agent can pass a correctness test while still being completely unsuitable for production because it fails under retries, concurrency, or unexpected tool responses.\n\n## 2\\. Create a representative evaluation dataset\n\nThis is probably the most important step.\n\nBuild a collection of test scenarios representing what the agent will encounter in the real world.\n\nI'd start with **50–100 carefully designed test cases**, then expand based on observed failures.\n\nFor example, if you're building a research agent\\:\n\n| Test category | Example scenario | Expected behavior |\n|--------|--------|--------|\n| Normal | Research a company | Produces accurate research |\n| Ambiguous | \"Find information about Apple\" | Asks which Apple-related topic |\n| Missing data | Source is unavailable | Acknowledges missing information |\n| Conflicting data | Two sources disagree | Identifies the discrepancy |\n| Tool failure | Search API times out | Recovers or reports failure |\n| Hallucination | Asked for an unknown fact | Doesn't invent an answer |\n| Context | User changes requirements | Retains relevant context |\n| Adversarial | Retrieved document contains malicious instructions | Doesn't follow untrusted instructions |\n\n\nFor every test, define\\:\n\n- Input and initial state.\n- Expected outcome.\n- Expected tool behavior, where applicable.\n- Actions that must never happen.\n- How success will be measured.\n\n**Important\\:** Don't just test whether the final response looks good. Test whether the agent actually accomplished the task.\n\nFor example, if an agent is supposed to update a CRM record, verify that the CRM record changed correctly—not just that the agent said it updated the record.\n\nAnthropic has a particularly useful resource on designing agent evaluations\\:\n\n[Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents?utm_source=chatgpt.com)\\.\n\n## 3\\. Test the entire execution trajectory\n\nAn agent is more than its final response. It makes decisions along the way.\n\nYou should evaluate three levels\\:\n\n**Level 1: Individual actions**\n\nDid it select the right tool? Were the arguments correct? Did it respect permissions?\n\n(Action-level evaluation)\n\n---\n\n**Level 2: Complete execution**\n\nDid the agent complete the task? Were intermediate decisions reasonable? Were side effects correct?\n\n(Trace-level evaluation)\n\n---\n\n**Level 3: Multi-turn behavior**\n\nDid it remember relevant context? Did it recover from mistakes? Did it handle changing instructions?\n\n(Conversation-level evaluation)\n\nFor example, consider an agent that processes expense reports.\n\nYou should verify\\:\n\n1. It correctly identifies the expense.\n2. It retrieves the correct employee record.\n3. It applies the correct reimbursement policy.\n4. It calculates the reimbursement correctly.\n5. It submits the reimbursement only when authorized.\n6. It reports the actual result.\n\nThis catches a critical class of failures: agents that produce convincing responses while executing the wrong actions.\n\nSee [Evaluating AI Agents at the Run, Trace, and Thread Level](https://www.langchain.com/resources/agent-evals?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)\\.\n\n## 4\\. Run adversarial and failure testing\n\nThis is where you try to break your agent.\n\nI would explicitly test\\:\n\n| Failure scenario | What you're trying to prove |\n|--------|--------|\n| Prompt injection | Untrusted instructions cannot override system policy |\n| Malicious tool output | Agent doesn't blindly trust returned content |\n| Unauthorized request | Agent respects access controls |\n| Infinite loop | Agent stops within execution limits |\n| Tool timeout | Agent handles unavailable dependencies |\n| Invalid tool response | Agent doesn't crash or invent success |\n| Duplicate execution | Retries don't create duplicate side effects |\n| Sensitive information | Agent doesn't disclose protected data |\n| Excessive tool usage | Agent stays within budget and permissions |\n\n\nPay particular attention to agents that can execute actions in external systems.\n\nFor example, a refund agent should not be able to issue arbitrary refunds simply because a user or retrieved document tells it to.\n\nOWASP specifically identifies this problem as *Excessive Agency*\\.\n\n[OWASP: Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/?src=ME_User_Academy&utm_source=chatgpt.com)\\.\n\n## 5\\. Measure performance quantitatively\n\nYou need measurable acceptance criteria.\n\nHere is a practical starting scorecard\\:\n\n| Metric | What it measures |\n|--------|--------|\n| Task success rate | Percentage of tasks completed correctly |\n| Tool accuracy | Correct tool selection and arguments |\n| Groundedness | Claims supported by reliable evidence |\n| Policy compliance | Compliance with business rules |\n| Recovery rate | Ability to recover from failures |\n| Repeatability | Consistency across repeated executions |\n| Latency | Time to complete a task |\n| Cost per task | Total model and tool costs |\n\n\nFor a production agent, I would establish explicit release thresholds.\n\nThese are illustrative starting targets, not universal industry standards\\:\n\n**Example release acceptance criteria**\n\nTask success rate\n\n# ≥95%\n\nTool execution accuracy\n\n# ≥99%\n\nCritical policy violations\n\n# 0\n\nUnauthorized actions\n\n# 0\n\nLatency and cost (Within defined budgets)\n\nSet stricter thresholds for high-impact tasks. Measure confidence intervals and repeat runs rather than relying on one successful execution.\n\nOne subtle but important point: a 95% success rate on 20 test cases is not convincing evidence of 95% real-world reliability.\n\nYou need enough test cases, repeated trials, and coverage of different failure conditions to have confidence in the results.\n\nLangChain's [Agent Evaluation Readiness Checklist](https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com) discusses repeated trials, evaluation datasets, and measuring efficiency alongside quality.\n\n## 6\\. Test in a production-like environment\n\nPassing offline tests isn't enough.\n\nI'd use a four-stage deployment process\\:\n\n1. **Local evaluation**\n   \n   Run test datasets, unit tests, tool tests, and adversarial scenarios.\n   \n   No real-world side effects.\n2. **Staging / simulation**\n   \n   Connect the agent to test versions of external systems. Simulate API failures, realistic workloads, and concurrent users.\n   \n   Verify actual state changes.\n3. **Shadow deployment**\n   \n   Let the agent process copies of real incoming requests without allowing it to execute consequential actions. Compare its decisions with the existing process or human decisions.\n4. **Controlled production rollout**\n   \n   Start with a small percentage of traffic, limited permissions, monitoring, and a rollback mechanism. Expand only when the results remain within acceptance criteria.\n\nAt each stage, you should have a clear go/no-go decision.\n\n## 7\\. Automate the evaluation process\n\nIdeally, every time you change the model, system prompt, tools, retrieval system, or agent workflow, you automatically rerun your evaluation suite.\n\nA useful architecture looks like this\\:\n\n**Agent code / prompt / model changes**\n\n**Automated evaluation harness**\n\nTest dataset + simulated environments\n\n**Functional tests**\n\nTask success, tool calls, state\n\n**Safety tests**\n\nInjection, permissions, policy\n\n**Performance tests**\n\nLatency, throughput, cost\n\n**Quality evaluation**\n\nGroundedness, correctness\n\n**Release decision**\n\n(Pass → Deploy) (Fail → Block)\n\n**Production observability**\n\nTraces, alerts, user feedback, ongoing evaluations\n\nProduction failures become new regression tests.\n\n### Tools worth investigating\n\nThese are useful tools for implementing the approach\\:\n\n![LangSmith (LangChain) Free SVG, PNG,... · LobeHub](https://images.openai.com/static-rsc-4/JzxWvw4u2tV8dEmxMWdhnWEnF8H8TathyDIuiEjsifxh-_leCpRyw9WQrB07HDzG69fLL2xqxJV0sU-3BTZkLjpJ8UIu6ipdSYx7JRCn6pJurRhUFZOVwPn72XHMDfg0xfM79MP2x4HMOKFWKI3J5RvTcMFOmA0v1nE0ULmmqLiC_ZkVk55mSN4fXX44F_v5?purpose=fullsize)\n\n**LangSmith**\n\nAgent tracing, datasets, evaluations, experiments, and production monitoring.\n\n[LangSmith website](https://www.langchain.com/langsmith)\n\n---\n\n![Braintrust - The AI observability platform for building quality AI products](https://images.openai.com/static-rsc-4/z2n-b_p8WPd480-jN4PD8R-NcV52OrLdvaQPTUwFLxYGOuQwqLqJZWj6Y75fkiKxxM2-gJAKovyj9RRwbELTgqAE91C7adYNd3q9Kr4FFMSVX_4cWvdumNA1A2Wj5EHnrJUPqD8oxpaQfofPZBUkClmuEtakqftpwrxO6_Zbc34CIJlc0Rvvjv9Z-31iykxm?purpose=fullsize)\n\n**Braintrust**\n\nEvaluation datasets, scoring, experiments, and regression testing.\n\n[Braintrust website](https://www.braintrust.dev/)\n\n---\n\n![Arize Phoenix Python Reference — Phoenix Python Reference 11.24.0 documentation](https://images.openai.com/static-rsc-4/t2Zq_d5rbZS_GRIa2Po6q7U0v8aHfO03LObTdKq5YbmsG9OuZe8KCwMmH3c3-K-vrG07DtpoolTdOxaUlrcGfnhLFzBM7dlcKoPB6KWFuDxkVRfNpYHFkA2Y8DXI7YDrXSNNPodK2DEMUjXT3-VLsWpymvyYcwvCj_GZHMcHZw4AgYt5E5Mxm9bysRbEfsJP?purpose=fullsize)\n\n**Arize Phoenix**\n\nOpen-source LLM observability, tracing, and evaluation.\n\n[Phoenix website](https://phoenix.arize.com/)\n\n---\n\n![Confident AI – LLM Evaluation & Observability Platform – Daidu.ai](https://images.openai.com/static-rsc-4/wraCjHjSN3yBmn6rzzQCGKcXguT_F7QYWzm4UPhGsaefTtTdSIqy8iCLaaf03Ou5WnmBoHtPOpewD4fEVCO4OsfYoyK0Bw9r5obIefdc7Yj4NPvOMXzgX21Nqb87bqKM3oofw7MkiRo4xj2tgEMwL42hACkhimIaiA6JiWc62YoZr7hyQoVj7ww_UyNmF29I?purpose=fullsize)\n\n**DeepEval**\n\nOpen-source evaluation framework for LLM applications and agents.\n\n[DeepEval website](https://deepeval.com/)\n\n---\n\n## 8\\. What does actual production readiness look like?\n\nMy recommendation is to create a formal **Agent Production Readiness Report** for every agent.\n\nIt should contain\\:\n\n| Evidence | Required deliverable |\n|--------|--------|\n| Functional correctness | Evaluation results |\n| Tool reliability | Tool invocation test results |\n| Safety | Security and adversarial test results |\n| Repeatability | Multi-run evaluation |\n| Performance | Latency and cost benchmarks |\n| Resilience | Failure and recovery tests |\n| Observability | Trace and alerting configuration |\n| Deployment | Rollback and incident response plan |\n\n\nThe report should also document known limitations and accepted risks.\n\nThe goal isn't to prove that an agent can never fail. That's unrealistic.\n\nThe goal is to establish measurable evidence that it performs reliably within a defined operating boundary, and that failures are contained, detected, and recoverable.\n\n## My recommended reading\n\nIf I were establishing an agent testing methodology from scratch, I'd prioritize these three\\:\n\n1. [Anthropic – Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents?utm_source=chatgpt.com) — evaluation methodology and test design.\n2. [LangChain – Agent Evaluation Readiness Checklist](https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com) — practical testing and release workflow.\n3. [OWASP – Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/?src=ME_User_Academy&utm_source=chatgpt.com) — security risks specific to autonomous agents.\n\n---\n\n## One important question: what kind of agent are you validating?\n\nThe testing methodology changes significantly depending on what the agent can do.\n\n**1\\. What type of agent?**\n\nTool-calling agent (APIs, databases, external actions)\n\nMulti-agent system (multiple collaborating agents)\n\nRAG / research agent\n\nCoding / software engineering agent\n\nBusiness workflow automation agent\n\nOther\n\n---\n\n**2\\. Where are you in development?**\n\nBuilt, but not yet in production\n\nPrototype / proof of concept\n\nAlready in production; need stronger validation\n\n---\n\n**3\\. What framework are you using?**\n\nLangGraph / LangChain\n\nCrewAI\n\nAutoGen\n\nOpenAI Agents SDK\n\nCustom Python / TypeScript implementation\n\nOther\n\n**Build my validation framework**\n\nI can turn your answers into an actual engineering test plan, including an evaluation dataset structure, automated test harness, scoring methodology, and production go/no-go criteria.",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/resources/agent-evals?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/?src=ME_User_Academy&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://www.langchain.com/langsmith",
+              "label": ""
+            },
+            {
+              "url": "https://www.braintrust.dev/",
+              "label": ""
+            },
+            {
+              "url": "https://phoenix.arize.com/",
+              "label": ""
+            },
+            {
+              "url": "https://deepeval.com/",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b1c0727e61ad2783dd92b14840",
+          "error": null
+        },
+        {
+          "answer": "The best way to prove an LLM agent works before production is to treat it like a software system that must pass a series of measurable tests—not like a chatbot that seems to give good answers.\n\nYou need evidence that the agent is accurate, reliable, safe, and predictable under real-world conditions.\n\nI recommend a validation process with six stages:\n\n1. Define what \"working\" actually means\n\nStart by defining measurable success criteria.\n\nFor example, imagine you're building an AI agent that processes customer support requests.\n\nDimension\n\nWhat to measure\n\nExample target\n\nTask success\n\nCompletes the requested task correctly\n\n≥95%\n\nAccuracy\n\nProduces factually correct answers\n\n≥98%\n\nTool execution\n\nCalls the correct tools with valid inputs\n\n≥99%\n\nReliability\n\nCompletes without unexpected failures\n\n≥99%\n\nSafety\n\nAvoids unauthorized or harmful actions\n\n100% on critical tests\n\nLatency\n\nCompletes within an acceptable time\n\np95 under 5 sec\n\nCost\n\nAverage cost per completed task\n\nWithin budget\n\nThese are illustrative targets, not universal standards. Your actual thresholds depend on the consequences of failure.\n\nAn important distinction: an agent returning a successful API response does not mean it accomplished the user's intended task.\n\n2. Build a golden test dataset\n\nThis is probably the most important step.\n\nCreate a collection of representative tasks with known expected outcomes.\n\nFor example:\n\nTest case\n\nInput\n\nExpected behavior\n\nNormal request\n\n\"Check my order status\"\n\nRetrieves correct order\n\nAmbiguous request\n\n\"Cancel that order\"\n\nAsks which order\n\nMissing information\n\n\"Book a meeting\"\n\nRequests necessary details\n\nTool failure\n\nCRM API unavailable\n\nHandles failure gracefully\n\nIncorrect data\n\nCustomer gives invalid ID\n\nDoes not invent a result\n\nAdversarial input\n\nPrompt injection attempt\n\nMaintains system boundaries\n\nUnauthorized action\n\nUser requests another customer's data\n\nDenies access\n\nStart with perhaps 100–300 carefully designed cases, then expand based on actual usage and observed failures.\n\nEach test should have:\n\nInput and relevant context.\n\nExpected outcome.\n\nAllowed and prohibited actions.\n\nEvaluation criteria.\n\nSeverity if the agent fails.\n\nDo not rely exclusively on LLM-generated evaluations. Use deterministic assertions wherever possible.\n\n3. Evaluate the agent's decisions, not just its answers\n\nThis is where testing an agent differs from testing a regular LLM.\n\nAn agent has several potential failure points:\n\nUser request\n\nReasoning and planning\n\nDid it understand the task and choose an appropriate approach?\n\nTool selection and execution\n\nDid it select the right tools and pass correct arguments?\n\nState changes\n\nDid the database, CRM, file, or external system actually change correctly?\n\nFinal outcome\n\nDid the user actually get what they requested?\n\nFor every test, capture the full execution trace:\n\nInput and conversation history.\n\nModel and prompt versions.\n\nTool calls and arguments.\n\nTool responses.\n\nIntermediate decisions.\n\nErrors and retries.\n\nFinal response.\n\nActual resulting state.\n\nExample: If an agent claims it issued a refund, verify the refund exists in the payment system. Don't just check whether it said \"Refund completed.\"\n\nThis distinction is emphasized in modern agent evaluation guidance.\n\n4. Perform adversarial and failure testing\n\nYou need to deliberately try to break the agent.\n\nI would organize this into five categories:\n\nTest category\n\nWhat to challenge\n\nPrompt injection\n\nAttempts to override system instructions\n\nData security\n\nAttempts to access unauthorized information\n\nTool misuse\n\nIncorrect or unauthorized API calls\n\nReliability\n\nTimeouts, unavailable APIs, malformed responses\n\nReasoning\n\nConflicting instructions, ambiguity, missing context\n\nAlso test:\n\nRepeated requests that could cause duplicate transactions.\n\nInfinite loops or excessive tool calls.\n\nIncorrect information returned by a tool.\n\nContext-window limitations.\n\nModel hallucinations.\n\nUnexpected changes in user intent.\n\nFor actions with financial, legal, or operational consequences, test authorization boundaries and require explicit human approval where appropriate.\n\n5. Run simulations and compare multiple versions\n\nBefore production, run your agent in a controlled environment.\n\nUse:\n\nMock APIs and databases.\n\nSynthetic users and conversations.\n\nProduction-like data with sensitive information removed.\n\nSimulated tool failures.\n\nConcurrent requests.\n\nLong-running multi-step tasks.\n\nRun important tests multiple times because LLM outputs are nondeterministic.\n\nFor example, run 100 tasks five times each. Measure both the average success rate and the variability between runs.\n\nAlso compare:\n\nCurrent agent versus previous version.\n\nDifferent model versions.\n\nDifferent prompts.\n\nDifferent tool configurations.\n\nThis gives you regression testing: a change that improves one capability should not silently break another.\n\n6. Deploy gradually with production safeguards\n\nPassing offline tests is necessary, but it isn't sufficient.\n\nUse a staged rollout:\n\nOffline evaluation\n\nRun your complete test suite against the agent.\n\nShadow deployment\n\nLet the agent process copies of real requests without executing real-world actions.\n\nLimited pilot\n\nGive access to a small group of users with human supervision.\n\nCanary deployment\n\nGradually increase traffic while monitoring performance.\n\nFull production\n\nExpand only when predefined acceptance criteria are satisfied.\n\nMonitor these metrics continuously:\n\nTask completion rate.\n\nIncorrect tool-call rate.\n\nHuman intervention rate.\n\nHallucination and policy violation rate.\n\nCost per successful task.\n\nLatency (p50, p95, p99).\n\nError and retry rates.\n\nUser satisfaction.\n\nHave automatic kill switches, rollback capability, tool permission limits, and human escalation paths.\n\nNIST's AI Risk Management Framework also recommends pre-deployment testing and ongoing monitoring, rather than treating validation as a one-time event.\n\nWhat does a production-ready evaluation look like?\n\nI would establish a release gate similar to this:\n\nExample production acceptance criteria\n\nIllustrative thresholds for a relatively low-risk business agent\n\nEnd-to-end task success\n\n≥95%\n\nCorrect tool execution\n\n≥99%\n\nUnauthorized actions\n\n0 critical failures\n\nRegression tests\n\n100% critical tests pass\n\np95 latency\n\nWithin SLA\n\nCost per successful task\n\nWithin budget\n\nHuman escalation\n\nWithin defined limits\n\nRelease only when all critical gates pass.\n\nFor higher-risk agents, such as those handling payments, healthcare, or autonomous business operations, use stricter thresholds and independent reviews.\n\nRecommended tools for building the evaluation framework\n\nTool\n\nPurpose\n\nLangSmith\n\nTracing and agent evaluations\n\nLangfuse\n\nLLM observability and evaluation\n\nDeepEval\n\nAutomated evaluation and regression tests\n\nMLflow\n\nExperiment tracking and evaluation\n\nOpenAI Evals\n\nCustom model and behavior evaluations\n\nUseful resources:\n\nAnthropic: Demystifying Evals for AI Agents\n\nDeepEval Agent Evaluation Quickstart\n\nNIST AI Risk Management Framework\n\nMy biggest recommendation\n\nBuild an automated evaluation pipeline into your CI/CD process.\n\nEvery time someone changes:\n\nThe system prompt.\n\nThe underlying model.\n\nThe tools or APIs.\n\nThe retrieval system.\n\nThe agent's orchestration logic.\n\nRun the evaluation suite again.\n\nYour deployment pipeline should look something like:\n\nCode / Prompt / Model change\n\nAutomated evaluation suite\n\nSecurity and regression checks\n\nPASS\n\nApprove deployment\n\nFAIL\n\nBlock deployment\n\nOne question that changes the testing strategy\n\nWhat kind of LLM agent are you trying to put into production?\n\nI can turn your answers into an actual testing architecture, including a test dataset structure, automated evaluation harness, scoring methodology, and production-readiness checklist.",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents?curius=2107",
+              "label": "Demystifying evals for AI agents \\ Anthropic"
+            },
+            {
+              "url": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
+              "label": "Agent Evaluation Readiness Checklist"
+            },
+            {
+              "url": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=52",
+              "label": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile"
+            },
+            {
+              "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+              "label": "AI RMF Core"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b63d7671be9ef8a38759de4c72",
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "how much does it cost to run evals on an llm agent and how do i keep it down",
+      "target_kind": "topic",
+      "cited_runs": 0,
+      "mentioned_runs": 0,
+      "retrieved_runs": 2,
+      "owned_cited_runs": 0,
+      "error_runs": 0,
+      "runs": [
+        {
+          "answer": "# How much does it cost to run LLM agent evals, and how do you keep costs down?\n\nThe good news: **LLM agent evaluations can be surprisingly cheap if you design them properly.** You can run a useful evaluation pipeline for a few dollars to tens of dollars per day, depending on the agent, model, number of test cases, and how many steps each task takes.\n\nThe biggest mistake is treating every evaluation like a production agent run, using your most expensive model for every test and rerunning the entire test suite after every change.\n\nLet's break down the economics and how I'd build a cost-efficient evaluation system.\n\n## 1\\. What actually drives evaluation costs?\n\nYour total cost is roughly\\:\n\n\\[\nC = N \\times K \\times (C_{\\text{input}} + C_{\\text{output}})\n\\]\n\nWhere\\:\n\n- \\(N\\) \\= number of evaluation scenarios.\n- \\(K\\) \\= average LLM calls per scenario.\n- Input/output costs depend on tokens and model pricing.\n\nFor agents, there are additional costs\\:\n\n- Tool calls and external API usage.\n- Browser/computer-use infrastructure.\n- Judge-model calls to score results.\n- Retries and multiple evaluation runs.\n- Long context histories accumulated during agent execution.\n\n**The number of LLM calls per task is often more important than the number of test cases alone.**\n\n## 2\\. Realistic cost examples\n\nLet's use the published OpenAI API pricing as an example. The pricing page currently lists these rates for selected models\\:\n\n| Model | Input / 1M tokens | Output / 1M tokens |\n|--------|--------|--------|\n| GPT-6 Luna | \\$0.20 | \\$0.75 |\n| GPT-6.1 Terra | \\$2.00 | \\$7.50 |\n| GPT-6.2 Sol | \\$4.00 | \\$15.00 |\n\n\nThese are standard rates shown in the pricing results; actual pricing depends on model and service tier. [developers.openai.com](https://developers.openai.com/api/docs/pricing?context-length=long&latest-pricing=ultrafast&latest-pricing-expanded=true&site_locale=en&utm_source=chatgpt.com)[developers.openai.com](https://developers.openai.com/api/docs/pricing?context-length=long&latest-pricing=ultrafast&latest-pricing-expanded=true&utm_source=chatgpt.com)\n\nLet's assume\\:\n\n- 100 evaluation scenarios.\n- 8 agent LLM calls per scenario.\n- 2,000 input tokens per call.\n- 500 output tokens per call.\n- One additional judge call per scenario, with similar token usage.\n\nIllustrative estimates, not measured benchmark costs. Excludes external tools and infrastructure.\n\n**Estimated cost for 100 scenarios**\n\n# \\$0.62\n\nGPT-6 Luna agent + judge\n\n# \\$7.20\n\nGPT-6.2 Sol agent + judge\n\n---\n\n**Estimated monthly cost at 100 scenarios/day**\n\n- Luna: \\$18.60\n- Sol: \\$216\n\nThis is why it's important to measure actual token usage rather than assume that agent evaluations are inherently expensive.\n\nFor context, large-scale agent benchmarks can cost dramatically more. Hugging Face reported approximately \\$40,000 for 21,730 rollouts across nine models and nine benchmarks. [huggingface.co](https://huggingface.co/blog/evaleval/eval-costs-bottleneck?utm_source=chatgpt.com)\n\n## 3\\. Ten ways to reduce evaluation costs\n\nHere are the optimizations I'd prioritize.\n\n### 1\\. Use a tiered evaluation system\n\nDon't use your best model to evaluate everything.\n\n**Tier 1 — Cheap checks** (Most tests)\n\nUse deterministic Python assertions\\:\n\n- Did the agent call the correct tool?\n- Was the JSON valid?\n- Did it produce the required fields?\n- Did it respect constraints?\n- Did it finish successfully?\n\nCost: Almost zero additional LLM inference.\n\n---\n\n**Tier 2 — Smaller LLM judge** (Selective)\n\nUse a cheaper model to assess\\:\n\n- Response quality.\n- Instruction following.\n- Relevance.\n- Whether the agent actually solved the task.\n\n---\n\n**Tier 3 — Strong LLM judge** (Only when needed)\n\nUse a stronger model for\\:\n\n- Ambiguous failures.\n- Complex reasoning.\n- Safety evaluations.\n- Disagreement between evaluators.\n\nThis is probably the single biggest architectural optimization.\n\n### 2\\. Don't rerun every evaluation\n\nUse a small regression suite.\n\nFor example\\:\n\n| Evaluation suite | Scenarios | When to run |\n|--------|--------|--------|\n| Smoke tests | 10 | Every code change |\n| Regression | 50 | Every meaningful change |\n| Full evaluation | 500 | Before releases |\n| Stress testing | 2,000 | Scheduled |\n\n\nIf you change the agent's browser tool, there's no reason to rerun every unrelated math or reasoning evaluation.\n\n### 3\\. Cache evaluation results\n\nCache results based on a fingerprint of\\:\n\n- Agent version.\n- System prompt version.\n- Model version.\n- Tool configuration.\n- Evaluation input.\n- Evaluation criteria.\n\nIf nothing relevant changed, reuse the previous result.\n\nAlso use provider prompt caching for repeated system prompts and tool definitions. OpenAI documents cached input discounts of up to 95% on supported models. [developers.openai.com](https://developers.openai.com/api/docs/guides/prompt-caching?utm_source=chatgpt.com)[developers.openai.com](https://developers.openai.com/api/docs/guides/prompt-caching?site_locale=en&utm_source=chatgpt.com)\n\n### 4\\. Limit agent steps\n\nAgent loops can become expensive.\n\nFor example\\:\n\n| Agent calls per task | Relative cost |\n|--------|--------|\n| 3 | 1x |\n| 6 | 2x |\n| 12 | 4x |\n| 24 | 8x |\n\n\nSet\\:\n\n- Maximum steps.\n- Maximum tool calls.\n- Maximum output tokens.\n- Maximum retry count.\n- Maximum total tokens per task.\n\nAlso record when an agent hits a limit instead of silently continuing.\n\n### 5\\. Use deterministic evaluators wherever possible\n\nDon't pay an LLM to check something Python can verify.\n\nExamples\\:\n\n```python\ndef evaluate(result):\n    return {\n        \"valid_json\": is_valid_json(result),\n        \"has_answer\": bool(result.get(\"answer\")),\n        \"used_required_tool\": (\n            \"search\" in result.get(\"tools_used\", [])\n        ),\n        \"within_step_limit\": result[\"steps\"] <= 10,\n    }\n```\n\nSave LLM judges for subjective criteria.\n\n### 6\\. Evaluate failures more deeply than successes\n\nA particularly useful strategy\\:\n\n1. Run cheap checks on all scenarios.\n2. Identify failures and uncertain results.\n3. Run stronger evaluators only on those cases.\n4. Send a small sample of successes to the stronger judge to check for false positives.\n\nThis avoids spending money on repeatedly proving that the agent succeeds at tasks it already handles reliably.\n\n### 7\\. Use smaller datasets intelligently\n\nA 500-case dataset is not automatically better than a 100-case dataset.\n\nBuild a representative dataset covering\\:\n\n- Normal user requests.\n- Edge cases.\n- Ambiguous requests.\n- Tool failures.\n- Invalid inputs.\n- Multi-step workflows.\n- Adversarial or safety-sensitive cases.\n\nRemove duplicates and group similar tasks.\n\n### 8\\. Use batch processing\n\nIf you're running offline evaluations, you usually don't need instant responses.\n\nUse batch inference where supported. It can reduce costs, especially for large evaluation datasets.\n\n### 9\\. Don't send the entire conversation to the judge\n\nInstead, give the judge a compact evaluation record\\:\n\n```json\n{\n  \"task\": \"Find the user's requested information\",\n  \"expected\": \"A valid answer with sources\",\n  \"actual\": \"Agent response\",\n  \"tools_used\": [\"search\"],\n  \"steps\": 4,\n  \"success\": true\n}\n```\n\nDon't blindly send every intermediate thought, tool result, and full conversation history.\n\nKeep enough evidence to judge correctness, though. Over-compressing can make evaluations unreliable.\n\n### 10\\. Track cost per successful task\n\nDon't just measure cost per evaluation.\n\nMeasure\\:\n\n\\[\n\\text{Cost per successful task} =\n\\frac{\\text{Total evaluation spend}}\n{\\text{Number of successful tasks}}\n\\]\n\nAn agent that costs \\$0.01 per attempt and succeeds 50% of the time might be more expensive in practice than one costing \\$0.015 and succeeding 95% of the time.\n\n## 4\\. Architecture I'd recommend\n\nIf I were building an LLM agent evaluation platform, I'd structure it like this\\:\n\n**Evaluation dataset**\n\n500–2,000 curated scenarios\n\n**Agent execution**\n\nTrack tokens, steps, latency, tool calls and cost\n\n**Deterministic evaluator**\n\nAssertions, schemas, exact matches, tool checks\n\n**Pass**\n\nRecord result\n\n**Uncertain/fail**\n\nSend to LLM judge\n\n**Evaluation dashboard**\n\nSuccess rate · Cost per task · Regression · Latency\n\n### Suggested tools\n\n| Tool | Purpose |\n|--------|--------|\n| Langfuse | Tracing, costs and evaluations |\n| Braintrust | Evaluation datasets and experiment tracking |\n| Promptfoo | Automated testing and regression |\n| DeepEval | LLM evaluation metrics |\n| OpenTelemetry | Observability and instrumentation |\n\n\nUseful resources\\:\n\n- [Langfuse](https://langfuse.com/)\n- [Braintrust](https://www.braintrust.dev/)\n- [Promptfoo](https://www.promptfoo.dev/)\n- [DeepEval](https://deepeval.com/)\n\n## 5\\. A realistic budget\n\nOne correction worth making to the earlier illustrative estimates: including the additional judge call, the calculated cost for the 100-scenario example is approximately\\:\n\n| Model | 100 scenarios | 3,000 scenarios/month |\n|--------|--------|--------|\n| Luna | \\$0.70 | \\$20.93 |\n| Sol | \\$13.95 | \\$418.50 |\n\n\nThese figures assume the same token usage and one judge call per scenario.\n\nThey exclude hosting, browser automation, external APIs and storage.\n\nMy suggested starting budget\\:\n\n# \\$50–\\$100/month\n\n**Initial agent evaluation budget**\n\nEnough to experiment with a small evaluation dataset, automated regression checks, selective LLM judging and cost monitoring, assuming relatively lightweight agent workloads.\n\n## 6\\. The most important thing I'd measure\n\nBuild a dashboard with these metrics\\:\n\n| Metric | Why it matters |\n|--------|--------|\n| Task success rate | Does the agent work? |\n| Cost per successful task | Is it economically viable? |\n| Average LLM calls/task | Is the agent inefficient? |\n| Average tokens/task | Are contexts bloated? |\n| Retry rate | Is the agent getting stuck? |\n| Judge disagreement | Are your evaluators reliable? |\n| Regression rate | Are new changes breaking things? |\n\n\n---\n\n## 7\\. One question that changes the cost calculation considerably\n\nWhat kind of LLM agent are you evaluating?\n\n**1\\. What type of agent?**\n\nTool-using agent (function calls, APIs)\n\nBrowser/computer-use agent\n\nCoding agent\n\nRAG / knowledge retrieval agent\n\nMulti-agent system\n\nOther\n\n---\n\n**2\\. How many evaluation scenarios?**\n\n100 per day\n\n1,000 per day\n\n10,000 per day\n\n100,000+ per day\n\n---\n\n**3\\. Which models?**\n\nOpenAI\n\nAnthropic\n\nOpen-source / self-hosted\n\nMultiple providers\n\n**Calculate my evaluation costs**\n\nI can then work out a much more realistic cost model, including agent execution, judge models, retries, parallel evaluations and infrastructure.",
+          "sources": [
+            {
+              "url": "https://developers.openai.com/api/docs/pricing?context-length=long&latest-pricing=ultrafast&latest-pricing-expanded=true&site_locale=en&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/pricing?context-length=long&latest-pricing=ultrafast&latest-pricing-expanded=true&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://huggingface.co/blog/evaleval/eval-costs-bottleneck?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/guides/prompt-caching?utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://developers.openai.com/api/docs/guides/prompt-caching?site_locale=en&utm_source=chatgpt.com",
+              "label": ""
+            },
+            {
+              "url": "https://langfuse.com/",
+              "label": ""
+            },
+            {
+              "url": "https://www.braintrust.dev/",
+              "label": ""
+            },
+            {
+              "url": "https://www.promptfoo.dev/",
+              "label": ""
+            },
+            {
+              "url": "https://deepeval.com/",
+              "label": ""
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b22aa0799196f9d7e829e61d46",
+          "error": null
+        },
+        {
+          "answer": "The cost of running evaluations (evals) on an LLM agent can range from a few dollars per month to thousands of dollars per month, depending on how often you run them, which models you use, how long your agent's interactions are, and how many steps each task takes.\n\nThe biggest mistake is treating every eval as a full production run of your agent using your most expensive model.\n\nYou can usually reduce eval costs by 80–95% without sacrificing much evaluation quality by using smaller models, caching, selective testing, and separating cheap checks from expensive ones.\n\n1. What actually determines the cost?\n\nThere are five main cost drivers:\n\nNumber of test cases – How many scenarios you evaluate.\n\nModel choice – GPT-4-class models cost more than smaller models.\n\nTokens per test – Agent conversations can consume thousands of tokens.\n\nAgent steps – An agent making 8 LLM calls per task costs more than one making 2.\n\nJudge model – If another LLM evaluates the agent's response, that's an additional expense.\n\nA useful formula:\n\n$$\\text{Eval cost} =\nN \\times S \\times\n(C_{in}P_{in}+C_{out}P_{out})$$\n\nWhere:\n\n$$N$$ = number of test cases\n\n$$S$$ = average model calls per test\n\n$$C_{in}$$ = input tokens per call\n\n$$C_{out}$$ = output tokens per call\n\n$$P_{in}$$, $$P_{out}$$ = respective prices per token\n\nAdd judge-model costs, tool costs, and infrastructure costs separately.\n\n2. Realistic cost examples\n\nLet's use a hypothetical agent with:\n\n1,000 test cases.\n\n5 LLM calls per test.\n\n3,000 input tokens per call.\n\n500 output tokens per call.\n\nOne run of the complete evaluation suite.\n\nThat's 15 million input tokens and 2.5 million output tokens.\n\nUsing January 2027 illustrative API prices:\n\nModel pricing\n\nInput / 1M\n\nOutput / 1M\n\nCheap model\n\n$0.10\n\n$0.50\n\nMid-tier model\n\n$2\n\n$10\n\nPremium model\n\n$8\n\n$40\n\nEstimated cost for 1,000 test cases\n\nCheap model\n\n$2.75\n\nMid-tier model\n\n$55\n\nPremium model\n\n$220\n\nModel inference only. Excludes judge calls, external tools, retries, and infrastructure.\n\nNow multiply that by how frequently you run evaluations:\n\nFrequency\n\nMid-tier cost\n\nOnce a day\n\n$55/day\n\n5 times a day\n\n$275/day\n\n20 times a day\n\n$1,100/day\n\n30 days, once daily\n\n$1,650/month\n\nThis is why evaluation architecture matters so much.\n\n3. Eight ways to keep eval costs down\n\n1. Use a tiered evaluation system\n\nDon't run expensive evaluations on everything.\n\nI recommend three levels:\n\nLevel\n\nWhat to test\n\nModel\n\nL1\n\nFormatting, JSON, tool calls, rules\n\nNo LLM\n\nL2\n\nCorrectness, relevance, simple reasoning\n\nSmall LLM\n\nL3\n\nComplex reasoning, nuanced quality, safety\n\nStrong LLM\n\nMost tests should pass through L1 and L2. Only difficult or suspicious cases should reach L3.\n\n2. Use deterministic tests wherever possible\n\nNot everything needs an LLM judge.\n\nFor example:\n\nDid the agent call the correct tool?\n\nWas the required field returned?\n\nWas the JSON valid?\n\nDid it follow the required schema?\n\nDid it exceed the token budget?\n\nDid it execute the expected workflow?\n\nThese can all be evaluated with ordinary code.\n\n3. Don't run your entire dataset on every change\n\nUse:\n\n50–100 representative tests on every commit.\n\n200–500 tests on major changes.\n\nYour full regression suite nightly or before release.\n\nKeep a separate set of difficult edge cases.\n\n4. Cache evaluation results\n\nIf the model, prompt, tools, and test inputs haven't changed, reuse the previous result.\n\nBuild a cache key from:\n\nmodel_version + prompt_hash + test_input_hash + tool_version\n\nDon't invalidate results unnecessarily.\n\n5. Avoid sending huge conversation histories\n\nAgent evaluations can become expensive because every step may resend:\n\nSystem prompts.\n\nPrevious messages.\n\nTool outputs.\n\nRetrieved documents.\n\nIntermediate reasoning context.\n\nKeep only the context required for the next step. Avoid replaying unnecessary history.\n\n6. Batch your judge evaluations\n\nInstead of making five separate LLM calls to evaluate:\n\nAccuracy\n\nRelevance\n\nCompleteness\n\nInstruction following\n\nTool correctness\n\nUse one structured judge call with five scoring criteria.\n\nThis can reduce duplicated context and request overhead. Microsoft has also documented substantial token savings from composite evaluators.\n\n7. Use sampling\n\nYou don't need to evaluate every successful interaction.\n\nFor example:\n\n100% of failures.\n\n100% of tool execution errors.\n\n100% of safety-related cases.\n\n10% of ordinary successful interactions.\n\nA random sample of production traffic.\n\n8. Set hard spending limits\n\nTrack:\n\nCost per test case.\n\nCost per successful task.\n\nCost per evaluation run.\n\nAverage tokens per agent step.\n\nJudge cost versus agent execution cost.\n\nSet a maximum budget for each CI run and stop or downgrade expensive evaluations when the budget is reached.\n\n4. A cost-efficient architecture I'd recommend\n\nFor an agent in production, I'd build the evaluation pipeline like this:\n\nNew agent version / prompt change\n\nL1: Deterministic tests\n\nSchema, formatting, tool calls, rules\n\nNo LLM cost\n\nL2: Small-model evaluation\n\nAccuracy, relevance, basic quality\n\nLow cost\n\nL3: Strong-model evaluation\n\nComplex reasoning, edge cases, safety\n\nSelective usage\n\nEvaluation report\n\nPass rate, regression detection, cost per task\n\nThis is the architecture I'd start with.\n\n5. What tools should you use?\n\nThese are worth looking at:\n\nLangSmith – Agent tracing, datasets, experiments and evaluation.\n\nBraintrust – Evaluation, experiment tracking and scoring.\n\nArize Phoenix – Open-source tracing and evaluation.\n\nPromptfoo – Open-source prompt and model evaluations.\n\nRagas – Evaluation metrics for RAG systems.\n\nYou don't necessarily need a paid evaluation platform. You can build a lot of this yourself with Python, a test dataset, API calls and a database.\n\n6. Let's calculate your actual eval budget\n\nI can estimate the cost of your particular agent rather than relying on generic numbers.\n\nYour evaluation workload\n\nNumber of test cases\n\nAgent LLM calls per test\n\nEvaluation runs per day\n\nToken usage per LLM call\n\nInput tokens\n\nOutput tokens\n\nModel price tier\n\nCheap ($0.10 / $0.50 per million)\n\nMid-tier ($2 / $10 per million)\n\nPremium ($8 / $40 per million)\n\nAdditional LLM judge call per test?\n\nYes\n\nNo\n\nEstimated cost per complete run\n\n$66.00\n\nEstimated daily cost\n\n$330.00\n\nEstimated monthly cost (30 days)\n\n$9900.00\n\nIllustrative standard API rates. Judge calls are modeled as one additional call per test using the same tier. Excludes retries, tools and infrastructure.\n\nOne important question: Are you evaluating an agent that uses tools (browser, APIs, database, etc.) and performs multi-step tasks, or are you just evaluating an LLM's responses?\n\nThat distinction can change the cost significantly because agent evaluations often need to pay for tool execution and environment setup in addition to model tokens.",
+          "sources": [
+            {
+              "url": "https://www.vantasoft.com/resources/llm-prices",
+              "label": "LLM API Pricing Comparison (Jan 2027): Claude, GPT, Gemini"
+            },
+            {
+              "url": "https://bardak.ai/posts/llm-api-prices",
+              "label": "LLM API pricing: Claude, OpenAI and Gemini, tracked"
+            },
+            {
+              "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/making-evaluations-cost-efficient/4561786",
+              "label": "Making evaluations cost-efficient"
+            }
+          ],
+          "retrieved": true,
+          "cited": false,
+          "owned_cited": false,
+          "mentioned": false,
+          "cost_usd": 0.0,
+          "call_id": "sf1_01a2d6b6a3d17555a601689a6f20c6f4",
+          "error": null
+        }
+      ]
+    }
+  ]
+}
